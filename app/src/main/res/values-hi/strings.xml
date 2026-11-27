@@ -1,0 +1,706 @@
+<resources>
+    <string name="app_name">CycleCare</string>
+
+    <!-- Brand & Positioning -->
+    <string name="brand_tagline">अपनी साइकिल समझें। अपनी सेहत ट्रैक करें। अपनी स्वास्थ्य जानकारी निजी रखें।</string>
+    <string name="local_storage_badge">केवल स्थानीय · डिवाइस Room DB</string>
+    <string name="local_storage_notice">आपके लॉग इसी डिवाइस पर Room SQLite में स्थानीय रहते हैं। जब तक आप बैकअप एक्सपोर्ट न करें या वैकल्पिक Gemini इनसाइट्स के लिए सहमति न दें, कोई डेटा डिवाइस से बाहर नहीं जाता।</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">होम</string>
+    <string name="nav_calendar">कैलेंडर</string>
+    <string name="nav_wellness">वेलनेस</string>
+    <string name="nav_insights">इनसाइट्स</string>
+    <string name="nav_my_health">मेरी सेहत</string>
+    <string name="cd_back">वापस जाएं</string>
+
+    <!-- Welcome & Privacy -->
+    <string name="welcome_title">CycleCare में आपका स्वागत है</string>
+    <string name="welcome_subtitle">मासिक धर्म स्वास्थ्य ट्रैकिंग और रोज़मर्रा के आराम के लिए एक शांत, निजी साथी।</string>
+    <string name="welcome_privacy_card_title">आपकी स्वास्थ्य जानकारी आपके पास ही रहती है</string>
+    <string name="welcome_privacy_point_1">कोई अकाउंट, लॉगिन या क्लाउड सिंक आवश्यक नहीं है।</string>
+    <string name="welcome_privacy_point_2">कोई विज्ञापन, ट्रैकर या स्वास्थ्य-डेटा साझाकरण नहीं।</string>
+    <string name="welcome_privacy_point_3">कोई बैकग्राउंड क्लाउड सिंक नहीं; वैकल्पिक Gemini AI इनसाइट्स डिफ़ॉल्ट रूप से बंद हैं और पूरी तरह सहमति-आधारित हैं।</string>
+    <string name="welcome_privacy_point_4">अनुमान केवल जानकारी के लिए हैं — चिकित्सा निदान या गर्भनिरोधक नहीं।</string>
+    <string name="welcome_cta_continue">शुरू करें</string>
+    <string name="welcome_cta_skip">सेटअप छोड़ें और देखें</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">अपनी प्राथमिकताएं सेट करें</string>
+    <string name="onboarding_subtitle">नीचे दिया हर प्रश्न वैकल्पिक है। आप अभी छोड़ सकते हैं या बाद में मेरी सेहत में बदल सकते हैं।</string>
+    <string name="onboarding_lmp_label">पिछले पीरियड की शुरुआत की तारीख (वैकल्पिक)</string>
+    <string name="onboarding_lmp_placeholder">YYYY-MM-DD (उदा. 2026-11-10)</string>
+    <string name="onboarding_cycle_length_label">सामान्य साइकिल अवधि (दिन)</string>
+    <string name="onboarding_period_length_label">सामान्य पीरियड अवधि (दिन)</string>
+    <string name="onboarding_regularity_label">साइकिल नियमितता</string>
+    <string name="onboarding_regularity_regular">नियमित</string>
+    <string name="onboarding_regularity_irregular">अनियमित</string>
+    <string name="onboarding_regularity_not_sure">मुझे नहीं पता</string>
+    <string name="onboarding_language_label">पसंदीदा भाषा</string>
+    <string name="onboarding_language_note">अपनी पसंदीदा भाषा चुनें। ऐप की भाषा तुरंत बदल जाती है और इसी डिवाइस पर सेव रहती है।</string>
+    <string name="onboarding_reminders_label">वैकल्पिक स्थानीय रिमाइंडर</string>
+    <string name="onboarding_reminders_desc">जब आप रिमाइंडर चालू करेंगे तभी अनुमति मांगी जाएगी।</string>
+    <string name="onboarding_cta_save">CycleCare पर आगे बढ़ें</string>
+    <string name="onboarding_cta_skip">सब छोड़ें और शुरू करें</string>
+    <string name="onboarding_dont_know">मुझे नहीं पता</string>
+
+    <!-- Languages -->
+    <string name="lang_en">English</string>
+    <string name="lang_te">తెలుగు (Telugu)</string>
+    <string name="lang_kn">ಕನ್ನಡ (Kannada)</string>
+    <string name="lang_ta">தமிழ் (Tamil)</string>
+    <string name="lang_hi">हिन्दी (Hindi)</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">सुप्रभात</string>
+    <string name="home_cycle_day">साइकिल दिन %1$d</string>
+    <string name="home_empty_title">अभी कोई पीरियड दर्ज नहीं है</string>
+    <string name="home_empty_subtitle">ब्लीडिंग शुरू होने पर पीरियड लॉग दबाएं, या कभी भी लक्षण लॉग करें।</string>
+    <string name="home_countdown_title">अगली साइकिल काउंटडाउन</string>
+    <string name="home_countdown_days_many">%1$d दिन</string>
+    <string name="home_countdown_days_one">1 दिन</string>
+    <string name="home_countdown_due_today">आज संभावित</string>
+    <string name="home_countdown_until_label">अगली अनुमानित साइकिल शुरू होने तक</string>
+    <string name="home_countdown_overdue_label">बेसलाइन से आगे · बदला हुआ अनुमान</string>
+    <string name="home_countdown_estimated_start">अनुमानित शुरुआत: %1$s</string>
+    <string name="home_countdown_empty">स्थानीय Room काउंटडाउन चालू करने के लिए अपने पिछले पीरियड की शुरुआती तारीख लॉग करें।</string>
+    <string name="home_meds_title">दवा और सप्लीमेंट अलर्ट</string>
+    <string name="home_meds_empty">विटामिन, आयरन या नियमित दवाओं के लिए दैनिक स्थानीय रिमाइंडर सेट करें।</string>
+    <string name="home_meds_active">%1$d सक्रिय दैनिक अलर्ट · अगला: %2$s</string>
+    <string name="home_meds_cta">अलर्ट प्रबंधित करें</string>
+    <string name="home_next_period_label">अगला संभावित पीरियड</string>
+    <string name="home_next_period_value">लगभग %1$d दिन (%2$s)</string>
+    <string name="home_prediction_disclaimer">केवल अनुमान, गारंटी नहीं</string>
+    <string name="home_action_log_period">पीरियड लॉग करें</string>
+    <string name="home_action_log_symptoms">लक्षण लॉग करें</string>
+    <string name="home_fertility_title">फर्टिलिटी अनुमान</string>
+    <string name="home_fertility_window">संभावित फर्टाइल अवधि: %1$s</string>
+    <string name="home_fertility_caution">तारीखें अनिश्चित हैं। गर्भनिरोधक के लिए या \"सुरक्षित दिन\" मानकर कैलेंडर अनुमानों का उपयोग कभी न करें।</string>
+    <string name="home_quick_log_title">त्वरित वेलनेस लॉग</string>
+    <string name="home_quick_symptoms">लक्षण</string>
+    <string name="home_quick_pain">दर्द राहत</string>
+    <string name="home_quick_mood">मूड और नींद</string>
+    <string name="home_recent_notes_title">हाल के लक्षण प्रविष्टियां</string>
+    <string name="home_monthly_trends_title">मासिक रुझान</string>
+    <string name="home_monthly_trends_subtitle">आपके Room इतिहास से स्थानीय रूप से संकलित</string>
+    <string name="home_monthly_trends_full_cta">पूरे रुझान</string>
+    <string name="home_monthly_trends_avg_cycle_label">औसत साइकिल</string>
+    <string name="home_monthly_trends_cycle_count">%1$d साइकिल</string>
+    <string name="home_monthly_trends_cycle_one">1 साइकिल</string>
+    <string name="home_monthly_trends_cycle_baseline">अनुमानित बेसलाइन</string>
+    <string name="home_monthly_trends_cycle_needed">2+ पीरियड लॉग करें</string>
+    <string name="home_monthly_trends_symptom_days_label">लक्षण वाले दिन</string>
+    <string name="home_monthly_trends_avg_intensity_label">औसत तीव्रता</string>
+    <string name="home_monthly_trends_recurring_heading">बार-बार होने वाले लक्षण (%1$s)</string>
+    <string name="home_monthly_trends_empty">औसत साइकिल अवधि और मासिक लक्षण रुझान देखने के लिए पीरियड या दैनिक लक्षण लॉग करें।</string>
+    <string name="home_monthly_trends_log_cta">आज का चेक-इन लॉग करें</string>
+    <string name="home_monthly_trends_top_mood">%1$s में प्रमुख मूड: %2$s (%3$dदि)</string>
+
+    <!-- Hydration & Period-Friendly Habits Widgets -->
+    <string name="hydration_title">दैनिक हाइड्रेशन</string>
+    <string name="hydration_subtitle">पानी पीने को लॉग करने के लिए टैप करें — नियमित हाइड्रेशन सूजन और ऐंठन कम कर सकता है</string>
+    <string name="hydration_glasses_progress">%1$d / %2$d गिलास</string>
+    <string name="hydration_ml_progress">%1$d / %2$d मि.ली.</string>
+    <string name="hydration_goal_chip">लक्ष्य: %1$d मि.ली.</string>
+    <string name="hydration_add_glass">+1 गिलास (250 मि.ली.)</string>
+    <string name="hydration_add_bottle">+500 मि.ली.</string>
+    <string name="hydration_undo">-250 मि.ली.</string>
+    <string name="hydration_goal_reached">दैनिक हाइड्रेशन लक्ष्य पूरा हुआ</string>
+    <string name="hydration_habits_section_title">दैनिक आदतों का चेक-इन</string>
+    <string name="hydration_habits_steps_label">कदमों की संख्या</string>
+    <string name="hydration_habits_steps_placeholder">कदम</string>
+    <string name="hydration_habits_steps_set">सेट</string>
+    <string name="hydration_habits_running_label">दौड़</string>
+    <string name="hydration_habits_running_hint">आज दौड़ने पर चालू करें</string>
+    <string name="hydration_habits_junk_label">जंक फूड</string>
+    <string name="hydration_habits_junk_hint">प्रोसेस्ड स्नैक्स टॉगल या गिनें</string>
+    <string name="hydration_habits_junk_count">%1$d दर्ज</string>
+
+    <string name="habits_title">पीरियड-अनुकूल आदतें और ट्रिगर्स</string>
+    <string name="habits_subtitle">हल्की गतिविधि, पोषक विकल्प और क्रेविंग्स ट्रैक करें — कोई निर्णय नहीं, केवल पैटर्न</string>
+    <string name="habits_movement_section">गतिविधि और कोमल देखभाल</string>
+    <string name="habits_steps_label">चलने के कदम</string>
+    <string name="habits_steps_value">%1$d कदम</string>
+    <string name="habits_steps_custom">कदम सेट करें</string>
+    <string name="habits_steps_dialog_title">आज के चलने के कदम दर्ज करें</string>
+    <string name="habits_steps_dialog_hint">कदम (0 – 50,000)</string>
+    <string name="habits_run_label">दौड़ / कार्डियो</string>
+    <string name="habits_run_value">%1$d मि</string>
+    <string name="habits_stretch_label">स्ट्रेच / योग: %1$d मि</string>
+    <string name="habits_triggers_section">भोजन और क्रेविंग चेक-इन</string>
+    <string name="habits_triggers_note">लक्षणों के साथ प्रोसेस्ड स्नैक्स, चीनी या कैफीन को ट्रैक करने से पता चलता है कि ऐंठन या सूजन पर किसका असर होता है।</string>
+
+    <!-- Calendar & Period Tracking -->
+    <string name="calendar_title">कैलेंडर</string>
+    <string name="calendar_prev_month">पिछला महीना</string>
+    <string name="calendar_next_month">अगला महीना</string>
+    <string name="calendar_today">आज</string>
+    <string name="calendar_month_summary">%1$d पीरियड दिन · %2$d लक्षण दिन</string>
+    <string name="calendar_legend_logged">दर्ज पीरियड</string>
+    <string name="calendar_legend_predicted">अनुमानित पीरियड</string>
+    <string name="calendar_legend_symptoms">लक्षण</string>
+    <string name="calendar_legend_fertile">फर्टिलिटी अनुमान</string>
+    <string name="calendar_selected_date">चयनित तारीख: %1$s</string>
+    <string name="calendar_cycle_day_chip">साइकिल दिन %1$d</string>
+    <string name="calendar_no_entries">इस तारीख पर अभी कोई प्रविष्टि दर्ज नहीं है।</string>
+    <string name="calendar_add_entry">पीरियड लॉग करें</string>
+    <string name="calendar_view_details">तारीख विवरण</string>
+    <string name="calendar_quick_flow_title">इस तारीख के लिए दैनिक फ्लो</string>
+    <string name="calendar_prediction_title">डिवाइस पर साइकिल अनुमान</string>
+    <string name="calendar_prediction_period_range">अगला संभावित पीरियड: %1$s (%2$s – %3$s)</string>
+    <string name="calendar_prediction_fertile_range">अनुमानित फर्टाइल अवधि: %1$s – %2$s</string>
+    <string name="calendar_prediction_empty">अगले पीरियड और फर्टाइल अवधि के अनुमान देखने के लिए पीरियड शुरू होने की तारीख दर्ज करें।</string>
+    <string name="calendar_fertile_day_note">अनुमानित फर्टाइल अवधि (अनिश्चित — सुरक्षित दिनों के रूप में कभी उपयोग न करें)</string>
+
+    <!-- Period Entry & Date Details -->
+    <string name="period_entry_title">पीरियड लॉग करें</string>
+    <string name="period_start_date">शुरुआती तारीख (साइकिल दिन 1)</string>
+    <string name="period_end_date">समाप्ति तारीख (वैकल्पिक)</string>
+    <string name="period_ongoing">पीरियड जारी है</string>
+    <string name="period_flow_label">दैनिक फ्लो</string>
+    <string name="period_flow_spotting">स्पॉटिंग</string>
+    <string name="period_flow_light">हल्का</string>
+    <string name="period_flow_medium">मध्यम</string>
+    <string name="period_flow_heavy">अधिक</string>
+    <string name="period_spotting_rule">साइकिल दिन 1 मासिक धर्म ब्लीडिंग का पहला दिन होता है, स्पॉटिंग नहीं।</string>
+    <string name="period_notes_label">वैकल्पिक नोट्स (डिवाइस पर स्थानीय रूप से संग्रहीत)</string>
+    <string name="period_save_local">पीरियड प्रविष्टि सेव करें</string>
+    <string name="period_saved_feedback">पीरियड प्रविष्टि इस डिवाइस पर स्थानीय रूप से सेव की गई।</string>
+    <string name="period_history_title">दर्ज पीरियड्स</string>
+    <string name="period_delete">हटाएं</string>
+    <string name="date_details_title">तारीख विवरण</string>
+    <string name="date_details_open_symptoms">इस दिन के लक्षण लॉग करें</string>
+    <string name="date_details_open_pain">दर्द राहत सहायक खोलें</string>
+
+    <!-- Wellness, Symptoms & Pain Relief -->
+    <string name="wellness_title">वेलनेस</string>
+    <string name="wellness_subtitle">शारीरिक और भावनात्मक लक्षण दर्ज करें या सुरक्षित आराम मार्गदर्शन खोलें।</string>
+    <string name="wellness_card_symptoms_title">लक्षण डायरी</string>
+    <string name="wellness_card_symptoms_desc">ऐंठन, ऊर्जा, मूड, नींद, पाचन आदि ट्रैक करें।</string>
+    <string name="wellness_card_phase_journal_title">फेज़ जर्नल</string>
+    <string name="wellness_card_phase_journal_desc">अपने वर्तमान साइकिल चरण से जुड़े चिंतनशील नोट्स जोड़ें ताकि AI इनसाइट्स आपके मूड और लक्षणों के संदर्भ को समझ सकें।</string>
+    <string name="wellness_card_pain_title">दर्द राहत सहायक</string>
+    <string name="wellness_card_pain_desc">दर्द का आकलन करें, सुरक्षा मार्गदर्शन देखें और आराम के उपाय आज़माएं।</string>
+    <string name="wellness_card_comfort_title">आराम उपायों की सूची</string>
+    <string name="wellness_card_comfort_desc">सिकाई, हल्की गतिविधि, श्वास और मार्गदर्शन नोट्स।</string>
+
+    <!-- Phase Journal -->
+    <string name="phase_journal_title">फेज़ जर्नल</string>
+    <string name="phase_journal_subtitle">आपके वर्तमान साइकिल चरण से जुड़े नोट्स Gemini को आपके मूड और लक्षणों में बदलाव के पीछे के संदर्भ को समझने में मदद करते हैं।</string>
+    <string name="phase_journal_current_phase_badge">वर्तमान साइकिल चरण</string>
+    <string name="phase_journal_ai_context_note">ये नोट्स Room SQLite में निजी रूप से रहते हैं और जब आप विश्लेषण चुनते हैं तो वैकल्पिक Gemini AI इनसाइट्स को बेहतर बनाते हैं।</string>
+    <string name="phase_journal_prompts_title">इस चरण के लिए मार्गदर्शक प्रश्न (उपयोग करने के लिए टैप करें)</string>
+    <string name="phase_journal_composer_title">फेज़ चिंतन लिखें</string>
+    <string name="phase_journal_composer_edit_title">फेज़ चिंतन संपादित करें</string>
+    <string name="phase_journal_date_label">तारीख (YYYY-MM-DD)</string>
+    <string name="phase_journal_phase_label">साइकिल चरण</string>
+    <string name="phase_journal_tag_label">संदर्भ कारक (वैकल्पिक)</string>
+    <string name="phase_journal_mood_label">मूड झलक (वैकल्पिक)</string>
+    <string name="phase_journal_note_title_label">संक्षिप्त शीर्षक (वैकल्पिक)</string>
+    <string name="phase_journal_note_body_label">आपका चिंतनशील नोट</string>
+    <string name="phase_journal_note_body_placeholder">आज आपकी नींद, तनाव, काम या ऊर्जा के आसपास क्या चल रहा था?</string>
+    <string name="phase_journal_save">नोट सेव करें</string>
+    <string name="phase_journal_update">नोट अपडेट करें</string>
+    <string name="phase_journal_cancel_edit">संपादन रद्द करें</string>
+    <string name="phase_journal_saved_feedback">फेज़ चिंतन Room में स्थानीय रूप से सेव हो गया।</string>
+    <string name="phase_journal_history_title">सेव किए गए फेज़ नोट्स</string>
+    <string name="phase_journal_filter_all">सभी चरण</string>
+    <string name="phase_journal_empty">अभी कोई फेज़ नोट नहीं है। इस चरण में आपके मूड या लक्षणों को प्रभावित करने वाले कारण ऊपर लिखें।</string>
+    <string name="phase_journal_edit">संपादित करें</string>
+    <string name="phase_journal_delete">हटाएं</string>
+    <string name="home_phase_journal_title">फेज़ जर्नल</string>
+    <string name="home_phase_journal_empty">AI इनसाइट्स आपके मूड और लक्षणों के संदर्भ को बेहतर समझ सकें, इसके लिए अपने %1$s पर नोट लिखें।</string>
+    <string name="home_phase_journal_cta">नोट जोड़ें</string>
+    <string name="phase_journal_sentiment_title">समय के साथ भावनात्मक रुझान</string>
+    <string name="phase_journal_sentiment_subtitle">अपने फेज़ नोट्स में सकारात्मक बदलाव या तनाव के रुझान पहचानने के लिए Gemini का उपयोग करें।</string>
+    <string name="phase_journal_sentiment_privacy_note">डिफ़ॉल्ट रूप से बंद है। केवल जब आप अनुमति देकर विश्लेषण पर टैप करते हैं तभी सेव किए गए नोट्स Firebase AI Logic के माध्यम से भेजे जाते हैं।</string>
+    <string name="phase_journal_sentiment_consent_title">Gemini भावना विश्लेषण की अनुमति दें</string>
+    <string name="phase_journal_sentiment_disabled_title">भावना विश्लेषण बंद है</string>
+    <string name="phase_journal_sentiment_disabled_body">अपने नोट्स में सकारात्मक और नकारात्मक भावनात्मक रुझानों को चिह्नित करने के लिए वैकल्पिक Gemini AI चालू करें।</string>
+    <string name="phase_journal_sentiment_enable_cta">Gemini विश्लेषण चालू करें</string>
+    <string name="phase_journal_sentiment_analyze_cta">Gemini से भावनात्मक रुझानों का विश्लेषण करें</string>
+    <string name="phase_journal_sentiment_refresh_cta">विश्लेषण रीफ़्रेश करें</string>
+    <string name="phase_journal_sentiment_need_entries">भावनात्मक रुझान देखने के लिए पहले ऊपर कम से कम एक फेज़ नोट सेव करें।</string>
+    <string name="phase_journal_sentiment_loading">सकारात्मक और नकारात्मक रुझानों के लिए आपके नोट्स की जांच की जा रही है…</string>
+    <string name="phase_journal_sentiment_positive_heading">चिह्नित सकारात्मक बदलाव</string>
+    <string name="phase_journal_sentiment_negative_heading">चिह्नित नकारात्मक / तनाव रुझान</string>
+    <string name="phase_journal_sentiment_suggestion_heading">सहायक सुझाव</string>
+    <string name="phase_journal_sentiment_flag_positive">सकारात्मक</string>
+    <string name="phase_journal_sentiment_flag_negative">तनाव / नकारात्मक</string>
+    <string name="phase_journal_sentiment_flag_mixed">मिश्रित</string>
+    <string name="phase_journal_sentiment_flag_neutral">स्थिर</string>
+
+    <string name="symptom_log_title">लक्षण डायरी</string>
+    <string name="symptom_sheet_title">दैनिक लक्षण लॉग करें</string>
+    <string name="symptom_sheet_selected_date">तारीख: %1$s</string>
+    <string name="symptom_sheet_existing_title">इस तारीख को सेव किया गया (Room DB)</string>
+    <string name="symptom_sheet_close">बंद करें</string>
+    <string name="symptom_date_label">तारीख (YYYY-MM-DD)</string>
+    <string name="symptom_date_today_chip">आज</string>
+    <string name="symptom_date_yesterday_chip">कल</string>
+    <string name="symptom_mood_section_title">मूड</string>
+    <string name="symptom_energy_section_title">ऊर्जा स्तर</string>
+    <string name="symptom_flow_section_title">फ्लो की तीव्रता</string>
+    <string name="symptom_discomfort_section_title">शारीरिक संवेदनाएं और असुविधा</string>
+    <string name="symptom_other_section_title">नींद, तनाव और अन्य संकेत</string>
+    <string name="symptom_select_categories">लक्षण चुनें</string>
+    <string name="symptom_severity_label">शारीरिक असुविधा स्तर: %1$d / 10</string>
+    <string name="symptom_notes_label">वैकल्पिक नोट्स</string>
+    <string name="symptom_save">दैनिक चेक-इन सेव करें</string>
+    <string name="symptom_saved_feedback">दैनिक लक्षण चेक-इन Room में स्थानीय रूप से सेव किया गया।</string>
+    <string name="symptom_checkin_saved_title">दैनिक चेक-इन सारांश (%1$s)</string>
+    <string name="symptom_checkin_edit">चेक-इन संपादित करें</string>
+    <string name="symptom_checkin_delete">चेक-इन हटाएं</string>
+    <string name="symptom_checkin_history_title">हाल के दैनिक चेक-इन (Room DB)</string>
+    <string name="symptom_history_title">हाल ही में सेव किए गए लक्षण</string>
+
+    <string name="pain_title">दर्द आकलन</string>
+    <string name="pain_intensity_question">दर्द कितना तीव्र है?</string>
+    <string name="pain_intensity_value">%1$d / 10</string>
+    <string name="pain_location_question">आपको दर्द कहाँ महसूस हो रहा है?</string>
+    <string name="pain_type_question">यह कैसा महसूस होता है?</string>
+    <string name="pain_safety_title">तुरंत चिकित्सा सहायता कब लें</string>
+    <string name="pain_safety_body">अचानक या गंभीर दर्द, बेहोशी, बुखार, बहुत अधिक ब्लीडिंग, या संभावित गर्भावस्था के साथ पेल्विक दर्द में तुरंत चिकित्सा देखभाल की आवश्यकता हो सकती है। आराम के उपकरण चिकित्सा जांच का विकल्प नहीं हैं।</string>
+    <string name="pain_continue">आराम के उपाय देखें</string>
+
+    <string name="comfort_title">आराम के उपाय</string>
+    <string name="comfort_subtitle">जानकारी-आधारित स्व-देखभाल विकल्प। यदि दर्द या लक्षण बढ़ें तो तुरंत रोक दें।</string>
+    <string name="comfort_start_timer">टाइमर शुरू करें</string>
+    <string name="comfort_record_feedback">सत्र के बाद की प्रतिक्रिया दर्ज करें</string>
+
+    <string name="timer_title">आराम टाइमर</string>
+    <string name="timer_start">शुरू करें</string>
+    <string name="timer_pause">रोकें</string>
+    <string name="timer_reset">रीसेट करें</string>
+    <string name="timer_complete">पूरा करें और प्रतिक्रिया लॉग करें</string>
+    <string name="timer_safety_note">गर्म पैक का उपयोग करते समय गर्मी और त्वचा के बीच कपड़ा रखें। हीटिंग डिवाइस चालू रखकर न सोएं।</string>
+
+    <string name="feedback_title">सत्र प्रतिक्रिया</string>
+    <string name="feedback_pain_before">पहले दर्द: %1$d / 10</string>
+    <string name="feedback_pain_after">बाद में दर्द: %1$d / 10</string>
+    <string name="feedback_feeling_label">बाद में कैसा महसूस हुआ?</string>
+    <string name="feedback_save">प्रतिक्रिया सेव करें</string>
+    <string name="feedback_saved">स्थानीय रूप से सेव: आपने दर्ज किया कि यह आराम सत्र कैसा लगा। व्यक्तिगत अनुभव अलग हो सकते हैं।</string>
+
+    <!-- Insights -->
+    <string name="insights_title">इनसाइट्स</string>
+    <string name="insights_subtitle">आपके Room इतिहास से स्थानीय पैटर्न, और वैकल्पिक ऑन-डिमांड Gemini जीवनशैली इनसाइट्स।</string>
+    <string name="insights_avg_cycle">औसत साइकिल अवधि</string>
+    <string name="insights_avg_period">औसत पीरियड अवधि</string>
+    <string name="insights_variability">साइकिल सीमा</string>
+    <string name="insights_valid_cycles">उपयोग किए गए मान्य साइकिल</string>
+    <string name="insights_recent_cycles_title">हाल की साइकिल अवधियां</string>
+    <string name="insights_symptom_summary_title">दर्ज लक्षण और आराम लॉग</string>
+    <string name="insights_trends_title">3-महीने के लक्षण रुझान</string>
+    <string name="insights_trends_subtitle">आपके दर्ज पीरियड दिनों के साथ दैनिक लक्षण तीव्रता (1–10)।</string>
+    <string name="insights_trends_filter_all">सभी</string>
+    <string name="insights_trends_compare_title">किसी अन्य लक्षण से तुलना करें</string>
+    <string name="insights_trends_compare_none">कोई तुलना नहीं</string>
+    <string name="insights_trends_compare_preset_cramps_mood">ऐंठन बनाम मूड तुलना</string>
+    <string name="insights_trends_correlation_title">सहसंबंध और सह-घटना</string>
+    <string name="insights_trends_legend_intensity">तीव्रता</string>
+    <string name="insights_trends_legend_period">पीरियड दिन</string>
+    <string name="insights_trends_legend_month">महीना</string>
+    <string name="insights_trends_tap_prompt">किसी भी दर्ज दिन को देखने के लिए चार्ट पर टैप या ड्रैग करें।</string>
+    <string name="insights_trends_empty_title">पिछले 3 महीनों में कोई लक्षण लॉग नहीं हुए</string>
+    <string name="insights_trends_empty_body">तीन महीनों में आपकी साइकिल के दौरान तीव्रता कैसे बदलती है यह देखने के लिए लक्षण लॉग करें।</string>
+    <string name="insights_trends_period_overlap">पीरियड के दौरान: %1$d दि</string>
+    <string name="insights_trends_pre_period_overlap">पीरियड से 1–5दि पहले: %1$d दि</string>
+    <string name="insights_trends_total_days">%1$d लक्षण दिन</string>
+    <string name="insights_non_causal_note">CycleCare बिना किसी हार्मोनल या नैदानिक दावे के आपके द्वारा दर्ज तारीखों और पैटर्न का वर्णन करता है।</string>
+    <string name="insights_not_enough_data">अभी पर्याप्त जानकारी नहीं है — कम से कम 2 पूरे साइकिल के बाद अनुमान स्पष्ट हो जाते हैं।</string>
+
+    <!-- Gemini AI Insights -->
+    <string name="ai_insights_title">व्यक्तिगत AI इनसाइट्स</string>
+    <string name="ai_insights_badge">Gemini</string>
+    <string name="ai_insights_intro">अपने दर्ज साइकिल चरणों, 3-महीने के लक्षण रुझानों, हाइड्रेशन, गतिविधि और आहार आदतों से व्यक्तिगत जीवनशैली सुझाव प्राप्त करें।</string>
+    <string name="ai_insights_privacy_note">डिफ़ॉल्ट रूप से बंद। जब आप सहमति देते हैं और Analyze दबाते हैं, केवल तभी आपके लॉग किए गए आंकड़ों का पहचान-रहित सारांश Firebase AI Logic द्वारा भेजा जाता है।</string>
+    <string name="ai_insights_consent_title">वैकल्पिक Gemini AI इनसाइट्स की अनुमति दें</string>
+    <string name="ai_insights_consent_body">जब आप Analyze दबाएं, तब मांग पर न्यूनतम और पहचान-रहित साइकिल व लक्षण सारांश भेजें।</string>
+    <string name="ai_insights_disabled_title">Gemini AI इनसाइट्स बंद हैं</string>
+    <string name="ai_insights_disabled_body">CycleCare 100% ऑन-डिवाइस मोड में चल रहा है। Gemini से व्यक्तिगत जीवनशैली सुझाव पाने के लिए ऊपर वैकल्पिक AI इनसाइट्स चालू करें।</string>
+    <string name="ai_insights_enable_cta">AI इनसाइट्स चालू करें</string>
+    <string name="ai_insights_cta">Gemini से रुझानों का विश्लेषण करें</string>
+    <string name="ai_insights_refresh_cta">विश्लेषण रीफ्रेश करें</string>
+    <string name="ai_insights_retry_cta">फिर प्रयास करें</string>
+    <string name="ai_insights_need_data">पहले कम से कम एक पीरियड, लक्षण, फेज़ नोट या दैनिक आदत लॉग करें ताकि Gemini आपके इतिहास के अनुसार सुझाव दे सके।</string>
+    <string name="ai_insights_phase_context_count">%1$d फेज़ जर्नल नोट AI संदर्भ को समृद्ध कर रहे हैं</string>
+    <string name="ai_insights_phase_context_empty">तनाव, नींद या भावनात्मक संदर्भ समझाने के लिए फेज़ जर्नल नोट जोड़ें।</string>
+    <string name="ai_insights_phase_context_cta">फेज़ जर्नल</string>
+    <string name="ai_insights_loading">आपके 3-महीने के लक्षण पैटर्न और दैनिक आदतों का विश्लेषण किया जा रहा है…</string>
+    <string name="ai_insights_summary_heading">रुझान सारांश</string>
+    <string name="ai_insights_patterns_heading">देखे गए प्रमुख पैटर्न</string>
+    <string name="ai_insights_recommendations_heading">व्यक्तिगत जीवनशैली सुझाव</string>
+    <string name="ai_insights_next_focus_heading">आपके अगले साइकिल चरण के लिए फोकस</string>
+
+    <!-- Automated Symptom Pattern Alerts -->
+    <string name="pattern_alerts_title">स्वचालित पैटर्न अलर्ट</string>
+    <string name="pattern_alerts_subtitle">बार-बार होने वाले तीव्र दर्द, भारी/लंबे समय तक ब्लीडिंग, लगातार लक्षण या असामान्य साइकिल बदलावों के लिए आपके स्थानीय Room इतिहास की जांच करता है।</string>
+    <string name="pattern_alerts_badge_clear">निगरानी सक्रिय</string>
+    <string name="pattern_alerts_badge_active">%1$d समीक्षा के लिए</string>
+    <string name="pattern_alerts_empty_title">कोई असामान्य दोहराव वाला पैटर्न नहीं मिला</string>
+    <string name="pattern_alerts_empty_body">CycleCare नए पीरियड, फ्लो, लक्षण और दर्द लॉग की स्थानीय रूप से जांच करता है और यदि कोई दोहराव वाला रुझान डॉक्टर से परामर्श का संकेत दे तो आपको सूचित करता है।</string>
+    <string name="pattern_alerts_consult_heading">विशेषज्ञ से कब सलाह लें</string>
+    <string name="pattern_alerts_evidence_dates">दर्ज तारीखें: %1$s</string>
+    <string name="pattern_alerts_mark_reviewed">समीक्षित चिह्नित करें</string>
+    <string name="pattern_alerts_export_report">डॉक्टर के लिए इतिहास एक्सपोर्ट करें</string>
+    <string name="pattern_alerts_restore_dismissed">समीक्षित %1$d अलर्ट पुनर्स्थापित करें</string>
+    <string name="pattern_alerts_home_title">असामान्य लक्षण पैटर्न दिखा</string>
+    <string name="pattern_alerts_home_more">आपके हाल के लॉग में %1$d दोहराव वाले पैटर्न मिले हैं। विवरण देखें और आवश्यकता होने पर स्वास्थ्य विशेषज्ञ से परामर्श लें।</string>
+    <string name="pattern_alerts_home_cta">मार्गदर्शन देखें</string>
+    <string name="pattern_alerts_manage_notifications">अलर्ट सूचनाएं प्रबंधित करें</string>
+    <string name="pattern_alerts_non_diagnostic_footer">स्वचालित अलर्ट केवल लॉग किए गए पैटर्न दिखाते हैं और चिकित्सा मूल्यांकन या निदान का विकल्प नहीं हैं।</string>
+
+    <!-- My Health, Settings, Reminders, Backup, Delete, Privacy -->
+    <string name="my_health_title">मेरी सेहत</string>
+    <string name="cd_profile_avatar">प्रोफ़ाइल अवतार</string>
+    <string name="cd_toggle_dark_mode">डार्क मोड बदलें</string>
+    <string name="settings_profile_avatar_section">प्रोफ़ाइल चित्र और आइकन</string>
+    <string name="settings_profile_avatar_subtitle">एक शांत आइकन या इस डिवाइस पर निजी रूप से सेव फोटो से अपना CycleCare अवतार सजाएं।</string>
+    <string name="settings_profile_pick_photo">फोटो चुनें</string>
+    <string name="settings_profile_remove_photo">फोटो हटाएं</string>
+    <string name="settings_profile_icons_label">या प्रोफ़ाइल आइकन चुनें</string>
+    <string name="settings_profile_photo_active">कस्टम फोटो डिवाइस पर निजी रूप से सेव है</string>
+    <string name="settings_profile_section">प्रोफ़ाइल और प्राथमिकताएं</string>
+    <string name="settings_appearance_label">रूप और डार्क मोड</string>
+    <string name="settings_appearance_night_note">रात में लक्षण लॉग करते समय आंखों का तनाव कम करने के लिए डार्क मोड चुनें, या Android के अनुसार सिस्टम चुनें।</string>
+    <string name="settings_theme_system">सिस्टम</string>
+    <string name="settings_theme_light">लाइट</string>
+    <string name="settings_theme_dark">डार्क</string>
+    <string name="settings_color_theme_label">कस्टम रंग थीम</string>
+    <string name="settings_color_theme_note">सभी थीम दिन के शांत रंगों और कम रोशनी वाले डार्क मोड के बीच स्वतः समायोजित होती हैं।</string>
+    <string name="settings_language_label">भाषा</string>
+    <string name="settings_cycle_pattern_label">साइकिल पैटर्न (स्थानीय अनुमान इंजन द्वारा प्रयुक्त)</string>
+    <string name="settings_cycle_pattern_note">अनिश्चितता सीमा बढ़ाने और 120 दिनों तक मान्य साइकिल पहचान बढ़ाने के लिए PCOS / PCOD या अनियमित चुनें।</string>
+    <string name="settings_reminders_item">स्थानीय रिमाइंडर</string>
+    <string name="settings_reminders_sub">सहमति-आधारित, गोपनीय लॉक-स्क्रीन संदेश</string>
+    <string name="settings_privacy_section">गोपनीयता और डेटा नियंत्रण</string>
+    <string name="settings_storage_label">स्वास्थ्य डेटा संग्रहण</string>
+    <string name="settings_storage_value">केवल इस डिवाइस पर (Room SQLite स्थानीय डेटाबेस)</string>
+    <string name="settings_ai_insights_title">वैकल्पिक Gemini AI इनसाइट्स</string>
+    <string name="settings_ai_insights_sub">डिफ़ॉल्ट रूप से बंद · केवल Analyze दबाने पर ही न्यूनतम आंकड़ा सारांश भेजता है</string>
+    <string name="settings_export_backup">स्थानीय बैकअप एक्सपोर्ट</string>
+    <string name="settings_export_sub">एन्क्रिप्टेड बैकअप (.ccbak) या स्थानीय JSON / CSV सेव करें</string>
+    <string name="settings_import_backup">बैकअप इम्पोर्ट करें</string>
+    <string name="settings_import_sub">एन्क्रिप्टेड या JSON बैकअप से स्थानीय रिकॉर्ड पुनर्स्थापित करें</string>
+    <string name="settings_delete_all">सभी स्वास्थ्य डेटा हटाएं</string>
+    <string name="settings_privacy_safety">गोपनीयता और चिकित्सा सुरक्षा जानकारी</string>
+    <string name="settings_edit_onboarding">ऑनबोर्डिंग प्राथमिकताएं देखें</string>
+
+    <string name="reminders_title">स्थानीय रिमाइंडर</string>
+    <string name="reminders_local_note">Android AlarmManager का उपयोग करके आपके डिवाइस पर स्थानीय रूप से शेड्यूल किए जाते हैं। कोई क्लाउड पुश सर्वर उपयोग नहीं होता, और डिवाइस रीस्टार्ट होने पर अलार्म स्वतः रीशेड्यूल हो जाते हैं।</string>
+    <string name="reminders_permission_title">सूचना अनुमति दें</string>
+    <string name="reminders_permission_body">जब आप रिमाइंडर चालू करते हैं तभी CycleCare सूचना अनुमति मांगता है। दैनिक लक्षण और साइकिल चरण अलर्ट पाने के लिए अनुमति दें।</string>
+    <string name="reminders_permission_grant_cta">सूचनाओं की अनुमति दें</string>
+    <string name="reminders_permission_settings_cta">ऐप सूचना सेटिंग खोलें</string>
+    <string name="reminders_permission_granted">इस डिवाइस पर सिस्टम सूचनाएं अनुमत हैं।</string>
+    <string name="reminders_discreet_preview_title">डिफ़ॉल्ट लॉक-स्क्रीन पूर्वावलोकन</string>
+    <string name="reminders_discreet_preview_body">\"आपके लिए एक रिमाइंडर है\" — गोपनीय मोड चालू होने पर साइकिल, पीरियड और लक्षण विवरण लॉक स्क्रीन पर छिपे रहते हैं।</string>
+    <string name="reminders_discreet_unlocked_preview_body">विस्तृत रिमाइंडर (जैसे आगामी साइकिल चरण या लक्षण चेक-इन) लॉक स्क्रीन पर भी दिखते हैं।</string>
+    <string name="reminders_discreet_toggle_title">गोपनीय लॉक-स्क्रीन सूचनाएं</string>
+    <string name="reminders_discreet_toggle_sub">लॉक स्क्रीन पर साइकिल चरण और लक्षण टेक्स्ट छिपाएं</string>
+    <string name="reminders_expected_period">संभावित पीरियड रिमाइंडर</string>
+    <string name="reminders_expected_period_sub">आपकी अनुमानित पीरियड अवधि से पहले सूचित करता है</string>
+    <string name="reminders_cycle_checkin">आगामी साइकिल चरण अलर्ट</string>
+    <string name="reminders_cycle_checkin_sub">मिड-साइकिल / फर्टाइल अवधि और लेट-ल्यूटियल बदलाव से पहले सूचित करता है</string>
+    <string name="reminders_symptom_checkin">दैनिक लक्षण लॉगिंग रिमाइंडर</string>
+    <string name="reminders_symptom_checkin_sub">ऐंठन, मूड, थकान या फ्लो दर्ज करने के लिए दैनिक AlarmManager संकेत</string>
+    <string name="reminders_pattern_alerts">स्वचालित असामान्य लक्षण अलर्ट</string>
+    <string name="reminders_pattern_alerts_sub">बार-बार तीव्र दर्द, भारी ब्लीडिंग या असामान्य साइकिल पैटर्न दिखने पर स्थानीय रूप से सूचित करें</string>
+    <string name="reminders_time_label">दैनिक रिमाइंडर समय</string>
+    <string name="reminders_lead_days_label">अनुमानित पीरियड से पहले सूचित करें</string>
+    <string name="reminders_lead_days_chip">%1$d दि पहले</string>
+    <string name="reminders_schedule_title">शेड्यूल किए गए स्थानीय अलार्म (AlarmManager)</string>
+    <string name="reminders_schedule_empty">कोई सक्रिय रिमाइंडर शेड्यूल नहीं है। स्थानीय अलार्म शेड्यूल करने के लिए ऊपर कोई रिमाइंडर चालू करें।</string>
+    <string name="reminders_test_button">अभी नमूना रिमाइंडर भेजें</string>
+    <string name="reminders_test_sent_feedback">नमूना गोपनीय सूचना स्थानीय रूप से भेजी गई।</string>
+    <string name="meds_section_title">दवा और सप्लीमेंट रिमाइंडर</string>
+    <string name="meds_section_subtitle">सप्लीमेंट या नियमित दवाओं के लिए दैनिक स्थानीय AlarmManager अलर्ट शेड्यूल करें। यह खुराक सलाह नहीं है।</string>
+    <string name="meds_name_label">दवा या सप्लीमेंट का नाम</string>
+    <string name="meds_note_label">वैकल्पिक दिनचर्या नोट (उदा. नाश्ते के साथ)</string>
+    <string name="meds_time_label">दैनिक अलर्ट समय (24घं HH:mm)</string>
+    <string name="meds_custom_time_label">कस्टम समय (HH:mm)</string>
+    <string name="meds_add_cta">दैनिक अलर्ट शेड्यूल करें</string>
+    <string name="meds_empty_list">अभी कोई दवा या सप्लीमेंट अलर्ट नहीं है। प्रीसेट चुनें या ऊपर नाम लिखें।</string>
+    <string name="meds_disclaimer">केवल व्यक्तिगत दिनचर्या अलर्ट — अपने डॉक्टर के निर्देशों का पालन करें।</string>
+
+    <string name="export_title">स्थानीय बैकअप एक्सपोर्ट</string>
+    <string name="export_description">अपने पीरियड, दैनिक फ्लो, लक्षण, चेक-इन, दर्द लॉग, आदतों और रिमाइंडर की निजी कॉपी सेव करें। एन्क्रिप्टेड (.ccbak) में AES-256-GCM सुरक्षा होती है।</string>
+    <string name="export_format_label">फ़ाइल फ़ॉर्मेट चुनें</string>
+    <string name="export_summary_title">एक्सपोर्ट के लिए तैयार रिकॉर्ड</string>
+    <string name="export_summary_counts">%1$d पीरियड · %2$d चेक-इन व फ्लो · %3$d लक्षण · %4$d दर्द, आदतें व दवाएं</string>
+    <string name="export_preview_title">फ़ाइल पूर्वावलोकन</string>
+    <string name="export_empty_notice">अभी कोई स्वास्थ्य रिकॉर्ड लॉग नहीं हुआ है। बैकअप फ़ाइल बनाने के लिए पहले कोई पीरियड या लक्षण दर्ज करें।</string>
+    <string name="export_passphrase_label">एन्क्रिप्शन पासफ़्रेज़ (कम से कम 6 अक्षर)</string>
+    <string name="export_confirm_passphrase_label">पासफ़्रेज़ की पुष्टि करें</string>
+    <string name="export_passphrase_warning">इस पासफ़्रेज़ को सुरक्षित रखें। बैकअप आपके डिवाइस पर AES-256-GCM से एन्क्रिप्ट होते हैं — खोया हुआ पासफ़्रेज़ CycleCare वापस नहीं ला सकता।</string>
+    <string name="export_passphrase_mismatch">पासफ़्रेज़ अभी मेल नहीं खाते।</string>
+    <string name="export_cta">बैकअप फ़ाइल सेव करें</string>
+    <string name="export_local_notice">Android के सिस्टम फ़ाइल पिकर का उपयोग करके आपके डिवाइस पर स्थानीय रूप से फ़ाइलें बनाई जाती हैं — कोई इंटरनेट अनुमति या क्लाउड अपलोड नहीं होता।</string>
+    <string name="export_success_feedback">बैकअप %1$s के रूप में स्थानीय रूप से सेव हुआ (%2$d रिकॉर्ड)।</string>
+    <string name="export_cancelled_feedback">एक्सपोर्ट रद्द किया गया — कोई फ़ाइल नहीं लिखी गई।</string>
+
+    <string name="import_title">बैकअप इम्पोर्ट करें</string>
+    <string name="import_description">CycleCare एन्क्रिप्टेड (.ccbak) या JSON बैकअप फ़ाइल चुनें। किसी भी स्थानीय Room रिकॉर्ड को बदलने से पहले CycleCare पूरी फ़ाइल और पासफ़्रेज़ की जांच करता है।</string>
+    <string name="import_cta">बैकअप फ़ाइल चुनें</string>
+    <string name="import_validation_notice">प्री-कमिट सत्यापन मौजूदा Room रिकॉर्ड्स को छूने से पहले संरचना, स्कीमा संस्करण और AES-GCM डिक्रिप्शन की जांच करता है।</string>
+    <string name="import_selected_file">चयनित फ़ाइल: %1$s</string>
+    <string name="import_passphrase_label">बैकअप पासफ़्रेज़</string>
+    <string name="import_passphrase_hint">यह एन्क्रिप्टेड बैकअप बनाते समय उपयोग किया गया पासफ़्रेज़ दर्ज करें।</string>
+    <string name="import_restore_mode_label">पुनर्स्थापना तरीका</string>
+    <string name="import_mode_replace">मौजूदा डेटा बदलें</string>
+    <string name="import_mode_merge">मौजूदा डेटा में मिलाएं</string>
+    <string name="import_mode_replace_note">एक ही एटॉमिक Room ट्रांज़ैक्शन में मौजूदा स्थानीय रिकॉर्ड को इस बैकअप से बदल देता है।</string>
+    <string name="import_mode_merge_note">एक ही Room ट्रांज़ैक्शन में मौजूदा रिकॉर्ड रखते हुए इस बैकअप की प्रविष्टियां जोड़ता या अपडेट करता है।</string>
+    <string name="import_restore_cta">सत्यापित करें और बैकअप पुनर्स्थापित करें</string>
+    <string name="import_restoring">सत्यापित और पुनर्स्थापित हो रहा है…</string>
+
+    <string name="delete_title">सभी स्वास्थ्य डेटा हटाएं</string>
+    <string name="delete_warning">यह इस डिवाइस से स्थानीय रूप से संग्रहीत सभी पीरियड रिकॉर्ड, दैनिक फ्लो लॉग, लक्षण, दर्द लॉग, आराम सत्र और प्राथमिकताएं स्थायी रूप से हटा देता है। इसे वापस नहीं किया जा सकता।</string>
+    <string name="delete_confirm_checkbox">मैं समझता/समझती हूँ कि सभी स्थानीय स्वास्थ्य डेटा स्थायी रूप से हटा दिया जाएगा।</string>
+    <string name="delete_cta">सभी डेटा हटाएं</string>
+    <string name="delete_done">ऑन-डिवाइस Room डेटाबेस से सभी स्थानीय स्वास्थ्य रिकॉर्ड हटा दिए गए हैं।</string>
+
+    <string name="privacy_safety_title">गोपनीयता और चिकित्सा सुरक्षा</string>
+    <string name="privacy_section_title">लोकल-फर्स्ट गोपनीयता मॉडल</string>
+    <string name="privacy_section_body">CycleCare आपके पीरियड, लक्षण, चेक-इन, आदत और दवा रिमाइंडर रिकॉर्ड बिना किसी अकाउंट, विज्ञापन या बैकग्राउंड क्लाउड सिंक के इसी डिवाइस पर Room SQLite डेटाबेस में स्थानीय रूप से रखता है। वैकल्पिक Gemini AI विश्लेषण डिफ़ॉल्ट रूप से बंद है और केवल तभी न्यूनतम आंकड़ा सारांश भेजता है जब आप स्पष्ट रूप से सहमति देकर Analyze दबाते हैं।</string>
+    <string name="safety_section_title">चिकित्सा सुरक्षा और सीमाएं</string>
+    <string name="safety_section_body">CycleCare एक व्यक्तिगत रिकॉर्ड और शैक्षणिक उपकरण है। यह PCOS, एंडोमेट्रियोसिस, फाइब्रॉएड या अन्य स्थितियों का निदान नहीं करता, दवा की खुराक की सलाह नहीं देता, और \"सुरक्षित दिन\" पहचानने या गर्भावस्था रोकने के लिए इसका उपयोग कभी नहीं किया जाना चाहिए।</string>
+
+    <string name="cd_delete_entry">प्रविष्टि हटाएं</string>
+
+    <!-- Security & App Lock -->
+    <string name="security_db_encrypted_badge">SQLCipher + Keystore एन्क्रिप्टेड</string>
+    <string name="security_section_title">ऐप लॉक और डेटाबेस सुरक्षा</string>
+    <string name="security_db_encryption_note">आपका स्थानीय SQLite डेटाबेस कुंजी Android Keystore AES-256-GCM से सुरक्षित है। अतिरिक्त गोपनीयता के लिए वैकल्पिक पिन और बायोमेट्रिक अनलॉक जोड़ें।</string>
+    <string name="app_lock_gate_title">CycleCare लॉक है</string>
+    <string name="app_lock_gate_subtitle">अपना निजी स्वास्थ्य डेटा खोलने के लिए पिन दर्ज करें या बायोमेट्रिक्स का उपयोग करें।</string>
+    <string name="app_lock_pin_label">पिन (4–8 अंक)</string>
+    <string name="app_lock_unlock_cta">CycleCare अनलॉक करें</string>
+    <string name="app_lock_wrong_pin">गलत पिन। %1$d प्रयास शेष हैं।</string>
+    <string name="app_lock_locked_out">बहुत अधिक प्रयास। %1$d सेकंड में पुनः प्रयास करें।</string>
+    <string name="app_lock_biometric_cta">बायोमेट्रिक्स से अनलॉक करें</string>
+    <string name="app_lock_biometric_prompt_title">CycleCare अनलॉक करें</string>
+    <string name="app_lock_biometric_prompt_subtitle">अपने निजी स्वास्थ्य रिकॉर्ड तक पहुँचने के लिए पहचान सत्यापित करें</string>
+    <string name="app_lock_use_pin">पिन उपयोग करें</string>
+    <string name="app_lock_enable_pin">ऐप पिन सेट करें</string>
+    <string name="app_lock_change_pin">पिन बदलें</string>
+    <string name="app_lock_disable_pin">पिन हटाएं</string>
+    <string name="app_lock_pin_removed">ऐप पिन हटा दिया गया।</string>
+    <string name="app_lock_new_pin_label">नया पिन (4–8 अंक)</string>
+    <string name="app_lock_confirm_pin_label">पिन की पुष्टि करें</string>
+    <string name="app_lock_pin_format_error">4 से 8 अंकों का पिन दर्ज करें।</string>
+    <string name="app_lock_pin_mismatch">पिन मेल नहीं खाते।</string>
+    <string name="app_lock_pin_saved">ऐप लॉक पिन सक्षम हो गया।</string>
+    <string name="app_lock_save_pin">पिन सहेजें</string>
+    <string name="app_lock_biometric_toggle_title">बायोमेट्रिक अनलॉक</string>
+    <string name="app_lock_biometric_toggle_sub">अपने पिन के साथ फ़िंगरप्रिंट या फ़ेस अनलॉक उपयोग करें</string>
+    <string name="app_lock_biometric_unavailable">इस डिवाइस पर बायोमेट्रिक हार्डवेयर उपलब्ध या सेट नहीं है</string>
+    <string name="app_lock_hide_recents_title">Recents में प्रीव्यू छिपाएं</string>
+    <string name="app_lock_hide_recents_sub">स्क्रीनशॉट रोकता है और ऐप स्विचर थंबनेल छिपाता है</string>
+    <string name="app_lock_biometric_only_subtitle">अपने निजी स्वास्थ्य रिकॉर्ड देखने के लिए फ़िंगरप्रिंट या फ़ेस अनलॉक का उपयोग करें।</string>
+    <string name="app_lock_biometric_cancel">रद्द करें</string>
+    <string name="app_lock_biometric_not_recognized">फ़िंगरप्रिंट या चेहरा पहचाना नहीं गया। पुनः प्रयास करें।</string>
+    <string name="app_lock_biometric_not_enrolled">इस डिवाइस पर अभी कोई फ़िंगरप्रिंट या फ़ेस सेट नहीं है।</string>
+    <string name="app_lock_biometric_enroll_cta">सेटिंग्स में फ़िंगरप्रिंट या फ़ेस सेट करें</string>
+    <string name="app_lock_biometric_active_badge">ऐप लॉक सक्रिय</string>
+    <string name="app_lock_biometric_hardware_ready_sub">CycleCare खोलने या वापस आने पर फ़िंगरप्रिंट या फ़ेस अनलॉक आवश्यक करें</string>
+    <string name="app_lock_biometric_recovery_note">इस डिवाइस पर बायोमेट्रिक अनलॉक उपलब्ध नहीं है और कोई ऐप पिन सेट नहीं है।</string>
+    <string name="app_lock_biometric_recovery_cta">बायोमेट्रिक लॉक अक्षम करें और जारी रखें</string>
+
+    <!-- Health Connect & Connected Health -->
+    <string name="health_connect_rationale_title">Health Connect गोपनीयता</string>
+    <string name="health_connect_rationale_heading">CycleCare Health Connect अनुमति क्यों मांगता है</string>
+    <string name="health_connect_rationale_body">CycleCare केवल आपकी स्वीकृत सीमित अनुमतियाँ मांगता है: मासिक धर्म अवधि (पढ़ें/लिखें), कदम (पढ़ें), दौड़ सत्र (पढ़ें), और बेसल बॉडी तापमान (पढ़ें)। डेटा आपके डिवाइस पर एन्क्रिप्टेड Room डेटाबेस में रहता है।</string>
+    <string name="health_connect_rationale_privacy_title">ऑफ़लाइन-प्रथम और उपयोगकर्ता-नियंत्रित</string>
+    <string name="health_connect_rationale_privacy_body">CycleCare Health Connect रिकॉर्ड कभी बाहरी सर्वर पर अपलोड नहीं करता और आप कभी भी अनुमतियाँ हटा सकते हैं।</string>
+    <string name="health_connect_rationale_close">बंद करें</string>
+
+    <string name="connected_health_title">कनेक्टेड हेल्थ और शेयरिंग</string>
+    <string name="settings_connected_health_title">कनेक्टेड हेल्थ और पार्टनर शेयरिंग</string>
+    <string name="settings_connected_health_sub">Health Connect सिंक, डिवाइस स्टेप सेंसर और एन्क्रिप्टेड स्नैपशॉट शेयरिंग</string>
+    <string name="cloud_sync_off_badge">ऑफ़लाइन-प्रथम · क्लाउड सिंक बंद</string>
+    <string name="cloud_sync_off_title">सभी रिकॉर्ड इसी डिवाइस पर रहते हैं</string>
+    <string name="cloud_sync_off_body">क्लाउड अकाउंट सिंक सक्रिय नहीं है। आप एन्क्रिप्टेड स्थानीय बैकअप और चुनिंदा पार्टनर स्नैपशॉट से अपना डेटा नियंत्रित करती हैं।</string>
+    <string name="health_connect_section_title">Android Health Connect</string>
+    <string name="hc_status_available">Health Connect तैयार · %1$d/%2$d अनुमतियाँ स्वीकृत</string>
+    <string name="hc_status_update_required">इस डिवाइस पर Health Connect अपडेट आवश्यक है</string>
+    <string name="hc_status_not_installed">इस डिवाइस पर Health Connect इंस्टॉल या उपलब्ध नहीं है</string>
+    <string name="hc_status_unsupported">Health Connect के लिए Android 8.0 या नया आवश्यक है</string>
+    <string name="hc_scopes_summary">सीमित अनुमतियाँ: मासिक धर्म (पढ़ें/लिखें), कदम (पढ़ें), दौड़ (पढ़ें), BBT (पढ़ें)।</string>
+    <string name="hc_grant_permissions_cta">Health Connect अनुमतियाँ प्रबंधित करें</string>
+    <string name="hc_sync_now_cta">Health Connect से सिंक करें</string>
+    <string name="hc_export_periods_cta">HC में पीरियड लिखें</string>
+
+    <string name="step_sensor_section_title">ऑन-डिवाइस स्टेप काउंटर</string>
+    <string name="step_sensor_current_steps">आज दर्ज: %1$d कदम</string>
+    <string name="step_sensor_available">हार्डवेयर स्टेप काउंटर सेंसर उपलब्ध है</string>
+    <string name="step_sensor_permission_needed">हार्डवेयर कदम पढ़ने के लिए एक्टिविटी रिकग्निशन अनुमति आवश्यक है</string>
+    <string name="step_sensor_permission_denied">अनुमति अस्वीकृत। आप अभी भी कदम मैन्युअल रूप से दर्ज कर सकती हैं।</string>
+    <string name="step_sensor_unavailable">इस डिवाइस पर हार्डवेयर स्टेप सेंसर उपलब्ध नहीं है</string>
+    <string name="step_sensor_read_cta">डिवाइस सेंसर से कदम पढ़ें</string>
+
+    <string name="partner_share_section_title">एन्क्रिप्टेड पार्टनर / केयरगिवर स्नैपशॉट</string>
+    <string name="partner_share_description">Android Share Sheet के ज़रिए साझा करने के लिए पासफ़्रेज़-एन्क्रिप्टेड (.ccbak) स्नैपशॉट में क्या शामिल करना है चुनें।</string>
+    <string name="partner_share_opt_cycle">चक्र सारांश और पीरियड इतिहास</string>
+    <string name="partner_share_opt_symptoms">लक्षण और दर्द सारांश</string>
+    <string name="partner_share_opt_fertility">प्रजनन अवलोकन (BBT, म्यूकस, LH)</string>
+    <string name="partner_share_opt_pregnancy">गर्भावस्था माइलस्टोन और चेक-इन</string>
+    <string name="partner_share_select_error">स्नैपशॉट में शामिल करने के लिए कम से कम एक श्रेणी चुनें।</string>
+    <string name="partner_share_passphrase_error">कम से कम 6 अक्षरों का पासफ़्रेज़ दर्ज करें।</string>
+    <string name="partner_share_ready">Share Sheet में एन्क्रिप्टेड स्नैपशॉट तैयार है।</string>
+    <string name="partner_share_cta">एन्क्रिप्टेड स्नैपशॉट साझा करें</string>
+
+    <!-- Fertility, Health Records, Life-Stage & Education -->
+    <string name="wellness_card_fertility_title">प्रजनन अवलोकन (V2)</string>
+    <string name="wellness_card_fertility_desc">बेसल बॉडी तापमान, सर्वाइकल म्यूकस और LH टेस्ट परिणाम दर्ज करें</string>
+    <string name="wellness_card_records_title">स्वास्थ्य रिकॉर्ड और विज़िट नोट्स (V2)</string>
+    <string name="wellness_card_records_desc">क्लिनिक नोट्स, लैब सारांश और फ़ोटो अटैचमेंट स्थानीय रूप से सहेजें</string>
+    <string name="wellness_card_life_stage_title">लाइफ़-स्टेज केयर: TTC, गर्भावस्था और पेरिमेनोपॉज़</string>
+    <string name="wellness_card_life_stage_desc">ट्रैकिंग मोड, गर्भावस्था कैलकुलेटर और पेरिमेनोपॉज़ लॉग</string>
+    <string name="wellness_card_education_title">शिक्षा पुस्तकालय (V3)</string>
+    <string name="wellness_card_education_desc">चक्र, लक्षण, दर्द राहत और जीवन-चरण मार्गदर्शिकाएं</string>
+
+    <string name="home_life_stage_open_cta">प्रबंधित करें</string>
+    <string name="home_life_stage_ttc_badge">गर्भधारण प्रयास (TTC) मोड</string>
+    <string name="home_life_stage_ttc_note">BBT, म्यूकस और LH टेस्ट दर्ज करें · गर्भनिरोधक के लिए नहीं</string>
+    <string name="home_life_stage_pregnancy_badge">गर्भावस्था साथी</string>
+    <string name="home_life_stage_pregnancy_week">सप्ताह %1$d + %2$d दिन · तिमाही %3$d · अनुमानित तिथि %4$s</string>
+    <string name="home_life_stage_pregnancy_setup">सप्ताह ट्रैक करने के लिए लाइफ़-स्टेज केयर में LMP या ड्यू डेट जोड़ें</string>
+    <string name="home_life_stage_perimenopause_badge">पेरिमेनोपॉज़ मोड</string>
+    <string name="home_life_stage_perimenopause_note">हॉट फ्लैश, रात के पसीने, नींद और अनियमितता के नोट्स दर्ज करें</string>
+
+    <string name="fertility_screen_title">प्रजनन अवलोकन</string>
+    <string name="fertility_non_contraception_title">केवल अवलोकन लॉग — गर्भनिरोधक के लिए नहीं</string>
+    <string name="fertility_non_contraception_body">BBT, म्यूकस और LH टेस्ट लॉग व्यक्तिगत जागरूकता और डॉक्टर से चर्चा के लिए हैं। गर्भावस्था रोकने के लिए कभी ऐप के अनुमानों पर निर्भर न रहें।</string>
+    <string name="fertility_date_label">तिथि (YYYY-MM-DD)</string>
+    <string name="fertility_bbt_label">बेसल बॉडी तापमान (°C)</string>
+    <string name="fertility_mucus_label">सर्वाइकल म्यूकस अवलोकन</string>
+    <string name="fertility_lh_label">LH / ओव्यूलेशन टेस्ट स्ट्रिप</string>
+    <string name="fertility_notes_label">नोट्स (वैकल्पिक)</string>
+    <string name="fertility_save_cta">अवलोकन सहेजें</string>
+    <string name="fertility_history_title">सहेजे गए प्रजनन अवलोकन</string>
+    <string name="fertility_history_empty">अभी तक कोई प्रजनन अवलोकन दर्ज नहीं है।</string>
+
+    <string name="health_records_title">स्वास्थ्य रिकॉर्ड और विज़िट नोट्स</string>
+    <string name="health_records_local_notice">विज़िट नोट्स और Photo Picker अटैचमेंट केवल CycleCare के निजी स्थानीय संग्रहण में सहेजे जाते हैं।</string>
+    <string name="health_records_category_label">रिकॉर्ड श्रेणी</string>
+    <string name="health_records_title_label">विज़िट या रिकॉर्ड शीर्षक</string>
+    <string name="health_records_provider_label">डॉक्टर या क्लिनिक का नाम (वैकल्पिक)</string>
+    <string name="health_records_summary_label">सारांश और अगली विज़िट के प्रश्न</string>
+    <string name="health_records_attach_photo">रिपोर्ट फ़ोटो संलग्न करें</string>
+    <string name="health_records_photo_attached">फ़ोटो चयनित (बदलने के लिए टैप करें)</string>
+    <string name="health_records_save_cta">स्वास्थ्य रिकॉर्ड सहेजें</string>
+    <string name="health_records_list_title">सहेजे गए रिकॉर्ड</string>
+    <string name="health_records_empty">अभी तक कोई विज़िट नोट या लैब सारांश सहेजा नहीं गया है।</string>
+    <string name="cd_health_record_photo">%1$s के लिए संलग्नक</string>
+
+    <string name="life_stage_screen_title">लाइफ़-स्टेज केयर</string>
+    <string name="life_stage_mode_title">सक्रिय ट्रैकिंग मोड</string>
+    <string name="life_stage_ttc_card_title">गर्भधारण प्रयास (TTC) उपकरण</string>
+    <string name="life_stage_ttc_card_body">डॉक्टर विज़िट के लिए स्पष्ट समयरेखा रखने हेतु दैनिक BBT, म्यूकस और LH स्ट्रिप्स दर्ज करें। यह चिकित्सीय उपकरण या गर्भनिरोधक नहीं है।</string>
+
+    <string name="pregnancy_section_title">गर्भावस्था साथी</string>
+    <string name="pregnancy_warning_banner_title">प्रसूति संबंधी तत्काल चेतावनी संकेत</string>
+    <string name="pregnancy_warning_banner_body">तेज़ रक्तस्राव, गंभीर सिरदर्द या दृष्टि परिवर्तन, अचानक चेहरे/हाथों में सूजन, बुखार, तरल रिसाव, तेज पेट दर्द या भ्रूण की हलचल कम होने पर तुरंत चिकित्सक से मिलें।</string>
+    <string name="pregnancy_lmp_label">अंतिम मासिक धर्म का पहला दिन (LMP)</string>
+    <string name="pregnancy_edd_label">अनुमानित प्रसव तिथि (वैकल्पिक)</string>
+    <string name="pregnancy_save_dates_cta">गर्भावस्था तिथियां सहेजें</string>
+    <string name="pregnancy_checkin_form_title">गर्भावस्था चेक-इन दर्ज करें</string>
+    <string name="pregnancy_kicks_label">भ्रूण की हलचल</string>
+    <string name="pregnancy_bp_label">रक्तचाप नोट</string>
+    <string name="pregnancy_notes_label">चेक-इन नोट्स या प्रश्न</string>
+    <string name="pregnancy_flag_warning_label">डॉक्टर से चर्चा के लिए चेतावनी संकेत चिह्नित करें</string>
+    <string name="pregnancy_save_checkin_cta">चेक-इन सहेजें</string>
+
+    <string name="perimenopause_section_title">पेरिमेनोपॉज़ लॉग</string>
+    <string name="perimenopause_hot_flashes">आज हॉट फ्लैश: %1$d</string>
+    <string name="cd_decrease_hot_flashes">हॉट फ्लैश घटाएं</string>
+    <string name="cd_increase_hot_flashes">हॉट फ्लैश बढ़ाएं</string>
+    <string name="perimenopause_night_sweats">रात में पसीने की गंभीरता: %1$d / 10</string>
+    <string name="perimenopause_sleep_disruption">नींद में बाधा की गंभीरता: %1$d / 10</string>
+    <string name="perimenopause_shift_label">चक्र बदलाव या अनियमितता नोट (वैकल्पिक)</string>
+    <string name="perimenopause_save_cta">पेरिमेनोपॉज़ लॉग सहेजें</string>
+
+    <string name="education_library_title">शिक्षा पुस्तकालय</string>
+    <string name="education_disclaimer_title">केवल शैक्षणिक जानकारी</string>
+    <string name="education_disclaimer_body">ये लेख व्यक्तिगत जागरूकता और डॉक्टर से बातचीत में मदद के लिए हैं। प्रत्येक प्रविष्टि पर क्लिनिकल-रिव्यू स्थिति टैग है और यह निदान या उपचार नहीं है।</string>
+    <string name="education_filter_all">सभी विषय</string>
+    <string name="education_when_to_seek_care">चिकित्सक से कब मिलें</string>
+
+    <!-- QA & Clinical Readiness Card -->
+    <string name="qa_readiness_title">प्री-लॉन्च QA और क्लिनिकल समीक्षा स्थिति</string>
+    <string name="qa_readiness_verified_heading">ऐप बिल्ड और स्वचालित परीक्षणों में सत्यापित</string>
+    <string name="qa_readiness_verified_body">• SQLCipher एन्क्रिप्टेड Room संग्रहण + Android Keystore AES-256-GCM कुंजी सुरक्षा\n• वैकल्पिक PBKDF2 पिन और बायोमेट्रिक ऐप लॉक + Recents गोपनीयता स्क्रीन\n• चक्र गणना, बैकअप क्रिप्टो, माइग्रेशन और सुरक्षा कॉपी के लिए स्वचालित JVM और Compose परीक्षण</string>
+    <string name="qa_readiness_pending_heading">बाहरी प्री-रिलीज़ चरण (स्वचालित नहीं)</string>
+    <string name="qa_readiness_pending_body">• शैक्षणिक सामग्री और पैटर्न अलर्ट पर योग्य OB-GYN चिकित्सक की स्वीकृति\n• भौतिक डिवाइस पर TalkBack स्क्रीन रीडर और 200% फ़ॉन्ट-स्केल एक्सेसिबिलिटी जांच\n• Google Play Console Health Apps और Data Safety घोषणाएं</string>
+
+    <!-- Calendar Tracking Component -->
+    <string name="calendar_legend_start">चक्र की शुरुआत</string>
+    <string name="calendar_quick_track_title">त्वरित लॉग · %1$s</string>
+    <string name="calendar_mark_cycle_start">चक्र शुरुआत चिह्नित करें</string>
+    <string name="calendar_cycle_start_active">चक्र दिवस 1 शुरुआत</string>
+    <string name="calendar_edit_cycle_dates">चक्र संपादित करें</string>
+    <string name="calendar_quick_symptoms_title">दैनिक लक्षण</string>
+    <string name="calendar_quick_more_symptoms">मूड और विस्तृत लक्षण</string>
+    <string name="calendar_flow_bars_cd">%1$s प्रवाह तीव्रता</string>
+
+    <!-- Monthly Cycle Duration Trends Chart -->
+    <string name="calendar_duration_trend_title">मासिक चक्र अवधि रुझान</string>
+    <string name="calendar_duration_trend_subtitle">पिछले महीनों में चक्र और पीरियड की अवधि देखें</string>
+    <string name="calendar_duration_avg_both_badge">औसत %1$d दि · %2$d दि प्रवाह</string>
+    <string name="calendar_duration_avg_cycle_badge">औसत %1$d दि चक्र</string>
+    <string name="calendar_duration_avg_period_badge">औसत %1$d दि प्रवाह</string>
+    <string name="calendar_duration_avg_pending_badge">अभी रुझान नहीं</string>
+    <string name="calendar_duration_metric_cycle">चक्र अवधि (दिन)</string>
+    <string name="calendar_duration_metric_period">पीरियड अवधि (दिन)</string>
+    <string name="calendar_duration_empty_title">चक्र अवधि चार्ट के लिए पीरियड तिथियां आवश्यक हैं</string>
+    <string name="calendar_duration_empty_body">मासिक चक्र लंबाई देखने के लिए कम से कम दो चक्र शुरुआत तिथियां दर्ज करें, या पीरियड अवधि के लिए समाप्ति तिथि जोड़ें।</string>
+    <string name="calendar_duration_need_two_cycles">मासिक चक्र लंबाई चार्ट के लिए कम से कम दो चक्र शुरुआत तिथियां दर्ज करें।</string>
+    <string name="calendar_duration_need_end_date">मासिक पीरियड अवधि चार्ट के लिए समाप्ति तिथि जोड़ें।</string>
+    <string name="calendar_duration_legend_cycle_bar">चक्र दिन</string>
+    <string name="calendar_duration_legend_period_bar">पीरियड दिन</string>
+    <string name="calendar_duration_legend_ref_cycle">रुझान · 28 दिन संदर्भ</string>
+    <string name="calendar_duration_legend_ref_period">रुझान · 5 दिन संदर्भ</string>
+    <string name="calendar_duration_tap_prompt">विवरण देखने के लिए ऊपर किसी महीने के बार पर टैप करें।</string>
+    <string name="calendar_duration_inspected_cycle">चक्र: %1$d दिन</string>
+    <string name="calendar_duration_inspected_cycle_none">चक्र: —</string>
+    <string name="calendar_duration_inspected_period">पीरियड: %1$d दिन</string>
+    <string name="calendar_duration_inspected_period_none">पीरियड: जारी / अज्ञात</string>
+    <string name="calendar_duration_range_badge">सीमा %1$d–%2$d दि</string>
+    <string name="calendar_duration_count_badge">%1$d चक्र चार्ट किए गए</string>
+
+    <!-- TensorFlow Lite ML Prediction & Fertile Window Alerts -->
+    <string name="home_tflite_badge">TensorFlow Lite</string>
+    <string name="home_fertile_alert_section">उपजाऊ अवधि अलर्ट</string>
+    <string name="home_fertile_ovulation_label">अनुमानित ओव्यूलेशन दिन: %1$s</string>
+    <string name="home_fertile_alert_enable_cta">उपजाऊ अलर्ट चालू करें</string>
+    <string name="home_fertile_alert_manage_cta">अलर्ट प्रबंधित करें</string>
+    <string name="home_fertile_alert_enabled_badge">उपजाऊ अलर्ट सक्रिय</string>
+    <string name="calendar_tflite_badge">TensorFlow Lite ML</string>
+    <string name="calendar_prediction_ovulation_text">अनुमानित ओव्यूलेशन तिथि: %1$s</string>
+    <string name="calendar_tflite_dataset_note">Marquette क्लिनिकल चक्र डेटा (%1$d चक्र · ±%2$.1f दिन MAE) पर प्रशिक्षित TensorFlow Lite मॉडल द्वारा व्यक्तिगत अनुमान</string>
+    <string name="reminders_fertile_window">उपजाऊ अवधि और ओव्यूलेशन अलर्ट</string>
+    <string name="reminders_fertile_window_sub">TensorFlow Lite द्वारा अनुमानित उपजाऊ अवधि से पहले सूचित करता है</string>
+
+    <!-- Cycle Day Circular Progress Indicator -->
+    <string name="cycle_ring_center_day">दिन %1$d</string>
+    <string name="cycle_ring_of_predicted">~%1$d दि में</string>
+    <string name="cycle_ring_window_days">अवधि %1$d–%2$d</string>
+    <string name="cycle_ring_status_in_window">अवधि में</string>
+    <string name="cycle_ring_status_fertile">उपजाऊ</string>
+    <string name="cycle_ring_status_past_window">अवधि पार</string>
+    <string name="cycle_ring_legend_current_day">दिन %1$d</string>
+    <string name="cycle_ring_legend_predicted_window">अनुमानित अवधि: दिन %1$d–%2$d</string>
+    <string name="cycle_ring_legend_fertile_window">उपजाऊ अवधि: दिन %1$d–%2$d</string>
+    <string name="cycle_ring_cd">लगभग %2$d दिनों में से चक्र दिन %1$d, अनुमानित अवधि दिन %3$d से %4$d</string>
+
+    <!-- Calendar Past Cycle Days & TFLite Predicted Phases -->
+    <string name="calendar_legend_past_cycle">पिछला चक्र दिन</string>
+    <string name="calendar_legend_follicular">अनुमानित फॉलिक्युलर</string>
+    <string name="calendar_legend_ovulation">शीर्ष ओव्यूलेशन</string>
+    <string name="calendar_legend_luteal">अनुमानित ल्यूटियल</string>
+    <string name="calendar_tflite_phases_badge">TFLite चरण हाइलाइट</string>
+    <string name="calendar_predicted_phase_label">TFLite अनुमान: %1$s</string>
+    <string name="calendar_past_cycle_badge">पिछला चक्र · दिन %1$d</string>
+</resources>

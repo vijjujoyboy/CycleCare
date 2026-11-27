@@ -1,0 +1,6 @@
+{
+  "name": "CycleCare",
+  "description": "Private, local-first women's menstrual health companion for cycle tracking, symptom logging, pain comfort guidance, and cautious cycle insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

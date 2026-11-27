@@ -1,0 +1,58 @@
+{
+  "modelVersion": "tflite-fedcycle-mlp-v1",
+  "datasetName": "Marquette University Natural Family Planning Dataset (FedCycleData071012.csv)",
+  "datasetSource": "Fehring et al., e-Publications@Marquette / Marquette University",
+  "totalCyclesInDataset": 1665,
+  "uniqueParticipantsInDataset": 159,
+  "trainingSamples": 882,
+  "validationSamples": 239,
+  "architecture": "MLP [10 -> 24 (ReLU) -> 16 (ReLU) -> 4 (Linear)]",
+  "validationMaeDays": {
+    "cycleLength": 2.14,
+    "ovulationDay": 1.83,
+    "fertileStartDay": 2.01,
+    "fertileDurationDays": 1.69
+  },
+  "featureNames": [
+    "prev1_cycle_len",
+    "prev2_cycle_len",
+    "prev3_cycle_len",
+    "rolling_mean_cycle_len",
+    "rolling_std_cycle_len",
+    "recent_delta",
+    "prev_menses_len",
+    "mean_bleeding_score",
+    "history_count_norm",
+    "prior_luteal_len"
+  ],
+  "featureMeans": [
+    29.069161,
+    29.151927,
+    29.144558,
+    29.240868,
+    2.136751,
+    -0.082766,
+    5.346939,
+    1.873397,
+    0.688917,
+    13.069744
+  ],
+  "featureStds": [
+    3.545746,
+    3.568513,
+    3.418441,
+    2.659296,
+    1.272568,
+    3.729663,
+    1.263403,
+    0.289653,
+    0.322155,
+    1.711336
+  ],
+  "outputNames": [
+    "predicted_cycle_length",
+    "predicted_ovulation_day",
+    "predicted_fertile_start_day",
+    "predicted_fertile_duration_days"
+  ]
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Warm ivory crescent and lotus drop emblem centered inside 66dp safe zone -->
+    <path
+        android:fillColor="#FFFAF7F2"
+        android:pathData="M56.5,27 C41.3,27 29,39.3 29,54.5 C29,69.7 41.3,82 56.5,82 C64.4,82 71.5,78.7 76.5,73.4 C71.6,75.4 66.2,76.0 60.8,74.5 C48.9,71.2 41.9,58.9 45.2,47.0 C47.7,38.0 55.2,31.7 64.0,30.2 C61.6,28.1 59.1,27 56.5,27 Z" />
+    <!-- Gentle botanical petal / droplet accent -->
+    <path
+        android:fillColor="#FFE28D85"
+        android:pathData="M65.5,41.5 C65.5,41.5 74.5,51.2 74.5,57.5 C74.5,62.5 70.5,66.5 65.5,66.5 C60.5,66.5 56.5,62.5 56.5,57.5 C56.5,51.2 65.5,41.5 65.5,41.5 Z" />
+    <!-- Soft teal dewdrop highlight -->
+    <path
+        android:fillColor="#FF88C8C4"
+        android:pathData="M65.5,53.0 C67.7,53.0 69.5,54.8 69.5,57.0 C69.5,59.2 67.7,61.0 65.5,61.0 C63.3,61.0 61.5,59.2 61.5,57.0 C61.5,54.8 63.3,53.0 65.5,53.0 Z" />
+</vector>

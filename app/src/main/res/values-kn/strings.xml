@@ -1,0 +1,706 @@
+<resources>
+    <string name="app_name">CycleCare</string>
+
+    <!-- Brand & Positioning -->
+    <string name="brand_tagline">ನಿಮ್ಮ ಸೈಕಲ್ ಅನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಮ್ಮ ಆರೋಗ್ಯವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ. ನಿಮ್ಮ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ಖಾಸಗಿಯಾಗಿ ಇರಿಸಿ.</string>
+    <string name="local_storage_badge">ಸ್ಥಳೀಯ-ಮಾತ್ರ · ಸಾಧನದ Room DB</string>
+    <string name="local_storage_notice">ನಿಮ್ಮ ಲಾಗ್‌ಗಳು ಈ ಸಾಧನದಲ್ಲಿಯೇ Room SQLite ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಯುತ್ತವೆ. ನೀವು ಬ್ಯಾಕಪ್ ರಫ್ತು ಮಾಡದಿದ್ದರೆ ಅಥವಾ ಐಚ್ಛಿಕ Gemini ಒಳನೋಟಗಳಿಗೆ ಸಮ್ಮತಿಸದಿದ್ದರೆ ಏನೂ ಸಾಧನದಿಂದ ಹೊರಹೋಗುವುದಿಲ್ಲ.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">ಮುಖಪುಟ</string>
+    <string name="nav_calendar">ಕ್ಯಾಲೆಂಡರ್</string>
+    <string name="nav_wellness">ಕ್ಷೇಮ</string>
+    <string name="nav_insights">ಒಳನೋಟಗಳು</string>
+    <string name="nav_my_health">ನನ್ನ ಆರೋಗ್ಯ</string>
+    <string name="cd_back">ಹಿಂದಕ್ಕೆ ಹೋಗಿ</string>
+
+    <!-- Welcome & Privacy -->
+    <string name="welcome_title">CycleCare ಗೆ ಸುಸ್ವಾಗತ</string>
+    <string name="welcome_subtitle">ಋತುಚಕ್ರದ ಆರೋಗ್ಯ ಟ್ರ್ಯಾಕಿಂಗ್ ಮತ್ತು ದೈನಂದಿನ ಸೌಕರ್ಯಕ್ಕಾಗಿ ಶಾಂತ, ಖಾಸಗಿ ಸಂಗಾತಿ.</string>
+    <string name="welcome_privacy_card_title">ನಿಮ್ಮ ಆರೋಗ್ಯ ಮಾಹಿತಿ ನಿಮ್ಮ ಬಳಿಯೇ ಇರುತ್ತದೆ</string>
+    <string name="welcome_privacy_point_1">ಖಾತೆ, ಲಾಗಿನ್ ಅಥವಾ ಕ್ಲೌಡ್ ಸಿಂಕ್ ಅಗತ್ಯವಿಲ್ಲ.</string>
+    <string name="welcome_privacy_point_2">ಜಾಹೀರಾತುಗಳು, ಟ್ರ್ಯಾಕರ್‌ಗಳು ಅಥವಾ ಆರೋಗ್ಯ-ಡೇಟಾ ಹಂಚಿಕೆ ಇಲ್ಲ.</string>
+    <string name="welcome_privacy_point_3">ಹಿನ್ನೆಲೆ ಕ್ಲೌಡ್ ಸಿಂಕ್ ಇಲ್ಲ; ಐಚ್ಛಿಕ Gemini AI ಒಳನೋಟಗಳು ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಆಫ್ ಆಗಿರುತ್ತವೆ ಮತ್ತು ಕಡ್ಡಾಯವಾಗಿ ಸಮ್ಮತಿ-ಆಧಾರಿತವಾಗಿವೆ.</string>
+    <string name="welcome_privacy_point_4">ಅಂದಾಜುಗಳು ಶೈಕ್ಷಣಿಕ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ — ವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ ಅಥವಾ ಗರ್ಭನಿರೋಧಕವಲ್ಲ.</string>
+    <string name="welcome_cta_continue">ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="welcome_cta_skip">ಸೆಟಪ್ ಬಿಟ್ಟು ನೋಡಿ</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">ನಿಮ್ಮ ಆದ್ಯತೆಗಳನ್ನು ಹೊಂದಿಸಿ</string>
+    <string name="onboarding_subtitle">ಕೆಳಗಿನ ಪ್ರತಿಯೊಂದು ಪ್ರಶ್ನೆಯೂ ಐಚ್ಛಿಕವಾಗಿದೆ. ನೀವು ಈಗಲೇ ಬಿಡಬಹುದು ಅಥವಾ ನಂತರ ನನ್ನ ಆರೋಗ್ಯದಲ್ಲಿ ನವೀಕರಿಸಬಹುದು.</string>
+    <string name="onboarding_lmp_label">ಕೊನೆಯ ಮುಟ್ಟು ಪ್ರಾರಂಭವಾದ ದಿನಾಂಕ (ಐಚ್ಛಿಕ)</string>
+    <string name="onboarding_lmp_placeholder">YYYY-MM-DD (ಉದಾ. 2026-11-10)</string>
+    <string name="onboarding_cycle_length_label">ಸಾಮಾನ್ಯ ಸೈಕಲ್ ಅವಧಿ (ದಿನಗಳು)</string>
+    <string name="onboarding_period_length_label">ಸಾಮಾನ್ಯ ಮುಟ್ಟಿನ ಅವಧಿ (ದಿನಗಳು)</string>
+    <string name="onboarding_regularity_label">ಸೈಕಲ್ ನಿಯಮಿತತೆ</string>
+    <string name="onboarding_regularity_regular">ನಿಯಮಿತ</string>
+    <string name="onboarding_regularity_irregular">ಅನಿಯಮಿತ</string>
+    <string name="onboarding_regularity_not_sure">ನನಗೆ ತಿಳಿದಿಲ್ಲ</string>
+    <string name="onboarding_language_label">ಆದ್ಯತೆಯ ಭಾಷೆ</string>
+    <string name="onboarding_language_note">ನಿಮ್ಮ ಆದ್ಯತೆಯ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಇಂಟರ್ಫೇಸ್ ಪಠ್ಯವು ತಕ್ಷಣವೇ ಬದಲಾಗುತ್ತದೆ ಮತ್ತು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.</string>
+    <string name="onboarding_reminders_label">ಐಚ್ಛಿಕ ಸ್ಥಳೀಯ ಜ್ಞಾಪನೆಗಳು</string>
+    <string name="onboarding_reminders_desc">ನೀವು ಜ್ಞಾಪನೆಗಳನ್ನು ಆನ್ ಮಾಡಿದರೆ ಮಾತ್ರ ಅನುಮತಿ ಕೇಳಲಾಗುತ್ತದೆ.</string>
+    <string name="onboarding_cta_save">CycleCare ನಲ್ಲಿ ಮುಂದುವರಿಯಿರಿ</string>
+    <string name="onboarding_cta_skip">ಎಲ್ಲವನ್ನೂ ಬಿಟ್ಟು ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="onboarding_dont_know">ನನಗೆ ತಿಳಿದಿಲ್ಲ</string>
+
+    <!-- Languages -->
+    <string name="lang_en">English</string>
+    <string name="lang_te">తెలుగు (Telugu)</string>
+    <string name="lang_kn">ಕನ್ನಡ (Kannada)</string>
+    <string name="lang_ta">தமிழ் (Tamil)</string>
+    <string name="lang_hi">हिन्दी (Hindi)</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">ಶುಭೋದಯ</string>
+    <string name="home_cycle_day">ಸೈಕಲ್ ದಿನ %1$d</string>
+    <string name="home_empty_title">ಇನ್ನೂ ಯಾವುದೇ ಮುಟ್ಟು ದಾಖಲಾಗಿಲ್ಲ</string>
+    <string name="home_empty_subtitle">ರಕ್ತಸ್ರಾವ ಪ್ರಾರಂಭವಾದಾಗ ಮುಟ್ಟು ಲಾಗ್ ಒತ್ತಿರಿ, ಅಥವಾ ಯಾವಾಗ ಬೇಕಾದರೂ ಲಕ್ಷಣಗಳನ್ನು ಲಾಗ್ ಮಾಡಿ.</string>
+    <string name="home_countdown_title">ಮುಂದಿನ ಸೈಕಲ್ ಕೌಂಟ್‌ಡೌನ್</string>
+    <string name="home_countdown_days_many">%1$d ದಿನಗಳು</string>
+    <string name="home_countdown_days_one">1 ದಿನ</string>
+    <string name="home_countdown_due_today">ಇಂದು ನಿರೀಕ್ಷಿತ</string>
+    <string name="home_countdown_until_label">ಅಂದಾಜು ಮುಂದಿನ ಸೈಕಲ್ ಪ್ರಾರಂಭಕ್ಕೆ</string>
+    <string name="home_countdown_overdue_label">ಬೇಸ್‌ಲೈನ್ ಮೀರಿದೆ · ಬದಲಾದ ಅಂದಾಜು</string>
+    <string name="home_countdown_estimated_start">ಅಂದಾಜು ಪ್ರಾರಂಭ: %1$s</string>
+    <string name="home_countdown_empty">ಸ್ಥಳೀಯ Room ಕೌಂಟ್‌ಡೌನ್ ಸಕ್ರಿಯಗೊಳಿಸಲು ನಿಮ್ಮ ಕೊನೆಯ ಮುಟ್ಟಿನ ಪ್ರಾರಂಭ ದಿನಾಂಕವನ್ನು ಲಾಗ್ ಮಾಡಿ.</string>
+    <string name="home_meds_title">ಔಷಧಿ &amp; ಪೂರಕ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="home_meds_empty">ವಿಟಮಿನ್‌ಗಳು, ಕಬ್ಬಿಣಾಂಶ ಅಥವಾ ದೈನಂದಿನ ಔಷಧಿಗಳಿಗಾಗಿ ಸ್ಥಳೀಯ ಜ್ಞಾಪನೆಗಳನ್ನು ಹೊಂದಿಸಿ.</string>
+    <string name="home_meds_active">%1$d ಸಕ್ರಿಯ ದೈನಂದಿನ ಎಚ್ಚರಿಕೆ(ಗಳು) · ಮುಂದಿನದು: %2$s</string>
+    <string name="home_meds_cta">ಎಚ್ಚರಿಕೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ</string>
+    <string name="home_next_period_label">ಮುಂದಿನ ನಿರೀಕ್ಷಿತ ಮುಟ್ಟು</string>
+    <string name="home_next_period_value">ಸುಮಾರು %1$d ದಿನಗಳು (%2$s)</string>
+    <string name="home_prediction_disclaimer">ಅಂದಾಜು ಮಾತ್ರ, ಖಾತರಿಯಲ್ಲ</string>
+    <string name="home_action_log_period">ಮುಟ್ಟು ಲಾಗ್</string>
+    <string name="home_action_log_symptoms">ಲಕ್ಷಣಗಳ ಲಾಗ್</string>
+    <string name="home_fertility_title">ಫಲವತ್ತತೆ ಅಂದಾಜು</string>
+    <string name="home_fertility_window">ಸಂಭಾವ್ಯ ಫಲವತ್ತತೆ ಅವಧಿ: %1$s</string>
+    <string name="home_fertility_caution">ದಿನಾಂಕಗಳು ಅನಿಶ್ಚಿತವಾಗಿವೆ. ಗರ್ಭನಿರೋಧಕಕ್ಕಾಗಿ ಅಥವಾ \"ಸುರಕ್ಷಿತ ದಿನಗಳು\" ಎಂದು ಕ್ಯಾಲೆಂಡರ್ ಅಂದಾಜುಗಳನ್ನು ಎಂದಿಗೂ ಬಳಸಬೇಡಿ.</string>
+    <string name="home_quick_log_title">ತ್ವರಿತ ಕ್ಷೇಮ ಲಾಗ್</string>
+    <string name="home_quick_symptoms">ಲಕ್ಷಣಗಳು</string>
+    <string name="home_quick_pain">ನೋವು ನಿವಾರಣೆ</string>
+    <string name="home_quick_mood">ಮನಸ್ಥಿತಿ &amp; ನಿದ್ರೆ</string>
+    <string name="home_recent_notes_title">ಇತ್ತೀಚಿನ ಲಕ್ಷಣ ದಾಖಲೆಗಳು</string>
+    <string name="home_monthly_trends_title">ಮಾಸಿಕ ಪ್ರವೃತ್ತಿಗಳು</string>
+    <string name="home_monthly_trends_subtitle">ನಿಮ್ಮ Room ಇತಿಹಾಸದಿಂದ ಸ್ಥಳೀಯವಾಗಿ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ</string>
+    <string name="home_monthly_trends_full_cta">ಪೂರ್ಣ ಪ್ರವೃತ್ತಿಗಳು</string>
+    <string name="home_monthly_trends_avg_cycle_label">ಸರಾಸರಿ ಸೈಕಲ್</string>
+    <string name="home_monthly_trends_cycle_count">%1$d ಸೈಕಲ್‌ಗಳು</string>
+    <string name="home_monthly_trends_cycle_one">1 ಸೈಕಲ್</string>
+    <string name="home_monthly_trends_cycle_baseline">ಅಂದಾಜು ಬೇಸ್‌ಲೈನ್</string>
+    <string name="home_monthly_trends_cycle_needed">2+ ಮುಟ್ಟುಗಳನ್ನು ಲಾಗ್ ಮಾಡಿ</string>
+    <string name="home_monthly_trends_symptom_days_label">ಲಕ್ಷಣದ ದಿನಗಳು</string>
+    <string name="home_monthly_trends_avg_intensity_label">ಸರಾಸರಿ ತೀವ್ರತೆ</string>
+    <string name="home_monthly_trends_recurring_heading">ಪದೇಪದೇ ಕಾಣಿಸಿಕೊಳ್ಳುವ ಲಕ್ಷಣಗಳು (%1$s)</string>
+    <string name="home_monthly_trends_empty">ಸರಾಸರಿ ಸೈಕಲ್ ಅವಧಿ ಮತ್ತು ಮಾಸಿಕ ಲಕ್ಷಣ ಪ್ರವೃತ್ತಿಗಳನ್ನು ನೋಡಲು ಮುಟ್ಟು ಅಥವಾ ದೈನಂದಿನ ಲಕ್ಷಣಗಳನ್ನು ಲಾಗ್ ಮಾಡಿ.</string>
+    <string name="home_monthly_trends_log_cta">ಇಂದಿನ ಚೆಕ್-ಇನ್ ಲಾಗ್ ಮಾಡಿ</string>
+    <string name="home_monthly_trends_top_mood">%1$s ರಲ್ಲಿ ಪ್ರಮುಖ ಮನಸ್ಥಿತಿ: %2$s (%3$dದಿ)</string>
+
+    <!-- Hydration & Period-Friendly Habits Widgets -->
+    <string name="hydration_title">ದೈನಂದಿನ ಜಲಸಂಚಯನ</string>
+    <string name="hydration_subtitle">ನೀರು ಕುಡಿದದ್ದನ್ನು ಲಾಗ್ ಮಾಡಲು ಒತ್ತಿರಿ — ನಿಯಮಿತ ನೀರು ಸೇವನೆ ಉಬ್ಬರ ಮತ್ತು ಸೆಳೆತವನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ</string>
+    <string name="hydration_glasses_progress">%1$d / %2$d ಲೋಟಗಳು</string>
+    <string name="hydration_ml_progress">%1$d / %2$d ಮಿ.ಲೀ.</string>
+    <string name="hydration_goal_chip">ಗುರಿ: %1$d ಮಿ.ಲೀ.</string>
+    <string name="hydration_add_glass">+1 ಲೋಟ (250 ಮಿ.ಲೀ.)</string>
+    <string name="hydration_add_bottle">+500 ಮಿ.ಲೀ.</string>
+    <string name="hydration_undo">-250 ಮಿ.ಲೀ.</string>
+    <string name="hydration_goal_reached">ದೈನಂದಿನ ನೀರಿನ ಗುರಿ ತಲುಪಲಾಗಿದೆ</string>
+    <string name="hydration_habits_section_title">ದೈನಂದಿನ ಅಭ್ಯಾಸಗಳ ಚೆಕ್-ಇನ್</string>
+    <string name="hydration_habits_steps_label">ಹೆಜ್ಜೆಗಳ ಸಂಖ್ಯೆ</string>
+    <string name="hydration_habits_steps_placeholder">ಹೆಜ್ಜೆಗಳು</string>
+    <string name="hydration_habits_steps_set">ಹೊಂದಿಸಿ</string>
+    <string name="hydration_habits_running_label">ಓಟ</string>
+    <string name="hydration_habits_running_hint">ಇಂದು ಓಡಿದಾಗ ಆನ್ ಮಾಡಿ</string>
+    <string name="hydration_habits_junk_label">ಜಂಕ್ ಫುಡ್</string>
+    <string name="hydration_habits_junk_hint">ಸಂಸ್ಕರಿಸಿದ ತಿಂಡಿಗಳನ್ನು ಟಾಗಲ್ ಅಥವಾ ಎಣಿಕೆ ಮಾಡಿ</string>
+    <string name="hydration_habits_junk_count">%1$d ದಾಖಲಾಗಿದೆ</string>
+
+    <string name="habits_title">ಮುಟ್ಟಿಗೆ-ಸ್ನೇಹಿ ಅಭ್ಯಾಸಗಳು &amp; ಪ್ರಚೋದಕಗಳು</string>
+    <string name="habits_subtitle">ಸೌಮ್ಯ ಚಲನೆ, ಪೌಷ್ಟಿಕ ಆಯ್ಕೆಗಳು ಮತ್ತು ಆಸೆಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ — ತೀರ್ಪು ಇಲ್ಲ, ಕೇವಲ ಮಾದರಿಗಳು</string>
+    <string name="habits_movement_section">ಚಲನೆ &amp; ಸೌಮ್ಯ ಆರೈಕೆ</string>
+    <string name="habits_steps_label">ನಡಿಗೆ ಹೆಜ್ಜೆಗಳು</string>
+    <string name="habits_steps_value">%1$d ಹೆಜ್ಜೆಗಳು</string>
+    <string name="habits_steps_custom">ಹೆಜ್ಜೆಗಳನ್ನು ಹೊಂದಿಸಿ</string>
+    <string name="habits_steps_dialog_title">ಇಂದಿನ ನಡಿಗೆ ಹೆಜ್ಜೆಗಳನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="habits_steps_dialog_hint">ಹೆಜ್ಜೆಗಳು (0 – 50,000)</string>
+    <string name="habits_run_label">ಓಟ / ಕಾರ್ಡಿಯೋ</string>
+    <string name="habits_run_value">%1$d ನಿಮಿ</string>
+    <string name="habits_stretch_label">ಸ್ಟ್ರೆಚ್ / ಯೋಗ: %1$d ನಿಮಿ</string>
+    <string name="habits_triggers_section">ಆಹಾರ &amp; ಆಸೆಗಳ ಚೆಕ್-ಇನ್</string>
+    <string name="habits_triggers_note">ಲಕ್ಷಣಗಳ ಜೊತೆಗೆ ಸಂಸ್ಕರಿಸಿದ ತಿಂಡಿ, ಸಕ್ಕರೆ ಅಥವಾ ಕೆಫೀನ್ ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದರಿಂದ ಸೆಳೆತ ಅಥವಾ ಉಬ್ಬರಕ್ಕೆ ಕಾರಣವೇನೆಂದು ತಿಳಿಯುತ್ತದೆ.</string>
+
+    <!-- Calendar & Period Tracking -->
+    <string name="calendar_title">ಕ್ಯಾಲೆಂಡರ್</string>
+    <string name="calendar_prev_month">ಹಿಂದಿನ ತಿಂಗಳು</string>
+    <string name="calendar_next_month">ಮುಂದಿನ ತಿಂಗಳು</string>
+    <string name="calendar_today">ಇಂದು</string>
+    <string name="calendar_month_summary">%1$d ಮುಟ್ಟಿನ ದಿನಗಳು · %2$d ಲಕ್ಷಣದ ದಿನಗಳು</string>
+    <string name="calendar_legend_logged">ದಾಖಲಾದ ಮುಟ್ಟು</string>
+    <string name="calendar_legend_predicted">ಅಂದಾಜು ಮುಟ್ಟು</string>
+    <string name="calendar_legend_symptoms">ಲಕ್ಷಣಗಳು</string>
+    <string name="calendar_legend_fertile">ಫಲವತ್ತತೆ ಅಂದಾಜು</string>
+    <string name="calendar_selected_date">ಆಯ್ಕೆಮಾಡಿದ ದಿನಾಂಕ: %1$s</string>
+    <string name="calendar_cycle_day_chip">ಸೈಕಲ್ ದಿನ %1$d</string>
+    <string name="calendar_no_entries">ಈ ದಿನಾಂಕದಂದು ಇನ್ನೂ ಯಾವುದೇ ದಾಖಲೆಗಳಿಲ್ಲ.</string>
+    <string name="calendar_add_entry">ಮುಟ್ಟು ಲಾಗ್</string>
+    <string name="calendar_view_details">ದಿನಾಂಕದ ವಿವರಗಳು</string>
+    <string name="calendar_quick_flow_title">ಈ ದಿನಾಂಕಕ್ಕೆ ದೈನಂದಿನ ಹರಿವು</string>
+    <string name="calendar_prediction_title">ಸಾಧನದಲ್ಲಿಯೇ ಸೈಕಲ್ ಅಂದಾಜು</string>
+    <string name="calendar_prediction_period_range">ಮುಂದಿನ ನಿರೀಕ್ಷಿತ ಮುಟ್ಟು: %1$s (%2$s – %3$s)</string>
+    <string name="calendar_prediction_fertile_range">ಅಂದಾಜು ಫಲವತ್ತತೆ ಅವಧಿ: %1$s – %2$s</string>
+    <string name="calendar_prediction_empty">ಮುಂದಿನ ಮುಟ್ಟು ಮತ್ತು ಫಲವತ್ತತೆ ಅವಧಿಯ ಅಂದಾಜುಗಳನ್ನು ನೋಡಲು ಮುಟ್ಟಿನ ಪ್ರಾರಂಭ ದಿನಾಂಕವನ್ನು ದಾಖಲಿಸಿ.</string>
+    <string name="calendar_fertile_day_note">ಅಂದಾಜು ಫಲವತ್ತತೆ ಅವಧಿ (ಅನಿಶ್ಚಿತ — ಸುರಕ್ಷಿತ ದಿನಗಳೆಂದು ಎಂದಿಗೂ ಬಳಸಬೇಡಿ)</string>
+
+    <!-- Period Entry & Date Details -->
+    <string name="period_entry_title">ಮುಟ್ಟು ಲಾಗ್ ಮಾಡಿ</string>
+    <string name="period_start_date">ಪ್ರಾರಂಭ ದಿನಾಂಕ (ಸೈಕಲ್ ದಿನ 1)</string>
+    <string name="period_end_date">ಮುಕ್ತಾಯ ದಿನಾಂಕ (ಐಚ್ಛಿಕ)</string>
+    <string name="period_ongoing">ಮುಟ್ಟು ನಡೆಯುತ್ತಿದೆ</string>
+    <string name="period_flow_label">ದೈನಂದಿನ ಹರಿವು</string>
+    <string name="period_flow_spotting">ಸ್ಪಾಟಿಂಗ್</string>
+    <string name="period_flow_light">ಕಡಿಮೆ</string>
+    <string name="period_flow_medium">ಮಧ್ಯಮ</string>
+    <string name="period_flow_heavy">ಅಧಿಕ</string>
+    <string name="period_spotting_rule">ಸೈಕಲ್ ದಿನ 1 ಎಂದರೆ ಸ್ಪಾಟಿಂಗ್ ಅಲ್ಲ, ಋತುಸ್ರಾವ ಪ್ರಾರಂಭವಾಗುವ ಮೊದಲ ದಿನ.</string>
+    <string name="period_notes_label">ಐಚ್ಛಿಕ ಟಿಪ್ಪಣಿಗಳು (ಸಾಧನದಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಯುತ್ತದೆ)</string>
+    <string name="period_save_local">ಮುಟ್ಟಿನ ದಾಖಲೆ ಉಳಿಸಿ</string>
+    <string name="period_saved_feedback">ಮುಟ್ಟಿನ ದಾಖಲೆಯನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="period_history_title">ದಾಖಲಾದ ಮುಟ್ಟುಗಳು</string>
+    <string name="period_delete">ಅಳಿಸಿ</string>
+    <string name="date_details_title">ದಿನಾಂಕದ ವಿವರಗಳು</string>
+    <string name="date_details_open_symptoms">ಈ ದಿನದ ಲಕ್ಷಣಗಳನ್ನು ಲಾಗ್ ಮಾಡಿ</string>
+    <string name="date_details_open_pain">ನೋವು ನಿವಾರಣಾ ಸಹಾಯಕವನ್ನು ತೆರೆಯಿರಿ</string>
+
+    <!-- Wellness, Symptoms & Pain Relief -->
+    <string name="wellness_title">ಕ್ಷೇಮ</string>
+    <string name="wellness_subtitle">ದೈಹಿಕ ಮತ್ತು ಭಾವನಾತ್ಮಕ ಲಕ್ಷಣಗಳನ್ನು ದಾಖಲಿಸಿ ಅಥವಾ ಸುರಕ್ಷಿತ ಸೌಕರ್ಯ ಮಾರ್ಗದರ್ಶನ ತೆರೆಯಿರಿ.</string>
+    <string name="wellness_card_symptoms_title">ಲಕ್ಷಣಗಳ ಡೈರಿ</string>
+    <string name="wellness_card_symptoms_desc">ಸೆಳೆತ, ಶಕ್ತಿ, ಮನಸ್ಥಿತಿ, ನಿದ್ರೆ, ಜೀರ್ಣಕ್ರಿಯೆ ಇತ್ಯಾದಿಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.</string>
+    <string name="wellness_card_phase_journal_title">ಹಂತದ ಜರ್ನಲ್</string>
+    <string name="wellness_card_phase_journal_desc">ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸೈಕಲ್ ಹಂತಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಆಲೋಚನಾತ್ಮಕ ಟಿಪ್ಪಣಿಗಳನ್ನು ಸೇರಿಸಿ, ಇದರಿಂದ AI ಒಳನೋಟಗಳು ನಿಮ್ಮ ಮನಸ್ಥಿತಿ ಮತ್ತು ಲಕ್ಷಣಗಳ ಸಂದರ್ಭವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತವೆ.</string>
+    <string name="wellness_card_pain_title">ನೋವು ನಿವಾರಣಾ ಸಹಾಯಕ</string>
+    <string name="wellness_card_pain_desc">ನೋವನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ, ಸುರಕ್ಷತಾ ಮಾರ್ಗದರ್ಶನ ನೋಡಿ ಮತ್ತು ಸೌಕರ್ಯ ವಿಧಾನಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="wellness_card_comfort_title">ಸೌಕರ್ಯ ವಿಧಾನಗಳ ಪಟ್ಟಿ</string>
+    <string name="wellness_card_comfort_desc">ಶಾಖ ಚಿಕಿತ್ಸೆ, ಸೌಮ್ಯ ಚಲನೆ, ಉಸಿರಾಟ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ ಟಿಪ್ಪಣಿಗಳು.</string>
+
+    <!-- Phase Journal -->
+    <string name="phase_journal_title">ಹಂತದ ಜರ್ನಲ್</string>
+    <string name="phase_journal_subtitle">ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸೈಕಲ್ ಹಂತಕ್ಕೆ ಜೋಡಿಸಲಾದ ಟಿಪ್ಪಣಿಗಳು ನಿಮ್ಮ ಮನಸ್ಥಿತಿ ಮತ್ತು ಲಕ್ಷಣ ಬದಲಾವಣೆಗಳ ಹಿಂದಿನ ಸಂದರ್ಭವನ್ನು Gemini ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ.</string>
+    <string name="phase_journal_current_phase_badge">ಪ್ರಸ್ತುತ ಸೈಕಲ್ ಹಂತ</string>
+    <string name="phase_journal_ai_context_note">ಟಿಪ್ಪಣಿಗಳು Room SQLite ನಲ್ಲಿ ಗೌಪ್ಯವಾಗಿರುತ್ತವೆ ಮತ್ತು ನೀವು ವಿಶ್ಲೇಷಿಸಲು ಆಯ್ಕೆಮಾಡಿದಾಗ ಐಚ್ಛಿಕ Gemini AI ಒಳನೋಟಗಳನ್ನು ಶ್ರೀಮಂತಗೊಳಿಸುತ್ತವೆ.</string>
+    <string name="phase_journal_prompts_title">ಈ ಹಂತಕ್ಕಾಗಿ ಮಾರ್ಗದರ್ಶಿ ಪ್ರಶ್ನೆಗಳು (ಬಳಸಲು ಒತ್ತಿರಿ)</string>
+    <string name="phase_journal_composer_title">ಹಂತದ ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ</string>
+    <string name="phase_journal_composer_edit_title">ಹಂತದ ಟಿಪ್ಪಣಿ ತಿದ್ದುಪಡಿ</string>
+    <string name="phase_journal_date_label">ದಿನಾಂಕ (YYYY-MM-DD)</string>
+    <string name="phase_journal_phase_label">ಸೈಕಲ್ ಹಂತ</string>
+    <string name="phase_journal_tag_label">ಸಂದರ್ಭ ಅಂಶ (ಐಚ್ಛಿಕ)</string>
+    <string name="phase_journal_mood_label">ಮನಸ್ಥಿತಿ (ಐಚ್ಛಿಕ)</string>
+    <string name="phase_journal_note_title_label">ಚಿಕ್ಕ ಶೀರ್ಷಿಕೆ (ಐಚ್ಛಿಕ)</string>
+    <string name="phase_journal_note_body_label">ನಿಮ್ಮ ಆಲೋಚನಾತ್ಮಕ ಟಿಪ್ಪಣಿ</string>
+    <string name="phase_journal_note_body_placeholder">ಇಂದು ನಿಮ್ಮ ನಿದ್ರೆ, ಒತ್ತಡ, ಕೆಲಸ ಅಥವಾ ಶಕ್ತಿಯ ಸುತ್ತ ಏನು ನಡೆಯುತ್ತಿತ್ತು?</string>
+    <string name="phase_journal_save">ಟಿಪ್ಪಣಿ ಉಳಿಸಿ</string>
+    <string name="phase_journal_update">ಟಿಪ್ಪಣಿ ನವೀಕರಿಸಿ</string>
+    <string name="phase_journal_cancel_edit">ತಿದ್ದುಪಡಿ ರದ್ದುಗೊಳಿಸಿ</string>
+    <string name="phase_journal_saved_feedback">ಹಂತದ ಟಿಪ್ಪಣಿ Room ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="phase_journal_history_title">ಉಳಿಸಿದ ಹಂತದ ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="phase_journal_filter_all">ಎಲ್ಲಾ ಹಂತಗಳು</string>
+    <string name="phase_journal_empty">ಇನ್ನೂ ಹಂತದ ಟಿಪ್ಪಣಿಗಳಿಲ್ಲ. ಈ ಹಂತದಲ್ಲಿ ನಿಮ್ಮ ಮನಸ್ಥಿತಿ ಅಥವಾ ಲಕ್ಷಣಗಳನ್ನು ರೂಪಿಸಿದ ಅಂಶವನ್ನು ಮೇಲೆ ಸೇರಿಸಿ.</string>
+    <string name="phase_journal_edit">ತಿದ್ದುಪಡಿ</string>
+    <string name="phase_journal_delete">ಅಳಿಸಿ</string>
+    <string name="home_phase_journal_title">ಹಂತದ ಜರ್ನಲ್</string>
+    <string name="home_phase_journal_empty">AI ಒಳನೋಟಗಳು ನಿಮ್ಮ ಮನಸ್ಥಿತಿ ಮತ್ತು ಲಕ್ಷಣಗಳ ಸಂದರ್ಭವನ್ನು ಚೆನ್ನಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ನಿಮ್ಮ %1$s ಕುರಿತು ಬರೆಯಿರಿ.</string>
+    <string name="home_phase_journal_cta">ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ</string>
+    <string name="phase_journal_sentiment_title">ಕಾಲಾನಂತರದ ಭಾವನಾತ್ಮಕ ಪ್ರವೃತ್ತಿಗಳು</string>
+    <string name="phase_journal_sentiment_subtitle">ನಿಮ್ಮ ಹಂತದ ಟಿಪ್ಪಣಿಗಳಲ್ಲಿ ಧನಾತ್ಮಕ ಬದಲಾವಣೆಗಳು ಅಥವಾ ಒತ್ತಡದ ಪ್ರವೃತ್ತಿಗಳನ್ನು ಗುರುತಿಸಲು Gemini ಬಳಸಿ.</string>
+    <string name="phase_journal_sentiment_privacy_note">ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಆಫ್ ಆಗಿದೆ. ನೀವು ಒಪ್ಪಿಗೆ ನೀಡಿ ವಿಶ್ಲೇಷಿಸಿ ಒತ್ತಿದಾಗ ಮಾತ್ರ ಉಳಿಸಿದ ಟಿಪ್ಪಣಿಗಳು Firebase AI Logic ಮೂಲಕ ಕಳುಹಿಸಲಾಗುತ್ತವೆ.</string>
+    <string name="phase_journal_sentiment_consent_title">Gemini ಭಾವನೆ ವಿಶ್ಲೇಷಣೆಯನ್ನು ಅನುಮತಿಸಿ</string>
+    <string name="phase_journal_sentiment_disabled_title">ಭಾವನೆ ವಿಶ್ಲೇಷಣೆ ಆಫ್ ಆಗಿದೆ</string>
+    <string name="phase_journal_sentiment_disabled_body">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳಲ್ಲಿ ಧನಾತ್ಮಕ ಮತ್ತು ಋಣಾತ್ಮಕ ಭಾವನಾತ್ಮಕ ಪ್ರವೃತ್ತಿಗಳನ್ನು ಗುರುತಿಸಲು ಐಚ್ಛಿಕ Gemini AI ಅನ್ನು ಆನ್ ಮಾಡಿ.</string>
+    <string name="phase_journal_sentiment_enable_cta">Gemini ವಿಶ್ಲೇಷಣೆ ಆನ್ ಮಾಡಿ</string>
+    <string name="phase_journal_sentiment_analyze_cta">Gemini ಮೂಲಕ ಭಾವನೆ ಪ್ರವೃತ್ತಿಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಿ</string>
+    <string name="phase_journal_sentiment_refresh_cta">ವಿಶ್ಲೇಷಣೆ ನವೀಕರಿಸಿ</string>
+    <string name="phase_journal_sentiment_need_entries">ಭಾವನೆ ಪ್ರವೃತ್ತಿಗಳನ್ನು ಗುರುತಿಸಲು ಮೊದಲು ಕನಿಷ್ಠ ಒಂದು ಹಂತದ ಟಿಪ್ಪಣಿಯನ್ನು ಉಳಿಸಿ.</string>
+    <string name="phase_journal_sentiment_loading">ಧನಾತ್ಮಕ ಮತ್ತು ಋಣಾತ್ಮಕ ಪ್ರವೃತ್ತಿಗಳಿಗಾಗಿ ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="phase_journal_sentiment_positive_heading">ಗುರುತಿಸಿದ ಧನಾತ್ಮಕ ಬದಲಾವಣೆಗಳು</string>
+    <string name="phase_journal_sentiment_negative_heading">ಗುರುತಿಸಿದ ಋಣಾತ್ಮಕ / ಒತ್ತಡ ಪ್ರವೃತ್ತಿಗಳು</string>
+    <string name="phase_journal_sentiment_suggestion_heading">ಬೆಂಬಲ ಸಲಹೆ</string>
+    <string name="phase_journal_sentiment_flag_positive">ಧನಾತ್ಮಕ</string>
+    <string name="phase_journal_sentiment_flag_negative">ಒತ್ತಡ / ಋಣಾತ್ಮಕ</string>
+    <string name="phase_journal_sentiment_flag_mixed">ಮಿಶ್ರ</string>
+    <string name="phase_journal_sentiment_flag_neutral">ಸ್ಥಿರ</string>
+
+    <string name="symptom_log_title">ಲಕ್ಷಣಗಳ ಡೈರಿ</string>
+    <string name="symptom_sheet_title">ದೈನಂದಿನ ಲಕ್ಷಣಗಳನ್ನು ಲಾಗ್ ಮಾಡಿ</string>
+    <string name="symptom_sheet_selected_date">ದಿನಾಂಕ: %1$s</string>
+    <string name="symptom_sheet_existing_title">ಈ ದಿನಾಂಕದಂದು ಉಳಿಸಿದವು (Room DB)</string>
+    <string name="symptom_sheet_close">ಮುಚ್ಚಿ</string>
+    <string name="symptom_date_label">ದಿನಾಂಕ (YYYY-MM-DD)</string>
+    <string name="symptom_date_today_chip">ಇಂದು</string>
+    <string name="symptom_date_yesterday_chip">ನಿನ್ನೆ</string>
+    <string name="symptom_mood_section_title">ಮನಸ್ಥಿತಿ</string>
+    <string name="symptom_energy_section_title">ಶಕ್ತಿ ಮಟ್ಟ</string>
+    <string name="symptom_flow_section_title">ಹರಿವಿನ ತೀವ್ರತೆ</string>
+    <string name="symptom_discomfort_section_title">ದೈಹಿಕ ಸಂವೇದನೆಗಳು ಮತ್ತು ಅಸ್ವಸ್ಥತೆ</string>
+    <string name="symptom_other_section_title">ನಿದ್ರೆ, ಒತ್ತಡ ಮತ್ತು ಇತರ ಸಂಕೇತಗಳು</string>
+    <string name="symptom_select_categories">ಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="symptom_severity_label">ದೈಹಿಕ ಅಸ್ವಸ್ಥತೆ ಮಟ್ಟ: %1$d / 10</string>
+    <string name="symptom_notes_label">ಐಚ್ಛಿಕ ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="symptom_save">ದೈನಂದಿನ ಚೆಕ್-ಇನ್ ಉಳಿಸಿ</string>
+    <string name="symptom_saved_feedback">ದೈನಂದಿನ ಲಕ್ಷಣ ಚೆಕ್-ಇನ್ Room ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="symptom_checkin_saved_title">ದೈನಂದಿನ ಚೆಕ್-ಇನ್ ಸಾರಾಂಶ (%1$s)</string>
+    <string name="symptom_checkin_edit">ಚೆಕ್-ಇನ್ ತಿದ್ದುಪಡಿ</string>
+    <string name="symptom_checkin_delete">ಚೆಕ್-ಇನ್ ಅಳಿಸಿ</string>
+    <string name="symptom_checkin_history_title">ಇತ್ತೀಚಿನ ದೈನಂದಿನ ಚೆಕ್-ಇನ್‌ಗಳು (Room DB)</string>
+    <string name="symptom_history_title">ಇತ್ತೀಚೆಗೆ ಉಳಿಸಿದ ಲಕ್ಷಣಗಳು</string>
+
+    <string name="pain_title">ನೋವು ಮೌಲ್ಯಮಾಪನ</string>
+    <string name="pain_intensity_question">ನೋವು ಎಷ್ಟು ತೀವ್ರವಾಗಿದೆ?</string>
+    <string name="pain_intensity_value">%1$d / 10</string>
+    <string name="pain_location_question">ನೀವು ಎಲ್ಲಿ ನೋವನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೀರಿ?</string>
+    <string name="pain_type_question">ಅದು ಹೇಗೆ ಅನಿಸುತ್ತಿದೆ?</string>
+    <string name="pain_safety_title">ತುರ್ತು ವೈದ್ಯಕೀಯ ಆರೈಕೆಯನ್ನು ಯಾವಾಗ ಪಡೆಯಬೇಕು</string>
+    <string name="pain_safety_body">ಹಠಾತ್ ಅಥವಾ ತೀವ್ರ ನೋವು, ಮೂರ್ಛೆ, ಜ್ವರ, ಅತಿಯಾದ ರಕ್ತಸ್ರಾವ ಅಥವಾ ಗರ್ಭಧಾರಣೆಯ ಸಾಧ್ಯತೆಯೊಂದಿಗೆ ಶ್ರೋಣಿ ನೋವು ಇದ್ದರೆ ತುರ್ತು ವೈದ್ಯಕೀಯ ಆರೈಕೆ ಬೇಕಾಗಬಹುದು. ಸೌಕರ್ಯ ಸಾಧನಗಳು ವೈದ್ಯಕೀಯ ಪರೀಕ್ಷೆಗೆ ಪರ್ಯಾಯವಲ್ಲ.</string>
+    <string name="pain_continue">ಸೌಕರ್ಯ ವಿಧಾನಗಳನ್ನು ನೋಡಿ</string>
+
+    <string name="comfort_title">ಸೌಕರ್ಯ ವಿಧಾನಗಳು</string>
+    <string name="comfort_subtitle">ಮಾಹಿತಿ-ಆಧಾರಿತ ಸ್ವಯಂ-ಆರೈಕೆ ಆಯ್ಕೆಗಳು. ನೋವು ಅಥವಾ ಲಕ್ಷಣಗಳು ಹೆಚ್ಚಾದರೆ ತಕ್ಷಣ ನಿಲ್ಲಿಸಿ.</string>
+    <string name="comfort_start_timer">ಟೈಮರ್ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="comfort_record_feedback">ಸೆಷನ್ ನಂತರದ ಪ್ರತಿಕ್ರಿಯೆ ದಾಖಲಿಸಿ</string>
+
+    <string name="timer_title">ಸೌಕರ್ಯ ಟೈಮರ್</string>
+    <string name="timer_start">ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="timer_pause">ವಿರಾಮ</string>
+    <string name="timer_reset">ಮರುಹೊಂದಿಸಿ</string>
+    <string name="timer_complete">ಮುಗಿಸಿ &amp; ಪ್ರತಿಕ್ರಿಯೆ ಲಾಗ್ ಮಾಡಿ</string>
+    <string name="timer_safety_note">ಬಿಸಿ ಪ್ಯಾಕ್ ಬಳಸುತ್ತಿದ್ದರೆ, ಶಾಖ ಮತ್ತು ಚರ್ಮದ ನಡುವೆ ಬಟ್ಟೆಯ ತಡೆಯನ್ನು ಇರಿಸಿ. ಹೀಟಿಂಗ್ ಸಾಧನ ಚಾಲನೆಯಲ್ಲಿದ್ದಾಗ ನಿದ್ರೆ ಮಾಡಬೇಡಿ.</string>
+
+    <string name="feedback_title">ಸೆಷನ್ ಪ್ರತಿಕ್ರಿಯೆ</string>
+    <string name="feedback_pain_before">ಮೊದಲಿನ ನೋವು: %1$d / 10</string>
+    <string name="feedback_pain_after">ನಂತರದ ನೋವು: %1$d / 10</string>
+    <string name="feedback_feeling_label">ನಂತರ ಹೇಗೆ ಅನಿಸಿತು?</string>
+    <string name="feedback_save">ಪ್ರತಿಕ್ರಿಯೆ ಉಳಿಸಿ</string>
+    <string name="feedback_saved">ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ: ಈ ಸೌಕರ್ಯ ಸೆಷನ್ ಹೇಗೆ ಅನಿಸಿತು ಎಂಬುದನ್ನು ನೀವು ದಾಖಲಿಸಿದ್ದೀರಿ. ವೈಯಕ್ತಿಕ ಅನುಭವಗಳು ಭಿನ್ನವಾಗಿರುತ್ತವೆ.</string>
+
+    <!-- Insights -->
+    <string name="insights_title">ಒಳನೋಟಗಳು</string>
+    <string name="insights_subtitle">ನಿಮ್ಮ Room ಇತಿಹಾಸದಿಂದ ಸ್ಥಳೀಯ ಮಾದರಿಗಳು ಮತ್ತು ಐಚ್ಛಿಕ ಬೇಡಿಕೆ-ಮೇರೆಗಿನ Gemini ಜೀವನಶೈಲಿ ಒಳನೋಟಗಳು.</string>
+    <string name="insights_avg_cycle">ಸರಾಸರಿ ಸೈಕಲ್ ಅವಧಿ</string>
+    <string name="insights_avg_period">ಸರಾಸರಿ ಮುಟ್ಟಿನ ಅವಧಿ</string>
+    <string name="insights_variability">ಸೈಕಲ್ ವ್ಯಾಪ್ತಿ</string>
+    <string name="insights_valid_cycles">ಬಳಸಿದ ಮಾನ್ಯ ಸೈಕಲ್‌ಗಳು</string>
+    <string name="insights_recent_cycles_title">ಇತ್ತೀಚಿನ ಸೈಕಲ್ ಅವಧಿಗಳು</string>
+    <string name="insights_symptom_summary_title">ದಾಖಲಾದ ಲಕ್ಷಣಗಳು &amp; ಸೌಕರ್ಯ ಲಾಗ್‌ಗಳು</string>
+    <string name="insights_trends_title">3-ತಿಂಗಳ ಲಕ್ಷಣ ಪ್ರವೃತ್ತಿಗಳು</string>
+    <string name="insights_trends_subtitle">ನೀವು ಲಾಗ್ ಮಾಡಿದ ಮುಟ್ಟಿನ ದಿನಗಳೊಂದಿಗೆ ದೈನಂದಿನ ಲಕ್ಷಣ ತೀವ್ರತೆ (1–10).</string>
+    <string name="insights_trends_filter_all">ಎಲ್ಲಾ</string>
+    <string name="insights_trends_compare_title">ಮತ್ತೊಂದು ಲಕ್ಷಣವನ್ನು ಹೋಲಿಸಿ</string>
+    <string name="insights_trends_compare_none">ಹೋಲಿಕೆ ಇಲ್ಲ</string>
+    <string name="insights_trends_compare_preset_cramps_mood">ಸೆಳೆತ vs ಮನಸ್ಥಿತಿ ಹೋಲಿಸಿ</string>
+    <string name="insights_trends_correlation_title">ಸಹಸಂಬಂಧ &amp; ಸಹ-ಸಂಭವ</string>
+    <string name="insights_trends_legend_intensity">ತೀವ್ರತೆ</string>
+    <string name="insights_trends_legend_period">ಮುಟ್ಟಿನ ದಿನಗಳು</string>
+    <string name="insights_trends_legend_month">ತಿಂಗಳು</string>
+    <string name="insights_trends_tap_prompt">ದಾಖಲಾದ ಯಾವುದೇ ದಿನವನ್ನು ಪರಿಶೀಲಿಸಲು ಚಾರ್ಟ್ ಮೇಲೆ ಒತ್ತಿರಿ ಅಥವಾ ಎಳೆಯಿರಿ.</string>
+    <string name="insights_trends_empty_title">ಕಳೆದ 3 ತಿಂಗಳಲ್ಲಿ ಲಕ್ಷಣಗಳು ಲಾಗ್ ಆಗಿಲ್ಲ</string>
+    <string name="insights_trends_empty_body">ಮೂರು ತಿಂಗಳಲ್ಲಿ ನಿಮ್ಮ ಸೈಕಲ್‌ನಾದ್ಯಂತ ತೀವ್ರತೆ ಹೇಗೆ ಬದಲಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ನೋಡಲು ಲಕ್ಷಣಗಳನ್ನು ಲಾಗ್ ಮಾಡಿ.</string>
+    <string name="insights_trends_period_overlap">ಮುಟ್ಟಿನ ಸಮಯದಲ್ಲಿ: %1$d ದಿ</string>
+    <string name="insights_trends_pre_period_overlap">ಮುಟ್ಟಿಗೆ 1–5ದಿ ಮೊದಲು: %1$d ದಿ</string>
+    <string name="insights_trends_total_days">%1$d ಲಕ್ಷಣದ ದಿನಗಳು</string>
+    <string name="insights_non_causal_note">CycleCare ಹಾರ್ಮೋನು ಅಥವಾ ರೋಗನಿರ್ಣಯದ ಹಕ್ಕುಗಳನ್ನು ಮಾಡದೆ ನೀವು ದಾಖಲಿಸಿದ ದಿನಾಂಕಗಳು ಮತ್ತು ಮಾದರಿಗಳನ್ನು ವಿವರಿಸುತ್ತದೆ.</string>
+    <string name="insights_not_enough_data">ಇನ್ನೂ ಸಾಕಷ್ಟು ಮಾಹಿತಿ ಇಲ್ಲ — ಕನಿಷ್ಠ 2 ಪೂರ್ಣಗೊಂಡ ಸೈಕಲ್‌ಗಳ ನಂತರ ಅಂದಾಜುಗಳು ಸ್ಪಷ್ಟವಾಗುತ್ತವೆ.</string>
+
+    <!-- Gemini AI Insights -->
+    <string name="ai_insights_title">ವೈಯಕ್ತಿಕ AI ಒಳನೋಟಗಳು</string>
+    <string name="ai_insights_badge">Gemini</string>
+    <string name="ai_insights_intro">ನೀವು ಲಾಗ್ ಮಾಡಿದ ಸೈಕಲ್ ಹಂತಗಳು, 3-ತಿಂಗಳ ಲಕ್ಷಣ ಪ್ರವೃತ್ತಿಗಳು, ನೀರು ಸೇವನೆ, ಚಲನೆ ಮತ್ತು ಆಹಾರ ಅಭ್ಯಾಸಗಳಿಂದ ವೈಯಕ್ತಿಕ ಜೀವನಶೈಲಿ ಸಲಹೆಗಳನ್ನು ಪಡೆಯಿರಿ.</string>
+    <string name="ai_insights_privacy_note">ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಆಫ್. ನೀವು ಸಮ್ಮತಿಸಿ Analyze ಒತ್ತಿದಾಗ ಮಾತ್ರ ನಿಮ್ಮ ಲಾಗ್ ಮಾಡಿದ ಅಳತೆಗಳ ಗುರುತು-ರಹಿತ ಸಾರಾಂಶವನ್ನು Firebase AI Logic ಮೂಲಕ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="ai_insights_consent_title">ಐಚ್ಛಿಕ Gemini AI ಒಳನೋಟಗಳನ್ನು ಅನುಮತಿಸಿ</string>
+    <string name="ai_insights_consent_body">ನೀವು Analyze ಒತ್ತಿದಾಗ ಬೇಡಿಕೆ ಮೇರೆಗೆ ಕನಿಷ್ಠ, ಗುರುತು-ರಹಿತ ಸೈಕಲ್ ಮತ್ತು ಲಕ್ಷಣಗಳ ಸಾರಾಂಶಗಳನ್ನು ಕಳುಹಿಸಿ.</string>
+    <string name="ai_insights_disabled_title">Gemini AI ಒಳನೋಟಗಳು ಆಫ್ ಆಗಿವೆ</string>
+    <string name="ai_insights_disabled_body">CycleCare 100% ಸಾಧನ-ಆಧಾರಿತ ಕ್ರಮದಲ್ಲಿ ನಡೆಯುತ್ತಿದೆ. Gemini ಯಿಂದ ವೈಯಕ್ತಿಕ ಜೀವನಶೈಲಿ ಸಲಹೆಗಳು ಬೇಕಾದರೆ ಮೇಲೆ ಐಚ್ಛಿಕ AI ಒಳನೋಟಗಳನ್ನು ಆನ್ ಮಾಡಿ.</string>
+    <string name="ai_insights_enable_cta">AI ಒಳನೋಟಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
+    <string name="ai_insights_cta">Gemini ಯೊಂದಿಗೆ ಪ್ರವೃತ್ತಿಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಿ</string>
+    <string name="ai_insights_refresh_cta">ವಿಶ್ಲೇಷಣೆ ನವೀಕರಿಸಿ</string>
+    <string name="ai_insights_retry_cta">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="ai_insights_need_data">ನಿಮ್ಮ ಇತಿಹಾಸಕ್ಕೆ ಅನುಗುಣವಾಗಿ Gemini ಶಿಫಾರಸುಗಳನ್ನು ನೀಡಲು ಮೊದಲು ಕನಿಷ್ಠ ಒಂದು ಮುಟ್ಟು, ಲಕ್ಷಣ, ಹಂತದ ಟಿಪ್ಪಣಿ ಅಥವಾ ದೈನಂದಿನ ಅಭ್ಯಾಸವನ್ನು ಲಾಗ್ ಮಾಡಿ.</string>
+    <string name="ai_insights_phase_context_count">AI ಸಂದರ್ಭವನ್ನು ಶ್ರೀಮಂತಗೊಳಿಸುತ್ತಿರುವ %1$d ಹಂತದ ಜರ್ನಲ್ ಟಿಪ್ಪಣಿ(ಗಳು)</string>
+    <string name="ai_insights_phase_context_empty">ನಿಮ್ಮ ಲಾಗ್‌ಗಳ ಹಿಂದಿನ ಒತ್ತಡ, ನಿದ್ರೆ ಅಥವಾ ಭಾವನಾತ್ಮಕ ಸಂದರ್ಭವನ್ನು Gemini ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಹಂತದ ಜರ್ನಲ್ ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ.</string>
+    <string name="ai_insights_phase_context_cta">ಹಂತದ ಜರ್ನಲ್</string>
+    <string name="ai_insights_loading">ನಿಮ್ಮ 3-ತಿಂಗಳ ಲಕ್ಷಣ ಮಾದರಿಗಳು ಮತ್ತು ದೈನಂದಿನ ಅಭ್ಯಾಸಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="ai_insights_summary_heading">ಪ್ರವೃತ್ತಿ ಸಾರಾಂಶ</string>
+    <string name="ai_insights_patterns_heading">ಗಮನಿಸಿದ ಪ್ರಮುಖ ಮಾದರಿಗಳು</string>
+    <string name="ai_insights_recommendations_heading">ವೈಯಕ್ತಿಕ ಜೀವನಶೈಲಿ ಸಲಹೆಗಳು</string>
+    <string name="ai_insights_next_focus_heading">ನಿಮ್ಮ ಮುಂದಿನ ಸೈಕಲ್ ಹಂತಕ್ಕೆ ಗಮನ</string>
+
+    <!-- Automated Symptom Pattern Alerts -->
+    <string name="pattern_alerts_title">ಸ್ವಯಂಚಾಲಿತ ಮಾದರಿ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="pattern_alerts_subtitle">ಪುನರಾವರ್ತಿತ ತೀವ್ರ ನೋವು, ಅಧಿಕ/ದೀರ್ಘ ರಕ್ತಸ್ರಾವ, ನಿರಂತರ ಲಕ್ಷಣಗಳು ಅಥವಾ ಅಸಾಮಾನ್ಯ ಸೈಕಲ್ ಬದಲಾವಣೆಗಳಿಗಾಗಿ ನಿಮ್ಮ ಸ್ಥಳೀಯ Room ಇತಿಹಾಸವನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುತ್ತದೆ.</string>
+    <string name="pattern_alerts_badge_clear">ಮೇಲ್ವಿಚಾರಣೆ ಸಕ್ರಿಯ</string>
+    <string name="pattern_alerts_badge_active">%1$d ಪರಿಶೀಲಿಸಬೇಕು</string>
+    <string name="pattern_alerts_empty_title">ಅಸಾಮಾನ್ಯ ಪುನರಾವರ್ತಿತ ಮಾದರಿಗಳು ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="pattern_alerts_empty_body">CycleCare ಹೊಸ ಮುಟ್ಟು, ಹರಿವು, ಲಕ್ಷಣ ಮತ್ತು ನೋವು ಲಾಗ್‌ಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಪರಿಶೀಲಿಸುತ್ತದೆ ಮತ್ತು ಆರೋಗ್ಯ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಬಹುದಾದ ಪುನರಾವರ್ತಿತ ಪ್ರವೃತ್ತಿ ಕಂಡುಬಂದರೆ ಎಚ್ಚರಿಸುತ್ತದೆ.</string>
+    <string name="pattern_alerts_consult_heading">ತಜ್ಞರನ್ನು ಯಾವಾಗ ಸಂಪರ್ಕಿಸಬೇಕು</string>
+    <string name="pattern_alerts_evidence_dates">ದಾಖಲಾದ ದಿನಾಂಕಗಳು: %1$s</string>
+    <string name="pattern_alerts_mark_reviewed">ಪರಿಶೀಲಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ</string>
+    <string name="pattern_alerts_export_report">ವೈದ್ಯರಿಗಾಗಿ ಇತಿಹಾಸ ರಫ್ತು</string>
+    <string name="pattern_alerts_restore_dismissed">ಪರಿಶೀಲಿಸಿದ %1$d ಎಚ್ಚರಿಕೆ(ಗಳನ್ನು) ಮರುಸ್ಥಾಪಿಸಿ</string>
+    <string name="pattern_alerts_home_title">ಅಸಾಮಾನ್ಯ ಲಕ್ಷಣ ಮಾದರಿ ಗಮನಿಸಲಾಗಿದೆ</string>
+    <string name="pattern_alerts_home_more">ನಿಮ್ಮ ಇತ್ತೀಚಿನ ಲಾಗ್‌ಗಳಲ್ಲಿ %1$d ಪುನರಾವರ್ತಿತ ಮಾದರಿ(ಗಳು) ಕಂಡುಬಂದಿವೆ. ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಅಗತ್ಯವಿದ್ದರೆ ಆರೋಗ್ಯ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.</string>
+    <string name="pattern_alerts_home_cta">ಮಾರ್ಗದರ್ಶನ ಪರಿಶೀಲಿಸಿ</string>
+    <string name="pattern_alerts_manage_notifications">ಎಚ್ಚರಿಕೆ ಅಧಿಸೂಚನೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ</string>
+    <string name="pattern_alerts_non_diagnostic_footer">ಸ್ವಯಂಚಾಲಿತ ಎಚ್ಚರಿಕೆಗಳು ಲಾಗ್ ಮಾಡಿದ ಮಾದರಿಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತವೆ ಮತ್ತು ವೈದ್ಯಕೀಯ ಮೌಲ್ಯಮಾಪನ ಅಥವಾ ರೋಗನಿರ್ಣಯಕ್ಕೆ ಪರ್ಯಾಯವಲ್ಲ.</string>
+
+    <!-- My Health, Settings, Reminders, Backup, Delete, Privacy -->
+    <string name="my_health_title">ನನ್ನ ಆರೋಗ್ಯ</string>
+    <string name="cd_profile_avatar">ಪ್ರೊಫೈಲ್ ಅವತಾರ್</string>
+    <string name="cd_toggle_dark_mode">ಡಾರ್ಕ್ ಮೋಡ್ ಬದಲಿಸಿ</string>
+    <string name="settings_profile_avatar_section">ಪ್ರೊಫೈಲ್ ಚಿತ್ರ &amp; ಐಕಾನ್</string>
+    <string name="settings_profile_avatar_subtitle">ಶಾಂತ ಐಕಾನ್ ಅಥವಾ ಈ ಸಾಧನದಲ್ಲಿ ಖಾಸಗಿಯಾಗಿ ಉಳಿಸಲಾದ ಫೋಟೋದೊಂದಿಗೆ ನಿಮ್ಮ CycleCare ಅವತಾರ್ ಅನ್ನು ವೈಯಕ್ತೀಕರಿಸಿ.</string>
+    <string name="settings_profile_pick_photo">ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="settings_profile_remove_photo">ಫೋಟೋ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="settings_profile_icons_label">ಅಥವಾ ಪ್ರೊಫೈಲ್ ಐಕಾನ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="settings_profile_photo_active">ಸಾಧನದಲ್ಲಿ ಖಾಸಗಿಯಾಗಿ ಕಸ್ಟಮ್ ಫೋಟೋ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="settings_profile_section">ಪ್ರೊಫೈಲ್ &amp; ಆದ್ಯತೆಗಳು</string>
+    <string name="settings_appearance_label">ಗೋಚರತೆ &amp; ಡಾರ್ಕ್ ಮೋಡ್</string>
+    <string name="settings_appearance_night_note">ರಾತ್ರಿ ವೇಳೆ ಕಣ್ಣಿನ ಆಯಾಸ ಕಡಿಮೆ ಮಾಡಲು ಡಾರ್ಕ್ ಮೋಡ್ ಬಳಸಿ, ಅಥವಾ Android ಅನ್ನು ಅನುಸರಿಸಲು ಸಿಸ್ಟಮ್ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="settings_theme_system">ಸಿಸ್ಟಮ್</string>
+    <string name="settings_theme_light">ಲೈಟ್</string>
+    <string name="settings_theme_dark">ಡಾರ್ಕ್</string>
+    <string name="settings_color_theme_label">ಕಸ್ಟಮ್ ಬಣ್ಣದ ಥೀಮ್</string>
+    <string name="settings_color_theme_note">ಎಲ್ಲಾ ಥೀಮ್‌ಗಳು ಹಗಲಿನ ಶಾಂತ ಬಣ್ಣಗಳು ಮತ್ತು ಕಡಿಮೆ-ಪ್ರಕಾಶದ ಡಾರ್ಕ್ ಮೋಡ್ ನಡುವೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಹೊಂದಿಕೊಳ್ಳುತ್ತವೆ.</string>
+    <string name="settings_language_label">ಭಾಷೆ</string>
+    <string name="settings_cycle_pattern_label">ಸೈಕಲ್ ಮಾದರಿ (ಸ್ಥಳೀಯ ಅಂದಾಜು ಎಂಜಿನ್ ಬಳಸುತ್ತದೆ)</string>
+    <string name="settings_cycle_pattern_note">ಅನಿಶ್ಚಿತತೆ ವ್ಯಾಪ್ತಿಯನ್ನು ವಿಸ್ತರಿಸಲು ಮತ್ತು 120 ದಿನಗಳವರೆಗೆ ಮಾನ್ಯ ಸೈಕಲ್ ಪತ್ತೆಹಚ್ಚುವಿಕೆಯನ್ನು ವಿಸ್ತರಿಸಲು PCOS / PCOD ಅಥವಾ ಅನಿಯಮಿತ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="settings_reminders_item">ಸ್ಥಳೀಯ ಜ್ಞಾಪನೆಗಳು</string>
+    <string name="settings_reminders_sub">ಸಮ್ಮತಿ-ಆಧಾರಿತ, ಗೌಪ್ಯ ಲಾಕ್-ಸ್ಕ್ರೀನ್ ಪಠ್ಯ</string>
+    <string name="settings_privacy_section">ಗೌಪ್ಯತೆ &amp; ಡೇಟಾ ನಿಯಂತ್ರಣಗಳು</string>
+    <string name="settings_storage_label">ಆರೋಗ್ಯ ಡೇಟಾ ಸಂಗ್ರಹಣೆ</string>
+    <string name="settings_storage_value">ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ (Room SQLite ಸ್ಥಳೀಯ ಡೇಟಾಬೇಸ್)</string>
+    <string name="settings_ai_insights_title">ಐಚ್ಛಿಕ Gemini AI ಒಳನೋಟಗಳು</string>
+    <string name="settings_ai_insights_sub">ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಆಫ್ · ನೀವು Analyze ಒತ್ತಿದಾಗ ಮಾತ್ರ ಕನಿಷ್ಠ ಅಳತೆ ಸಾರಾಂಶಗಳನ್ನು ಕಳುಹಿಸುತ್ತದೆ</string>
+    <string name="settings_export_backup">ಸ್ಥಳೀಯ ಬ್ಯಾಕಪ್ ರಫ್ತು</string>
+    <string name="settings_export_sub">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಬ್ಯಾಕಪ್ (.ccbak) ಅಥವಾ ಸ್ಥಳೀಯ JSON / CSV ಉಳಿಸಿ</string>
+    <string name="settings_import_backup">ಬ್ಯಾಕಪ್ ಆಮದು</string>
+    <string name="settings_import_sub">ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಅಥವಾ JSON ಬ್ಯಾಕಪ್‌ನಿಂದ ಸ್ಥಳೀಯ ದಾಖಲೆಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</string>
+    <string name="settings_delete_all">ಎಲ್ಲಾ ಆರೋಗ್ಯ ಡೇಟಾವನ್ನು ಅಳಿಸಿ</string>
+    <string name="settings_privacy_safety">ಗೌಪ್ಯತೆ &amp; ವೈದ್ಯಕೀಯ ಸುರಕ್ಷತೆ ಮಾಹಿತಿ</string>
+    <string name="settings_edit_onboarding">ಆನ್‌ಬೋರ್ಡಿಂಗ್ ಆದ್ಯತೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
+
+    <string name="reminders_title">ಸ್ಥಳೀಯ ಜ್ಞಾಪನೆಗಳು</string>
+    <string name="reminders_local_note">Android AlarmManager ಬಳಸಿ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ನಿಗದಿಪಡಿಸಲಾಗಿದೆ. ಕ್ಲೌಡ್ ಪುಶ್ ಸರ್ವರ್‌ಗಳನ್ನು ಬಳಸಲಾಗುವುದಿಲ್ಲ, ಮತ್ತು ಸಾಧನ ಮರುಪ್ರಾರಂಭದ ನಂತರ ಅಲಾರಾಂಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಹೊಂದಿಸಲ್ಪಡುತ್ತವೆ.</string>
+    <string name="reminders_permission_title">ಅಧಿಸೂಚನೆ ಅನುಮತಿಯನ್ನು ಅನುಮತಿಸಿ</string>
+    <string name="reminders_permission_body">ನೀವು ಜ್ಞಾಪನೆಗಳನ್ನು ಆನ್ ಮಾಡಿದಾಗ ಮಾತ್ರ CycleCare ಅಧಿಸೂಚನೆ ಅನುಮತಿ ಕೇಳುತ್ತದೆ. ದೈನಂದಿನ ಲಕ್ಷಣ ಮತ್ತು ಸೈಕಲ್ ಹಂತದ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಪಡೆಯಲು ಅನುಮತಿಸಿ.</string>
+    <string name="reminders_permission_grant_cta">ಅಧಿಸೂಚನೆಗಳನ್ನು ಅನುಮತಿಸಿ</string>
+    <string name="reminders_permission_settings_cta">ಅಪ್ಲಿಕೇಶನ್ ಅಧಿಸೂಚನೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="reminders_permission_granted">ಈ ಸಾಧನದಲ್ಲಿ ಸಿಸ್ಟಮ್ ಅಧಿಸೂಚನೆಗಳನ್ನು ಅನುಮತಿಸಲಾಗಿದೆ.</string>
+    <string name="reminders_discreet_preview_title">ಪೂರ್ವನಿಯೋಜಿತ ಲಾಕ್-ಸ್ಕ್ರೀನ್ ಪೂರ್ವವೀಕ್ಷಣೆ</string>
+    <string name="reminders_discreet_preview_body">\"ನಿಮಗೆ ಒಂದು ಜ್ಞಾಪನೆ ಇದೆ\" — ಗೌಪ್ಯ ಮೋಡ್ ಆನ್ ಆಗಿದ್ದಾಗ ಸೈಕಲ್, ಮುಟ್ಟು ಮತ್ತು ಲಕ್ಷಣದ ವಿವರಗಳನ್ನು ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಮರೆಮಾಡಲಾಗುತ್ತದೆ.</string>
+    <string name="reminders_discreet_unlocked_preview_body">ವಿವರವಾದ ಜ್ಞಾಪನೆಗಳು (ಮುಂಬರುವ ಸೈಕಲ್ ಹಂತ ಅಥವಾ ಲಕ್ಷಣ ಚೆಕ್-ಇನ್ ನಂತಹವು) ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿಯೂ ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="reminders_discreet_toggle_title">ಗೌಪ್ಯ ಲಾಕ್-ಸ್ಕ್ರೀನ್ ಅಧಿಸೂಚನೆಗಳು</string>
+    <string name="reminders_discreet_toggle_sub">ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಸೈಕಲ್ ಹಂತ ಮತ್ತು ಲಕ್ಷಣದ ಪಠ್ಯವನ್ನು ಮರೆಮಾಡಿ</string>
+    <string name="reminders_expected_period">ನಿರೀಕ್ಷಿತ ಮುಟ್ಟಿನ ಜ್ಞಾಪನೆ</string>
+    <string name="reminders_expected_period_sub">ನಿಮ್ಮ ಅಂದಾಜು ಮುಟ್ಟಿನ ಅವಧಿಗೆ ಮುನ್ನ ಎಚ್ಚರಿಸುತ್ತದೆ</string>
+    <string name="reminders_cycle_checkin">ಮುಂಬರುವ ಸೈಕಲ್ ಹಂತದ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="reminders_cycle_checkin_sub">ಮಧ್ಯ-ಸೈಕಲ್ / ಫಲವತ್ತತೆ ಅವಧಿ ಮತ್ತು ಲೇಟ್-ಲ್ಯೂಟಿಯಲ್ ಬದಲಾವಣೆಗಳಿಗೆ ಮುನ್ನ ತಿಳಿಸುತ್ತದೆ</string>
+    <string name="reminders_symptom_checkin">ದೈನಂದಿನ ಲಕ್ಷಣ ಲಾಗಿಂಗ್ ಜ್ಞಾಪನೆ</string>
+    <string name="reminders_symptom_checkin_sub">ಸೆಳೆತ, ಮನಸ್ಥಿತಿ, ಆಯಾಸ ಅಥವಾ ಹರಿವನ್ನು ದಾಖಲಿಸಲು ದೈನಂದಿನ AlarmManager ಸೂಚನೆ</string>
+    <string name="reminders_pattern_alerts">ಸ್ವಯಂಚಾಲಿತ ಅಸಾಮಾನ್ಯ ಲಕ್ಷಣ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="reminders_pattern_alerts_sub">ಪುನರಾವರ್ತಿತ ತೀವ್ರ ನೋವು, ಅಧಿಕ ರಕ್ತಸ್ರಾವ ಅಥವಾ ಅಸಾಮಾನ್ಯ ಸೈಕಲ್ ಮಾದರಿಗಳು ಕಂಡುಬಂದಾಗ ಸ್ಥಳೀಯವಾಗಿ ತಿಳಿಸಿ</string>
+    <string name="reminders_time_label">ದೈನಂದಿನ ಜ್ಞಾಪನೆ ಸಮಯ</string>
+    <string name="reminders_lead_days_label">ಅಂದಾಜು ಮುಟ್ಟಿಗೆ ಮುನ್ನ ತಿಳಿಸಿ</string>
+    <string name="reminders_lead_days_chip">%1$d ದಿ ಮುನ್ನ</string>
+    <string name="reminders_schedule_title">ನಿಗದಿತ ಸ್ಥಳೀಯ ಅಲಾರಾಂಗಳು (AlarmManager)</string>
+    <string name="reminders_schedule_empty">ಯಾವುದೇ ಸಕ್ರಿಯ ಜ್ಞಾಪನೆಗಳನ್ನು ನಿಗದಿಪಡಿಸಿಲ್ಲ. ಸ್ಥಳೀಯ ಅಲಾರಾಂಗಳನ್ನು ನಿಗದಿಪಡಿಸಲು ಮೇಲೆ ಯಾವುದೇ ಜ್ಞಾಪನೆಯನ್ನು ಆನ್ ಮಾಡಿ.</string>
+    <string name="reminders_test_button">ಈಗಲೇ ಮಾದರಿ ಜ್ಞಾಪನೆ ಕಳುಹಿಸಿ</string>
+    <string name="reminders_test_sent_feedback">ಮಾದರಿ ಗೌಪ್ಯ ಅಧಿಸೂಚನೆಯನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಕಳುಹಿಸಲಾಗಿದೆ.</string>
+    <string name="meds_section_title">ಔಷಧಿ &amp; ಪೂರಕ ಜ್ಞಾಪನೆಗಳು</string>
+    <string name="meds_section_subtitle">ಪೂರಕಗಳು ಅಥವಾ ನಿಯಮಿತ ಔಷಧಿಗಳಿಗಾಗಿ ದೈನಂದಿನ ಸ್ಥಳೀಯ AlarmManager ಎಚ್ಚರಿಕೆಗಳನ್ನು ನಿಗದಿಪಡಿಸಿ. ಡೋಸೇಜ್ ಸಲಹೆಯಲ್ಲ.</string>
+    <string name="meds_name_label">ಔಷಧಿ ಅಥವಾ ಪೂರಕದ ಹೆಸರು</string>
+    <string name="meds_note_label">ಐಚ್ಛಿಕ ದಿನಚರಿ ಟಿಪ್ಪಣಿ (ಉದಾ. ಉಪಾಹಾರದೊಂದಿಗೆ)</string>
+    <string name="meds_time_label">ದೈನಂದಿನ ಎಚ್ಚರಿಕೆ ಸಮಯ (24ಗಂ HH:mm)</string>
+    <string name="meds_custom_time_label">ಕಸ್ಟಮ್ ಸಮಯ (HH:mm)</string>
+    <string name="meds_add_cta">ದೈನಂದಿನ ಎಚ್ಚರಿಕೆ ನಿಗದಿಪಡಿಸಿ</string>
+    <string name="meds_empty_list">ಇನ್ನೂ ಔಷಧಿ ಅಥವಾ ಪೂರಕ ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ. ಪೂರ್ವನಿಗದಿ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಮೇಲೆ ಹೆಸರು ನಮೂದಿಸಿ.</string>
+    <string name="meds_disclaimer">ವೈಯಕ್ತಿಕ ದಿನಚರಿ ಎಚ್ಚರಿಕೆಗಳು ಮಾತ್ರ — ನಿಮ್ಮ ವೈದ್ಯರ ಸೂಚನೆಗಳನ್ನು ಪಾಲಿಸಿ.</string>
+
+    <string name="export_title">ಸ್ಥಳೀಯ ಬ್ಯಾಕಪ್ ರಫ್ತು</string>
+    <string name="export_description">ನಿಮ್ಮ ಮುಟ್ಟುಗಳು, ದೈನಂದಿನ ಹರಿವು, ಲಕ್ಷಣಗಳು, ಚೆಕ್-ಇನ್‌ಗಳು, ನೋವು ಲಾಗ್‌ಗಳು, ಅಭ್ಯಾಸಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳ ವೈಯಕ್ತಿಕ ಪ್ರತಿಯನ್ನು ಉಳಿಸಿ. ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ (.ccbak) AES-256-GCM ರಕ್ಷಣೆಯನ್ನು ಬಳಸುತ್ತದೆ.</string>
+    <string name="export_format_label">ಫೈಲ್ ಸ್ವರೂಪ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="export_summary_title">ರಫ್ತಿಗೆ ಸಿದ್ಧವಿರುವ ದಾಖಲೆಗಳು</string>
+    <string name="export_summary_counts">%1$d ಮುಟ್ಟುಗಳು · %2$d ಚೆಕ್-ಇನ್‌ಗಳು &amp; ಹರಿವುಗಳು · %3$d ಲಕ್ಷಣಗಳು · %4$d ನೋವು, ಅಭ್ಯಾಸ &amp; ಔಷಧಿಗಳು</string>
+    <string name="export_preview_title">ಫೈಲ್ ಪೂರ್ವವೀಕ್ಷಣೆ</string>
+    <string name="export_empty_notice">ಇನ್ನೂ ಯಾವುದೇ ಆರೋಗ್ಯ ದಾಖಲೆಗಳು ಲಾಗ್ ಆಗಿಲ್ಲ. ಬ್ಯಾಕಪ್ ಫೈಲ್ ರಚಿಸಲು ಮೊದಲು ಮುಟ್ಟು ಅಥವಾ ಲಕ್ಷಣವನ್ನು ದಾಖಲಿಸಿ.</string>
+    <string name="export_passphrase_label">ಎನ್‌ಕ್ರಿಪ್ಷನ್ ಪಾಸ್‌ಫ್ರೇಸ್ (ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು)</string>
+    <string name="export_confirm_passphrase_label">ಪಾಸ್‌ಫ್ರೇಸ್ ದೃಢೀಕರಿಸಿ</string>
+    <string name="export_passphrase_warning">ಈ ಪಾಸ್‌ಫ್ರೇಸ್ ಅನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಿ. ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿಯೇ AES-256-GCM ನೊಂದಿಗೆ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ — ಕಳೆದುಹೋದ ಪಾಸ್‌ಫ್ರೇಸ್ ಅನ್ನು CycleCare ಮರುಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="export_passphrase_mismatch">ಪಾಸ್‌ಫ್ರೇಸ್‌ಗಳು ಇನ್ನೂ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.</string>
+    <string name="export_cta">ಬ್ಯಾಕಪ್ ಫೈಲ್ ಉಳಿಸಿ</string>
+    <string name="export_local_notice">Android ನ ಸಿಸ್ಟಮ್ ಫೈಲ್ ಪಿಕರ್ ಬಳಸಿ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿಯೇ ಫೈಲ್‌ಗಳನ್ನು ರಚಿಸಲಾಗುತ್ತದೆ — ಇಂಟರ್ನೆಟ್ ಅನುಮತಿ ಅಥವಾ ಕ್ಲೌಡ್ ಅಪ್‌ಲೋಡ್ ಬಳಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="export_success_feedback">ಬ್ಯಾಕಪ್ ಅನ್ನು %1$s ಆಗಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ (%2$d ದಾಖಲೆಗಳು).</string>
+    <string name="export_cancelled_feedback">ರಫ್ತು ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ — ಯಾವುದೇ ಫೈಲ್ ಬರೆಯಲಾಗಿಲ್ಲ.</string>
+
+    <string name="import_title">ಬ್ಯಾಕಪ್ ಆಮದು</string>
+    <string name="import_description">CycleCare ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ (.ccbak) ಅಥವಾ JSON ಬ್ಯಾಕಪ್ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ. ಯಾವುದೇ ಸ್ಥಳೀಯ Room ದಾಖಲೆಯನ್ನು ಬದಲಾಯಿಸುವ ಮೊದಲು CycleCare ಸಂಪೂರ್ಣ ಫೈಲ್ ಮತ್ತು ಪಾಸ್‌ಫ್ರೇಸ್ ಅನ್ನು ಮೌಲ್ಯೀಕರಿಸುತ್ತದೆ.</string>
+    <string name="import_cta">ಬ್ಯಾಕಪ್ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="import_validation_notice">ಪ್ರಿ-ಕಮಿಟ್ ಮೌಲ್ಯೀಕರಣವು ಪ್ರಸ್ತುತ Room ದಾಖಲೆಗಳನ್ನು ಮುಟ್ಟುವ ಮೊದಲು ರಚನೆ, ಸ್ಕೀಮಾ ಆವೃತ್ತಿ ಮತ್ತು AES-GCM ಡೀಕ್ರಿಪ್ಷನ್ ಅನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.</string>
+    <string name="import_selected_file">ಆಯ್ಕೆಮಾಡಿದ ಫೈಲ್: %1$s</string>
+    <string name="import_passphrase_label">ಬ್ಯಾಕಪ್ ಪಾಸ್‌ಫ್ರೇಸ್</string>
+    <string name="import_passphrase_hint">ಈ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಬ್ಯಾಕಪ್ ರಚಿಸಿದಾಗ ಬಳಸಿದ ಪಾಸ್‌ಫ್ರೇಸ್ ನಮೂದಿಸಿ.</string>
+    <string name="import_restore_mode_label">ಮರುಸ್ಥಾಪನೆ ವಿಧಾನ</string>
+    <string name="import_mode_replace">ಪ್ರಸ್ತುತ ಡೇಟಾವನ್ನು ಬದಲಾಯಿಸಿ</string>
+    <string name="import_mode_merge">ಪ್ರಸ್ತುತ ಡೇಟಾದಲ್ಲಿ ವಿಲೀನಗೊಳಿಸಿ</string>
+    <string name="import_mode_replace_note">ಒಂದೇ ಅಟಾಮಿಕ್ Room ವಹಿವಾಟಿನಲ್ಲಿ ಪ್ರಸ್ತುತ ಸ್ಥಳೀಯ ದಾಖಲೆಗಳನ್ನು ಈ ಬ್ಯಾಕಪ್‌ನೊಂದಿಗೆ ಬದಲಾಯಿಸುತ್ತದೆ.</string>
+    <string name="import_mode_merge_note">ಒಂದೇ Room ವಹಿವಾಟಿನಲ್ಲಿ ಪ್ರಸ್ತುತ ದಾಖಲೆಗಳನ್ನು ಉಳಿಸಿಕೊಂಡು ಈ ಬ್ಯಾಕಪ್‌ನಿಂದ ನಮೂದುಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ ಅಥವಾ ನವೀಕರಿಸುತ್ತದೆ.</string>
+    <string name="import_restore_cta">ಮೌಲ್ಯೀಕರಿಸಿ &amp; ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ</string>
+    <string name="import_restoring">ಮೌಲ್ಯೀಕರಿಸಲಾಗುತ್ತಿದೆ &amp; ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ…</string>
+
+    <string name="delete_title">ಎಲ್ಲಾ ಆರೋಗ್ಯ ಡೇಟಾವನ್ನು ಅಳಿಸಿ</string>
+    <string name="delete_warning">ಇದು ಈ ಸಾಧನದಿಂದ ಸ್ಥಳೀಯವಾಗಿ ಸಂಗ್ರಹಿಸಲಾದ ಎಲ್ಲಾ ಮುಟ್ಟು ದಾಖಲೆಗಳು, ದೈನಂದಿನ ಹರಿವು ಲಾಗ್‌ಗಳು, ಲಕ್ಷಣಗಳು, ನೋವು ಲಾಗ್‌ಗಳು, ಸೌಕರ್ಯ ಸೆಷನ್‌ಗಳು ಮತ್ತು ಆದ್ಯತೆಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ತೆಗೆದುಹಾಕುತ್ತದೆ. ಇದನ್ನು ಹಿಂಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="delete_confirm_checkbox">ಎಲ್ಲಾ ಸ್ಥಳೀಯ ಆರೋಗ್ಯ ಡೇಟಾ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲ್ಪಡುತ್ತದೆ ಎಂದು ನಾನು ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇನೆ.</string>
+    <string name="delete_cta">ಎಲ್ಲಾ ಡೇಟಾ ಅಳಿಸಿ</string>
+    <string name="delete_done">ಸಾಧನದ Room ಡೇಟಾಬೇಸ್‌ನಿಂದ ಎಲ್ಲಾ ಸ್ಥಳೀಯ ಆರೋಗ್ಯ ದಾಖಲೆಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ.</string>
+
+    <string name="privacy_safety_title">ಗೌಪ್ಯತೆ &amp; ವೈದ್ಯಕೀಯ ಸುರಕ್ಷತೆ</string>
+    <string name="privacy_section_title">ಸ್ಥಳೀಯ-ಮೊದಲ ಗೌಪ್ಯತೆ ಮಾದರಿ</string>
+    <string name="privacy_section_body">CycleCare ನಿಮ್ಮ ಮುಟ್ಟು, ಲಕ್ಷಣ, ಚೆಕ್-ಇನ್, ಅಭ್ಯಾಸ ಮತ್ತು ಔಷಧಿ ಜ್ಞಾಪನೆ ದಾಖಲೆಗಳನ್ನು ಖಾತೆಗಳು, ಜಾಹೀರಾತುಗಳು ಮತ್ತು ಹಿನ್ನೆಲೆ ಕ್ಲೌಡ್ ಸಿಂಕ್ ಇಲ್ಲದೆ ಈ ಸಾಧನದಲ್ಲಿಯೇ Room SQLite ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಸಂಗ್ರಹಿಸುತ್ತದೆ. ಐಚ್ಛಿಕ Gemini AI ವಿಶ್ಲೇಷಣೆ ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಆಫ್ ಆಗಿರುತ್ತದೆ ಮತ್ತು ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಸಮ್ಮತಿಸಿ Analyze ಒತ್ತಿದಾಗ ಮಾತ್ರ ಕನಿಷ್ಠ ಅಳತೆ ಸಾರಾಂಶಗಳನ್ನು ಕಳುಹಿಸುತ್ತದೆ.</string>
+    <string name="safety_section_title">ವೈದ್ಯಕೀಯ ಸುರಕ್ಷತೆ &amp; ಮಿತಿಗಳು</string>
+    <string name="safety_section_body">CycleCare ಒಂದು ವೈಯಕ್ತಿಕ ದಾಖಲೆ-ನಿರ್ವಹಣೆ ಮತ್ತು ಶೈಕ್ಷಣಿಕ ಸಾಧನವಾಗಿದೆ. ಇದು PCOS, ಎಂಡೋಮೆಟ್ರಿಯೊಸಿಸ್, ಫೈಬ್ರಾಯ್ಡ್‌ಗಳು ಅಥವಾ ಇತರ ಪರಿಸ್ಥಿತಿಗಳನ್ನು ರೋಗನಿರ್ಣಯ ಮಾಡುವುದಿಲ್ಲ, ಔಷಧಿ ಡೋಸೇಜ್ ಸಲಹೆ ನೀಡುವುದಿಲ್ಲ ಮತ್ತು \"ಸುರಕ್ಷಿತ ದಿನಗಳನ್ನು\" ಗುರುತಿಸಲು ಅಥವಾ ಗರ್ಭಧಾರಣೆಯನ್ನು ತಡೆಯಲು ಎಂದಿಗೂ ಬಳಸಬಾರದು.</string>
+
+    <string name="cd_delete_entry">ನಮೂದು ಅಳಿಸಿ</string>
+
+    <!-- Security & App Lock -->
+    <string name="security_db_encrypted_badge">SQLCipher + Keystore ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್</string>
+    <string name="security_section_title">ಆ್ಯಪ್ ಲಾಕ್ &amp; ಡೇಟಾಬೇಸ್ ರಕ್ಷಣೆ</string>
+    <string name="security_db_encryption_note">ನಿಮ್ಮ ಸ್ಥಳೀಯ SQLite ಡೇಟಾಬೇಸ್ ಕೀ Android Keystore AES-256-GCM ನಿಂದ ರಕ್ಷಿಸಲ್ಪಟ್ಟಿದೆ. ಹೆಚ್ಚಿನ ಗೌಪ್ಯತೆಗಾಗಿ ಐಚ್ಛಿಕ ಪಿನ್ ಮತ್ತು ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಸೇರಿಸಿ.</string>
+    <string name="app_lock_gate_title">CycleCare ಲಾಕ್ ಆಗಿದೆ</string>
+    <string name="app_lock_gate_subtitle">ನಿಮ್ಮ ಖಾಸಗಿ ಆರೋಗ್ಯ ದಾಖಲೆಗಳನ್ನು ತೆರೆಯಲು ಪಿನ್ ನಮೂದಿಸಿ ಅಥವಾ ಬಯೋಮೆಟ್ರಿಕ್ಸ್ ಬಳಸಿ.</string>
+    <string name="app_lock_pin_label">ಪಿನ್ (4–8 ಅಂಕೆಗಳು)</string>
+    <string name="app_lock_unlock_cta">CycleCare ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="app_lock_wrong_pin">ತಪ್ಪು ಪಿನ್. %1$d ಪ್ರಯತ್ನಗಳು ಉಳಿದಿವೆ.</string>
+    <string name="app_lock_locked_out">ಹಲವು ಪ್ರಯತ್ನಗಳು. %1$d ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="app_lock_biometric_cta">ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ನೊಂದಿಗೆ ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="app_lock_biometric_prompt_title">CycleCare ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="app_lock_biometric_prompt_subtitle">ನಿಮ್ಮ ಖಾಸಗಿ ಆರೋಗ್ಯ ದಾಖಲೆಗಳನ್ನು ಪ್ರವೇಶಿಸಲು ಗುರುತನ್ನು ದೃಢೀಕರಿಸಿ</string>
+    <string name="app_lock_use_pin">ಪಿನ್ ಬಳಸಿ</string>
+    <string name="app_lock_enable_pin">ಆ್ಯಪ್ ಪಿನ್ ಹೊಂದಿಸಿ</string>
+    <string name="app_lock_change_pin">ಪಿನ್ ಬದಲಾಯಿಸಿ</string>
+    <string name="app_lock_disable_pin">ಪಿನ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ</string>
+    <string name="app_lock_pin_removed">ಆ್ಯಪ್ ಪಿನ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.</string>
+    <string name="app_lock_new_pin_label">ಹೊಸ ಪಿನ್ (4–8 ಅಂಕೆಗಳು)</string>
+    <string name="app_lock_confirm_pin_label">ಪಿನ್ ದೃಢೀಕರಿಸಿ</string>
+    <string name="app_lock_pin_format_error">4 ರಿಂದ 8 ಅಂಕೆಗಳ ಪಿನ್ ನಮೂದಿಸಿ.</string>
+    <string name="app_lock_pin_mismatch">ಪಿನ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.</string>
+    <string name="app_lock_pin_saved">ಆ್ಯಪ್ ಲಾಕ್ ಪಿನ್ ಸಕ್ರಿಯವಾಗಿದೆ.</string>
+    <string name="app_lock_save_pin">ಪಿನ್ ಉಳಿಸಿ</string>
+    <string name="app_lock_biometric_toggle_title">ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್</string>
+    <string name="app_lock_biometric_toggle_sub">ನಿಮ್ಮ ಪಿನ್ ಜೊತೆಗೆ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅಥವಾ ಫೇಸ್ ಅನ್‌ಲಾಕ್ ಬಳಸಿ</string>
+    <string name="app_lock_biometric_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಬಯೋಮೆಟ್ರಿಕ್ ಹಾರ್ಡ್‌ವೇರ್ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="app_lock_hide_recents_title">Recents ನಲ್ಲಿ ಪೂರ್ವವೀಕ್ಷಣೆ ಮರೆಮಾಡಿ</string>
+    <string name="app_lock_hide_recents_sub">ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ತಡೆಯುತ್ತದೆ ಮತ್ತು ಆ್ಯಪ್ ಸ್ವಿಚರ್ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಮರೆಮಾಡುತ್ತದೆ</string>
+    <string name="app_lock_biometric_only_subtitle">ನಿಮ್ಮ ಖಾಸಗಿ ಆರೋಗ್ಯ ದಾಖಲೆಗಳನ್ನು ಪ್ರವೇಶಿಸಲು ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅಥವಾ ಫೇಸ್ ಅನ್‌ಲಾಕ್ ಬಳಸಿ.</string>
+    <string name="app_lock_biometric_cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="app_lock_biometric_not_recognized">ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅಥವಾ ಮುಖ ಗುರುತಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="app_lock_biometric_not_enrolled">ಈ ಸಾಧನದಲ್ಲಿ ಇನ್ನೂ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅಥವಾ ಫೇಸ್ ನೋಂದಾಯಿಸಲಾಗಿಲ್ಲ.</string>
+    <string name="app_lock_biometric_enroll_cta">ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅಥವಾ ಫೇಸ್ ಹೊಂದಿಸಿ</string>
+    <string name="app_lock_biometric_active_badge">ಆ್ಯಪ್ ಲಾಕ್ ಸಕ್ರಿಯ</string>
+    <string name="app_lock_biometric_hardware_ready_sub">CycleCare ತೆರೆಯುವಾಗ ಅಥವಾ ಮರಳುವಾಗ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅಥವಾ ಫೇಸ್ ಅನ್‌ಲಾಕ್ ಅಗತ್ಯವಿದೆ</string>
+    <string name="app_lock_biometric_recovery_note">ಈ ಸಾಧನದಲ್ಲಿ ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಲಭ್ಯವಿಲ್ಲ ಮತ್ತು ಯಾವುದೇ ಆ್ಯಪ್ ಪಿನ್ ಹೊಂದಿಸಲಾಗಿಲ್ಲ.</string>
+    <string name="app_lock_biometric_recovery_cta">ಬಯೋಮೆಟ್ರಿಕ್ ಲಾಕ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ ಮತ್ತು ಮುಂದುವರಿಯಿರಿ</string>
+
+    <!-- Health Connect & Connected Health -->
+    <string name="health_connect_rationale_title">Health Connect ಗೌಪ್ಯತೆ</string>
+    <string name="health_connect_rationale_heading">CycleCare Health Connect ಅನುಮತಿಯನ್ನು ಏಕೆ ಕೇಳುತ್ತದೆ</string>
+    <string name="health_connect_rationale_body">ನೀವು ಅನುಮೋದಿಸುವ ಸೀಮಿತ ಅನುಮತಿಗಳನ್ನು ಮಾತ್ರ CycleCare ಕೇಳುತ್ತದೆ: ಮುಟ್ಟು ಅವಧಿಗಳು (ಓದು/ಬರೆ), ಹೆಜ್ಜೆಗಳು (ಓದು), ಓಟದ ಸೆಷನ್‌ಗಳು (ಓದು), ಮತ್ತು BBT (ಓದು).</string>
+    <string name="health_connect_rationale_privacy_title">ಆಫ್‌ಲೈನ್-ಮೊದಲು &amp; ಬಳಕೆದಾರ-ನಿಯಂತ್ರಿತ</string>
+    <string name="health_connect_rationale_privacy_body">CycleCare Health Connect ಡೇಟಾವನ್ನು ಬಾಹ್ಯ ಸರ್ವರ್‌ಗಳಿಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ ಮತ್ತು ನೀವು ಯಾವಾಗ ಬೇಕಾದರೂ ಅನುಮತಿಗಳನ್ನು ಹಿಂಪಡೆಯಬಹುದು.</string>
+    <string name="health_connect_rationale_close">ಮುಚ್ಚಿ</string>
+
+    <string name="connected_health_title">ಕನೆಕ್ಟೆಡ್ ಹೆಲ್ತ್ &amp; ಹಂಚಿಕೆ</string>
+    <string name="settings_connected_health_title">ಕನೆಕ್ಟೆಡ್ ಹೆಲ್ತ್ &amp; ಪಾಲುದಾರ ಹಂಚಿಕೆ</string>
+    <string name="settings_connected_health_sub">Health Connect ಸಿಂಕ್, ಸಾಧನ ಸ್ಟೆಪ್ ಸೆನ್ಸರ್ &amp; ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ ಹಂಚಿಕೆ</string>
+    <string name="cloud_sync_off_badge">ಆಫ್‌ಲೈನ್-ಮೊದಲು · ಕ್ಲೌಡ್ ಸಿಂಕ್ ಆಫ್</string>
+    <string name="cloud_sync_off_title">ಎಲ್ಲಾ ದಾಖಲೆಗಳು ಈ ಸಾಧನದಲ್ಲಿಯೇ ಇರುತ್ತವೆ</string>
+    <string name="cloud_sync_off_body">ಕ್ಲೌಡ್ ಖಾತೆ ಸಿಂಕ್ ಸಕ್ರಿಯವಾಗಿಲ್ಲ. ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್ ಸ್ಥಳೀಯ ಬ್ಯಾಕಪ್‌ಗಳು ಮತ್ತು ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್‌ಗಳ ಮೂಲಕ ನಿಮ್ಮ ಡೇಟಾವನ್ನು ನೀವೇ ನಿಯಂತ್ರಿಸುತ್ತೀರಿ.</string>
+    <string name="health_connect_section_title">Android Health Connect</string>
+    <string name="hc_status_available">Health Connect ಸಿದ್ಧ · %1$d/%2$d ಅನುಮತಿಗಳು</string>
+    <string name="hc_status_update_required">ಈ ಸಾಧನದಲ್ಲಿ Health Connect ನವೀಕರಣ ಅಗತ್ಯವಿದೆ</string>
+    <string name="hc_status_not_installed">ಈ ಸಾಧನದಲ್ಲಿ Health Connect ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ</string>
+    <string name="hc_status_unsupported">Health Connect ಗಾಗಿ Android 8.0 ಅಥವಾ ಮೇಲ್ಪಟ್ಟದು ಅಗತ್ಯವಿದೆ</string>
+    <string name="hc_scopes_summary">ಅನುಮತಿಗಳು: ಮುಟ್ಟು (R/W), ಹೆಜ್ಜೆಗಳು (R), ಓಟ (R), BBT (R).</string>
+    <string name="hc_grant_permissions_cta">Health Connect ಅನುಮತಿಗಳನ್ನು ನಿರ್ವಹಿಸಿ</string>
+    <string name="hc_sync_now_cta">Health Connect ನಿಂದ ಸಿಂಕ್ ಮಾಡಿ</string>
+    <string name="hc_export_periods_cta">HC ಗೆ ಮುಟ್ಟು ಬರೆಯಿರಿ</string>
+
+    <string name="step_sensor_section_title">ಆನ್-ಡಿವೈಸ್ ಸ್ಟೆಪ್ ಕೌಂಟರ್</string>
+    <string name="step_sensor_current_steps">ಇಂದು ದಾಖಲಾಗಿದೆ: %1$d ಹೆಜ್ಜೆಗಳು</string>
+    <string name="step_sensor_available">ಹಾರ್ಡ್‌ವೇರ್ ಸ್ಟೆಪ್ ಸೆನ್ಸರ್ ಲಭ್ಯವಿದೆ</string>
+    <string name="step_sensor_permission_needed">ಹಾರ್ಡ್‌ವೇರ್ ಹೆಜ್ಜೆಗಳನ್ನು ಓದಲು ಆಕ್ಟಿವಿಟಿ ಅನುಮತಿ ಅಗತ್ಯವಿದೆ</string>
+    <string name="step_sensor_permission_denied">ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ನೀವು ಹೆಜ್ಜೆಗಳನ್ನು ಕೈಯಾರೆ ನಮೂದಿಸಬಹುದು.</string>
+    <string name="step_sensor_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಹಾರ್ಡ್‌ವೇರ್ ಸ್ಟೆಪ್ ಸೆನ್ಸರ್ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="step_sensor_read_cta">ಸಾಧನ ಸೆನ್ಸರ್‌ನಿಂದ ಹೆಜ್ಜೆಗಳನ್ನು ಓದಿ</string>
+
+    <string name="partner_share_section_title">ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್ ಪಾಲುದಾರ / ಆರೈಕೆದಾರ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್</string>
+    <string name="partner_share_description">Android Share Sheet ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಲು ಪಾಸ್‌ಫ್ರೇಸ್-ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್ (.ccbak) ಸ್ನ್ಯಾಪ್‌ಶಾಟ್‌ನಲ್ಲಿ ಏನನ್ನು ಸೇರಿಸಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="partner_share_opt_cycle">ಚಕ್ರ ಸಾರಾಂಶ &amp; ಮುಟ್ಟು ಇತಿಹಾಸ</string>
+    <string name="partner_share_opt_symptoms">ಲಕ್ಷಣ &amp; ನೋವು ಸಾರಾಂಶ</string>
+    <string name="partner_share_opt_fertility">ಫಲವತ್ತತೆ ವೀಕ್ಷಣೆಗಳು (BBT, ಮ್ಯೂಕಸ್, LH)</string>
+    <string name="partner_share_opt_pregnancy">ಗರ್ಭಧಾರಣೆ ಮೈಲಿಗಲ್ಲುಗಳು &amp; ಚೆಕ್-ಇನ್‌ಗಳು</string>
+    <string name="partner_share_select_error">ಕನಿಷ್ಠ ಒಂದು ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="partner_share_passphrase_error">ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳ ಪಾಸ್‌ಫ್ರೇಸ್ ನಮೂದಿಸಿ.</string>
+    <string name="partner_share_ready">Share Sheet ನಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ ಸಿದ್ಧವಾಗಿದೆ.</string>
+    <string name="partner_share_cta">ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ ಹಂಚಿಕೊಳ್ಳಿ</string>
+
+    <!-- Fertility, Health Records, Life-Stage & Education -->
+    <string name="wellness_card_fertility_title">ಫಲವತ್ತತೆ ವೀಕ್ಷಣೆಗಳು (V2)</string>
+    <string name="wellness_card_fertility_desc">ಬೇಸಲ್ ಬಾಡಿ ತಾಪಮಾನ, ಮ್ಯೂಕಸ್ &amp; LH ಪರೀಕ್ಷೆ ಫಲಿತಾಂಶಗಳನ್ನು ದಾಖಲಿಸಿ</string>
+    <string name="wellness_card_records_title">ಆರೋಗ್ಯ ದಾಖಲೆಗಳು &amp; ಭೇಟಿ ಟಿಪ್ಪಣಿಗಳು (V2)</string>
+    <string name="wellness_card_records_desc">ಕ್ಲಿನಿಕ್ ಟಿಪ್ಪಣಿಗಳು, ಲ್ಯಾಬ್ ಸಾರಾಂಶಗಳು &amp; ಫೋಟೋ ಲಗತ್ತುಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಿ</string>
+    <string name="wellness_card_life_stage_title">ಜೀವನ-ಹಂತ ಆರೈಕೆ: TTC, ಗರ್ಭಧಾರಣೆ &amp; ಪೆರಿಮೆನೋಪಾಸ್</string>
+    <string name="wellness_card_life_stage_desc">ಟ್ರ್ಯಾಕಿಂಗ್ ಮೋಡ್‌ಗಳು, ಗರ್ಭಧಾರಣೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್ &amp; ಪೆರಿಮೆನೋಪಾಸ್ ಲಾಗ್‌ಗಳು</string>
+    <string name="wellness_card_education_title">ಶಿಕ್ಷಣ ಗ್ರಂಥಾಲಯ (V3)</string>
+    <string name="wellness_card_education_desc">ಚಕ್ರ, ಲಕ್ಷಣ, ನೋವು ಉಪಶಮನ &amp; ಜೀವನ-ಹಂತ ಮಾರ್ಗದರ್ಶಿಗಳು</string>
+
+    <string name="home_life_stage_open_cta">ನಿರ್ವಹಿಸಿ</string>
+    <string name="home_life_stage_ttc_badge">ಗರ್ಭಧಾರಣೆ ಪ್ರಯತ್ನ (TTC) ಮೋಡ್</string>
+    <string name="home_life_stage_ttc_note">BBT, ಮ್ಯೂಕಸ್ &amp; LH ಪರೀಕ್ಷೆಗಳನ್ನು ದಾಖಲಿಸಿ · ಗರ್ಭನಿರೋಧಕವಲ್ಲ</string>
+    <string name="home_life_stage_pregnancy_badge">ಗರ್ಭಧಾರಣೆ ಸಂಗಾತಿ</string>
+    <string name="home_life_stage_pregnancy_week">ವಾರ %1$d + %2$dದಿ · ತ್ರೈಮಾಸಿಕ %3$d · ದಿನಾಂಕ %4$s</string>
+    <string name="home_life_stage_pregnancy_setup">ವಾರಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಲು ಜೀವನ-ಹಂತ ಆರೈಕೆಯಲ್ಲಿ LMP ಅಥವಾ ದಿನಾಂಕವನ್ನು ಸೇರಿಸಿ</string>
+    <string name="home_life_stage_perimenopause_badge">ಪೆರಿಮೆನೋಪಾಸ್ ಮೋಡ್</string>
+    <string name="home_life_stage_perimenopause_note">ಹಾಟ್ ಫ್ಲಾಶ್, ರಾತ್ರಿ ಬೆವರು, ನಿದ್ರೆ &amp; ಚಕ್ರ ಬದಲಾವಣೆಗಳನ್ನು ದಾಖಲಿಸಿ</string>
+
+    <string name="fertility_screen_title">ಫಲವತ್ತತೆ ವೀಕ್ಷಣೆಗಳು</string>
+    <string name="fertility_non_contraception_title">ವೀಕ್ಷಣೆ ಲಾಗ್ ಮಾತ್ರ — ಗರ್ಭನಿರೋಧಕವಲ್ಲ</string>
+    <string name="fertility_non_contraception_body">BBT, ಮ್ಯೂಕಸ್ ಮತ್ತು LH ಪರೀಕ್ಷಾ ಲಾಗ್‌ಗಳು ವೈಯಕ್ತಿಕ ಅರಿವು ಮತ್ತು ವೈದ್ಯಕೀಯ ಚರ್ಚೆಗಾಗಿ ಮಾತ್ರ. ಗರ್ಭಧಾರಣೆಯನ್ನು ತಡೆಯಲು ಎಂದಿಗೂ ಅವಲಂಬಿಸಬೇಡಿ.</string>
+    <string name="fertility_date_label">ದಿನಾಂಕ (YYYY-MM-DD)</string>
+    <string name="fertility_bbt_label">ಬೇಸಲ್ ಬಾಡಿ ತಾಪಮಾನ (°C)</string>
+    <string name="fertility_mucus_label">ಸರ್ವೈಕಲ್ ಮ್ಯೂಕಸ್ ವೀಕ್ಷಣೆ</string>
+    <string name="fertility_lh_label">LH / ಅಂಡೋತ್ಪತ್ತಿ ಪರೀಕ್ಷೆ</string>
+    <string name="fertility_notes_label">ಟಿಪ್ಪಣಿಗಳು (ಐಚ್ಛಿಕ)</string>
+    <string name="fertility_save_cta">ವೀಕ್ಷಣೆಯನ್ನು ಉಳಿಸಿ</string>
+    <string name="fertility_history_title">ಉಳಿಸಿದ ವೀಕ್ಷಣೆಗಳು</string>
+    <string name="fertility_history_empty">ಇನ್ನೂ ಫಲವತ್ತತೆ ವೀಕ್ಷಣೆಗಳನ್ನು ದಾಖಲಿಸಲಾಗಿಲ್ಲ.</string>
+
+    <string name="health_records_title">ಆರೋಗ್ಯ ದಾಖಲೆಗಳು &amp; ಭೇಟಿ ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="health_records_local_notice">ಭೇಟಿ ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು Photo Picker ಲಗತ್ತುಗಳು CycleCare ಖಾಸಗಿ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಮಾತ್ರ ಉಳಿಸಲ್ಪಡುತ್ತವೆ.</string>
+    <string name="health_records_category_label">ದಾಖಲೆ ವರ್ಗ</string>
+    <string name="health_records_title_label">ಭೇಟಿ ಅಥವಾ ದಾಖಲೆ ಶೀರ್ಷಿಕೆ</string>
+    <string name="health_records_provider_label">ವೈದ್ಯರು ಅಥವಾ ಕ್ಲಿನಿಕ್ ಹೆಸರು (ಐಚ್ಛಿಕ)</string>
+    <string name="health_records_summary_label">ಸಾರಾಂಶ &amp; ಮುಂದಿನ ಭೇಟಿಯ ಪ್ರಶ್ನೆಗಳು</string>
+    <string name="health_records_attach_photo">ವರದಿ ಫೋಟೋ ಲಗತ್ತಿಸಿ</string>
+    <string name="health_records_photo_attached">ಫೋಟೋ ಆಯ್ಕೆಯಾಗಿದೆ (ಬದಲಾಯಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ)</string>
+    <string name="health_records_save_cta">ಆರೋಗ್ಯ ದಾಖಲೆಯನ್ನು ಉಳಿಸಿ</string>
+    <string name="health_records_list_title">ಉಳಿಸಿದ ದಾಖಲೆಗಳು</string>
+    <string name="health_records_empty">ಇನ್ನೂ ಭೇಟಿ ಟಿಪ್ಪಣಿಗಳು ಅಥವಾ ಲ್ಯಾಬ್ ಸಾರಾಂಶಗಳು ಉಳಿಸಲ್ಪಟ್ಟಿಲ್ಲ.</string>
+    <string name="cd_health_record_photo">%1$s ಗಾಗಿ ಲಗತ್ತು</string>
+
+    <string name="life_stage_screen_title">ಜೀವನ-ಹಂತ ಆರೈಕೆ</string>
+    <string name="life_stage_mode_title">ಸಕ್ರಿಯ ಟ್ರ್ಯಾಕಿಂಗ್ ಮೋಡ್</string>
+    <string name="life_stage_ttc_card_title">ಗರ್ಭಧಾರಣೆ ಪ್ರಯತ್ನ (TTC) ಸಾಧನಗಳು</string>
+    <string name="life_stage_ttc_card_body">ಕ್ಲಿನಿಕ್ ಭೇಟಿಗಳಿಗೆ ಸ್ಪಷ್ಟ ಸಮಯರೇಖೆಗಾಗಿ ದೈನಂದಿನ BBT, ಮ್ಯೂಕಸ್ ಮತ್ತು LH ಸ್ಟ್ರಿಪ್‌ಗಳನ್ನು ದಾಖಲಿಸಿ. ಇದು ವೈದ್ಯಕೀಯ ಸಾಧನ ಅಥವಾ ಗರ್ಭನಿರೋಧಕವಲ್ಲ.</string>
+
+    <string name="pregnancy_section_title">ಗರ್ಭಧಾರಣೆ ಸಂಗಾತಿ</string>
+    <string name="pregnancy_warning_banner_title">ತುರ್ತು ಪ್ರಸೂತಿ ಎಚ್ಚರಿಕೆ ಚಿಹ್ನೆಗಳು</string>
+    <string name="pregnancy_warning_banner_body">ಅಧಿಕ ರಕ್ತಸ್ರಾವ, ತೀವ್ರ ತಲೆನೋವು ಅಥವಾ ದೃಷ್ಟಿ ಬದಲಾವಣೆಗಳು, ಮುಖ/ಕೈಗಳ ಊತ, ಜ್ವರ, ದ್ರವ ಸೋರಿಕೆ, ತೀವ್ರ ಹೊಟ್ಟೆ ನೋವು ಅಥವಾ ಭ್ರೂಣದ ಚಲನೆ ಕಡಿಮೆಯಾದರೆ ತಕ್ಷಣ ವೈದ್ಯಕೀಯ ಸಹಾಯ ಪಡೆಯಿರಿ.</string>
+    <string name="pregnancy_lmp_label">ಕೊನೆಯ ಮುಟ್ಟಿನ ಮೊದಲ ದಿನ (LMP)</string>
+    <string name="pregnancy_edd_label">ಅಂದಾಜು ಹೆರಿಗೆ ದಿನಾಂಕ (ಐಚ್ಛಿಕ)</string>
+    <string name="pregnancy_save_dates_cta">ಗರ್ಭಧಾರಣೆ ದಿನಾಂಕಗಳನ್ನು ಉಳಿಸಿ</string>
+    <string name="pregnancy_checkin_form_title">ಗರ್ಭಧಾರಣೆ ಚೆಕ್-ಇನ್ ದಾಖಲಿಸಿ</string>
+    <string name="pregnancy_kicks_label">ಭ್ರೂಣದ ಚಲನೆಗಳು</string>
+    <string name="pregnancy_bp_label">ರಕ್ತದೊತ್ತಡ ಟಿಪ್ಪಣಿ</string>
+    <string name="pregnancy_notes_label">ಚೆಕ್-ಇನ್ ಟಿಪ್ಪಣಿಗಳು ಅಥವಾ ಪ್ರಶ್ನೆಗಳು</string>
+    <string name="pregnancy_flag_warning_label">ವೈದ್ಯರೊಂದಿಗೆ ಚರ್ಚಿಸಲು ಎಚ್ಚರಿಕೆ ಚಿಹ್ನೆಯನ್ನು ಗುರುತಿಸಿ</string>
+    <string name="pregnancy_save_checkin_cta">ಚೆಕ್-ಇನ್ ಉಳಿಸಿ</string>
+
+    <string name="perimenopause_section_title">ಪೆರಿಮೆನೋಪಾಸ್ ಲಾಗ್</string>
+    <string name="perimenopause_hot_flashes">ಇಂದು ಹಾಟ್ ಫ್ಲಾಶ್‌ಗಳು: %1$d</string>
+    <string name="cd_decrease_hot_flashes">ಹಾಟ್ ಫ್ಲಾಶ್ ಕಡಿಮೆ ಮಾಡಿ</string>
+    <string name="cd_increase_hot_flashes">ಹಾಟ್ ಫ್ಲಾಶ್ ಹೆಚ್ಚಿಸಿ</string>
+    <string name="perimenopause_night_sweats">ರಾತ್ರಿ ಬೆವರುವಿಕೆ ತೀವ್ರತೆ: %1$d / 10</string>
+    <string name="perimenopause_sleep_disruption">ನಿದ್ರೆ ಅಡಚಣೆ ತೀವ್ರತೆ: %1$d / 10</string>
+    <string name="perimenopause_shift_label">ಚಕ್ರ ಬದಲಾವಣೆ ಅಥವಾ ಅನಿಯಮಿತ ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)</string>
+    <string name="perimenopause_save_cta">ಪೆರಿಮೆನೋಪಾಸ್ ಲಾಗ್ ಉಳಿಸಿ</string>
+
+    <string name="education_library_title">ಶಿಕ್ಷಣ ಗ್ರಂಥಾಲಯ</string>
+    <string name="education_disclaimer_title">ಶೈಕ್ಷಣಿಕ ಮಾಹಿತಿ ಮಾತ್ರ</string>
+    <string name="education_disclaimer_body">ಲೇಖನಗಳು ವೈಯಕ್ತಿಕ ಅರಿವು ಮತ್ತು ವೈದ್ಯರ ಚರ್ಚೆಗಳಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತವೆ. ಪ್ರತಿಯೊಂದು ಲೇಖನವು ವೈದ್ಯಕೀಯ ವಿಮರ್ಶೆ ಟ್ಯಾಗ್ ಹೊಂದಿದ್ದು, ಇದು ರೋಗನಿರ್ಣಯವಲ್ಲ.</string>
+    <string name="education_filter_all">ಎಲ್ಲಾ ವಿಷಯಗಳು</string>
+    <string name="education_when_to_seek_care">ವೈದ್ಯರನ್ನು ಯಾವಾಗ ಸಂಪರ್ಕಿಸಬೇಕು</string>
+
+    <!-- QA & Clinical Readiness Card -->
+    <string name="qa_readiness_title">ಪೂರ್ವ-ಬಿಡುಗಡೆ QA &amp; ಕ್ಲಿನಿಕಲ್ ವಿಮರ್ಶೆ ಸ್ಥಿತಿ</string>
+    <string name="qa_readiness_verified_heading">ಆ್ಯಪ್ ಬಿಲ್ಡ್ &amp; ಸ್ವಯಂಚಾಲಿತ ಪರೀಕ್ಷೆಗಳಲ್ಲಿ ದೃಢೀಕರಿಸಲಾಗಿದೆ</string>
+    <string name="qa_readiness_verified_body">• SQLCipher ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್ Room ಸಂಗ್ರಹಣೆ + Android Keystore AES-256-GCM ಕೀ ರಕ್ಷಣೆ\n• ಐಚ್ಛಿಕ PBKDF2 ಪಿನ್ &amp; ಬಯೋಮೆಟ್ರಿಕ್ ಆ್ಯಪ್ ಲಾಕ್ + Recents ಗೌಪ್ಯತಾ ಪರದೆ\n• ಚಕ್ರ ಗಣನೆ, ಬ್ಯಾಕಪ್ ಕ್ರಿಪ್ಟೋ, ಮೈಗ್ರೇಶನ್ &amp; ಸುರಕ್ಷತಾ ಕಾಪಿಗಾಗಿ ಸ್ವಯಂಚಾಲಿತ JVM &amp; Compose ಪರೀಕ್ಷೆಗಳು</string>
+    <string name="qa_readiness_pending_heading">ಬಾಹ್ಯ ಪೂರ್ವ-ಬಿಡುಗಡೆ ಹಂತಗಳು (ಸ್ವಯಂಚಾಲಿತವಲ್ಲ)</string>
+    <string name="qa_readiness_pending_body">• ಶೈಕ್ಷಣಿಕ ಮಾರ್ಗದರ್ಶಿಗಳು &amp; ಪ್ಯಾಟರ್ನ್ ಎಚ್ಚರಿಕೆ ಪಠ್ಯಕ್ಕೆ ಅರ್ಹ OB-GYN ವೈದ್ಯರ ಅನುಮೋದನೆ\n• ಭೌತಿಕ ಸಾಧನದಲ್ಲಿ TalkBack &amp; 200% ಫಾಂಟ್-ಸ್ಕೇಲ್ ಪ್ರವೇಶಸಾಧ್ಯತೆ ಪರಿಶೀಲನೆ\n• Google Play Console Health Apps &amp; Data Safety ಘೋಷಣೆಗಳು</string>
+
+    <!-- Calendar Tracking Component -->
+    <string name="calendar_legend_start">ಚಕ್ರ ಪ್ರಾರಂಭ</string>
+    <string name="calendar_quick_track_title">ತ್ವರಿತ ಲಾಗ್ · %1$s</string>
+    <string name="calendar_mark_cycle_start">ಚಕ್ರ ಪ್ರಾರಂಭ ಗುರುತಿಸಿ</string>
+    <string name="calendar_cycle_start_active">ಚಕ್ರ ದಿನ 1 ಪ್ರಾರಂಭ</string>
+    <string name="calendar_edit_cycle_dates">ಚಕ್ರ ಸಂಪಾದಿಸಿ</string>
+    <string name="calendar_quick_symptoms_title">ದೈನಂದಿನ ಲಕ್ಷಣಗಳು</string>
+    <string name="calendar_quick_more_symptoms">ಮನಸ್ಥಿತಿ &amp; ವಿವರವಾದ ಲಕ್ಷಣಗಳು</string>
+    <string name="calendar_flow_bars_cd">%1$s ಹರಿವಿನ ತೀವ್ರತೆ</string>
+
+    <!-- Monthly Cycle Duration Trends Chart -->
+    <string name="calendar_duration_trend_title">ಮಾಸಿಕ ಚಕ್ರ ಅವಧಿ ಪ್ರವೃತ್ತಿಗಳು</string>
+    <string name="calendar_duration_trend_subtitle">ಇತ್ತೀಚಿನ ತಿಂಗಳುಗಳಲ್ಲಿ ಚಕ್ರ ಮತ್ತು ಮುಟ್ಟು ಅವಧಿಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ</string>
+    <string name="calendar_duration_avg_both_badge">ಸರಾಸರಿ %1$d ದಿ · %2$d ದಿ ಹರಿವು</string>
+    <string name="calendar_duration_avg_cycle_badge">ಸರಾಸರಿ %1$d ದಿ ಚಕ್ರ</string>
+    <string name="calendar_duration_avg_period_badge">ಸರಾಸರಿ %1$d ದಿ ಹರಿವು</string>
+    <string name="calendar_duration_avg_pending_badge">ಇನ್ನೂ ಪ್ರವೃತ್ತಿ ಇಲ್ಲ</string>
+    <string name="calendar_duration_metric_cycle">ಚಕ್ರ ಅವಧಿ (ದಿನಗಳು)</string>
+    <string name="calendar_duration_metric_period">ಮುಟ್ಟು ಅವಧಿ (ದಿನಗಳು)</string>
+    <string name="calendar_duration_empty_title">ಚಕ್ರ ಅವಧಿ ಚಾರ್ಟ್‌ಗೆ ಮುಟ್ಟು ದಿನಾಂಕಗಳು ಬೇಕು</string>
+    <string name="calendar_duration_empty_body">ಮಾಸಿಕ ಚಕ್ರ ಅವಧಿ ನೋಡಲು ಕನಿಷ್ಠ ಎರಡು ಚಕ್ರ ಪ್ರಾರಂಭ ದಿನಾಂಕಗಳನ್ನು ಗುರುತಿಸಿ ಅಥವಾ ಮುಟ್ಟು ಅವಧಿಗೆ ಅಂತ್ಯ ದಿನಾಂಕವನ್ನು ಸೇರಿಸಿ.</string>
+    <string name="calendar_duration_need_two_cycles">ಮಾಸಿಕ ಚಕ್ರ ಅವಧಿ ಚಾರ್ಟ್‌ಗೆ ಕನಿಷ್ಠ ಎರಡು ಚಕ್ರ ಪ್ರಾರಂಭ ದಿನಾಂಕಗಳನ್ನು ದಾಖಲಿಸಿ.</string>
+    <string name="calendar_duration_need_end_date">ಮಾಸಿಕ ಮುಟ್ಟು ಅವಧಿ ಚಾರ್ಟ್‌ಗೆ ಅಂತ್ಯ ದಿನಾಂಕವನ್ನು ಸೇರಿಸಿ.</string>
+    <string name="calendar_duration_legend_cycle_bar">ಚಕ್ರ ದಿನಗಳು</string>
+    <string name="calendar_duration_legend_period_bar">ಮುಟ್ಟು ದಿನಗಳು</string>
+    <string name="calendar_duration_legend_ref_cycle">ಪ್ರವೃತ್ತಿ · 28ದಿ ಉಲ್ಲೇಖ</string>
+    <string name="calendar_duration_legend_ref_period">ಪ್ರವೃತ್ತಿ · 5ದಿ ಉಲ್ಲೇಖ</string>
+    <string name="calendar_duration_tap_prompt">ವಿವರಗಳನ್ನು ನೋಡಲು ಮೇಲಿನ ಯಾವುದೇ ತಿಂಗಳ ಬಾರ್ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="calendar_duration_inspected_cycle">ಚಕ್ರ: %1$d ದಿನಗಳು</string>
+    <string name="calendar_duration_inspected_cycle_none">ಚಕ್ರ: —</string>
+    <string name="calendar_duration_inspected_period">ಮುಟ್ಟು: %1$d ದಿನಗಳು</string>
+    <string name="calendar_duration_inspected_period_none">ಮುಟ್ಟು: ನಡೆಯುತ್ತಿದೆ / ಹೊಂದಿಸಲಾಗಿಲ್ಲ</string>
+    <string name="calendar_duration_range_badge">ವ್ಯಾಪ್ತಿ %1$d–%2$d ದಿ</string>
+    <string name="calendar_duration_count_badge">%1$d ಚಕ್ರಗಳು ಚಾರ್ಟ್ ಆಗಿವೆ</string>
+
+    <!-- TensorFlow Lite ML Prediction & Fertile Window Alerts -->
+    <string name="home_tflite_badge">TensorFlow Lite</string>
+    <string name="home_fertile_alert_section">ಫಲವತ್ತತೆ ಅವಧಿ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="home_fertile_ovulation_label">ಅಂದಾಜು ಅಂಡೋತ್ಪತ್ತಿ ದಿನ: %1$s</string>
+    <string name="home_fertile_alert_enable_cta">ಫಲವತ್ತತೆ ಎಚ್ಚರಿಕೆ ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
+    <string name="home_fertile_alert_manage_cta">ಎಚ್ಚರಿಕೆ ನಿರ್ವಹಿಸಿ</string>
+    <string name="home_fertile_alert_enabled_badge">ಫಲವತ್ತತೆ ಎಚ್ಚರಿಕೆ ಸಕ್ರಿಯ</string>
+    <string name="calendar_tflite_badge">TensorFlow Lite ML</string>
+    <string name="calendar_prediction_ovulation_text">ಅಂದಾಜು ಅಂಡೋತ್ಪತ್ತಿ ದಿನಾಂಕ: %1$s</string>
+    <string name="calendar_tflite_dataset_note">Marquette ಕ್ಲಿನಿಕಲ್ ಚಕ್ರ ಡೇಟಾದಲ್ಲಿ (%1$d ಚಕ್ರಗಳು · ±%2$.1fದಿ MAE) ತರಬೇತಿ ಪಡೆದ TensorFlow Lite ಮಾದರಿಯಿಂದ ವೈಯಕ್ತಿಕಗೊಳಿಸಲಾಗಿದೆ</string>
+    <string name="reminders_fertile_window">ಫಲವತ್ತತೆ ಅವಧಿ &amp; ಅಂಡೋತ್ಪತ್ತಿ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="reminders_fertile_window_sub">TensorFlow Lite ಅಂದಾಜು ಫಲವತ್ತತೆ ಅವಧಿಗೆ ಮುನ್ನ ಎಚ್ಚರಿಸುತ್ತದೆ</string>
+
+    <!-- Cycle Day Circular Progress Indicator -->
+    <string name="cycle_ring_center_day">ದಿನ %1$d</string>
+    <string name="cycle_ring_of_predicted">~%1$d ದಿ ರಲ್ಲಿ</string>
+    <string name="cycle_ring_window_days">ಅವಧಿ %1$d–%2$d</string>
+    <string name="cycle_ring_status_in_window">ಅವಧಿಯಲ್ಲಿ</string>
+    <string name="cycle_ring_status_fertile">ಫಲವತ್ತ</string>
+    <string name="cycle_ring_status_past_window">ಅವಧಿ ಮೀರಿದೆ</string>
+    <string name="cycle_ring_legend_current_day">ದಿನ %1$d</string>
+    <string name="cycle_ring_legend_predicted_window">ಅಂದಾಜು ಅವಧಿ: ದಿನ %1$d–%2$d</string>
+    <string name="cycle_ring_legend_fertile_window">ಫಲವತ್ತತೆ ಅವಧಿ: ದಿನ %1$d–%2$d</string>
+    <string name="cycle_ring_cd">ಅಂದಾಜು %2$d ದಿನಗಳಲ್ಲಿ ಚಕ್ರ ದಿನ %1$d, ಅಂದಾಜು ಅವಧಿ ದಿನ %3$d ರಿಂದ %4$d</string>
+
+    <!-- Calendar Past Cycle Days & TFLite Predicted Phases -->
+    <string name="calendar_legend_past_cycle">ಹಿಂದಿನ ಚಕ್ರ ದಿನ</string>
+    <string name="calendar_legend_follicular">ಅಂದಾಜು ಫಾಲಿಕ್ಯುಲರ್</string>
+    <string name="calendar_legend_ovulation">ಗರಿಷ್ಠ ಅಂಡೋತ್ಪತ್ತಿ</string>
+    <string name="calendar_legend_luteal">ಅಂದಾಜು ಲ್ಯೂಟಿಯಲ್</string>
+    <string name="calendar_tflite_phases_badge">TFLite ಹಂತದ ಹೈಲೈಟ್</string>
+    <string name="calendar_predicted_phase_label">TFLite ಅಂದಾಜು: %1$s</string>
+    <string name="calendar_past_cycle_badge">ಹಿಂದಿನ ಚಕ್ರ · ದಿನ %1$d</string>
+</resources>

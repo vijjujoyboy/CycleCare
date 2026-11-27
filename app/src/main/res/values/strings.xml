@@ -1,0 +1,706 @@
+<resources>
+    <string name="app_name">CycleCare</string>
+
+    <!-- Brand & Positioning -->
+    <string name="brand_tagline">Understand your cycle. Track your wellbeing. Keep your health information private.</string>
+    <string name="local_storage_badge">Local-only · On-device Room DB</string>
+    <string name="local_storage_notice">Your logs stay locally on this device in Room SQLite. Nothing leaves your device unless you export a backup or opt in to on-demand Gemini insights.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_wellness">Wellness</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_my_health">My Health</string>
+    <string name="cd_back">Navigate back</string>
+
+    <!-- Welcome & Privacy -->
+    <string name="welcome_title">Welcome to CycleCare</string>
+    <string name="welcome_subtitle">A calm, private companion for menstrual health tracking and everyday comfort.</string>
+    <string name="welcome_privacy_card_title">Your health information stays with you</string>
+    <string name="welcome_privacy_point_1">No account, login, or cloud sync required.</string>
+    <string name="welcome_privacy_point_2">No advertisements, trackers, or health-data sharing.</string>
+    <string name="welcome_privacy_point_3">No background cloud sync; optional Gemini AI insights are off by default and strictly opt-in.</string>
+    <string name="welcome_privacy_point_4">Estimates are educational only—never medical diagnosis or contraception.</string>
+    <string name="welcome_cta_continue">Get started</string>
+    <string name="welcome_cta_skip">Skip setup &amp; explore</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Set up your preferences</string>
+    <string name="onboarding_subtitle">Every question below is optional. You can skip now or update anything later in My Health.</string>
+    <string name="onboarding_lmp_label">Last menstrual period start date (optional)</string>
+    <string name="onboarding_lmp_placeholder">YYYY-MM-DD (e.g. 2026-11-10)</string>
+    <string name="onboarding_cycle_length_label">Typical cycle length (days)</string>
+    <string name="onboarding_period_length_label">Typical period duration (days)</string>
+    <string name="onboarding_regularity_label">Cycle regularity</string>
+    <string name="onboarding_regularity_regular">Regular</string>
+    <string name="onboarding_regularity_irregular">Irregular</string>
+    <string name="onboarding_regularity_not_sure">I don\'t know</string>
+    <string name="onboarding_language_label">Preferred language</string>
+    <string name="onboarding_language_note">Choose your preferred language. Interface text switches immediately and stays saved on this device.</string>
+    <string name="onboarding_reminders_label">Optional local reminders</string>
+    <string name="onboarding_reminders_desc">Permission is only requested if you choose to turn reminders on.</string>
+    <string name="onboarding_cta_save">Continue to CycleCare</string>
+    <string name="onboarding_cta_skip">Skip all &amp; start</string>
+    <string name="onboarding_dont_know">I don\'t know</string>
+
+    <!-- Languages -->
+    <string name="lang_en">English</string>
+    <string name="lang_te">తెలుగు (Telugu)</string>
+    <string name="lang_kn">ಕನ್ನಡ (Kannada)</string>
+    <string name="lang_ta">தமிழ் (Tamil)</string>
+    <string name="lang_hi">हिन्दी (Hindi)</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">Good morning</string>
+    <string name="home_cycle_day">Cycle day %1$d</string>
+    <string name="home_empty_title">No periods recorded yet</string>
+    <string name="home_empty_subtitle">Tap Log period when bleeding begins, or Log symptoms anytime.</string>
+    <string name="home_countdown_title">Next cycle countdown</string>
+    <string name="home_countdown_days_many">%1$d days</string>
+    <string name="home_countdown_days_one">1 day</string>
+    <string name="home_countdown_due_today">Expected today</string>
+    <string name="home_countdown_until_label">until estimated next cycle start</string>
+    <string name="home_countdown_overdue_label">past baseline · shifted estimate</string>
+    <string name="home_countdown_estimated_start">Estimated start: %1$s</string>
+    <string name="home_countdown_empty">Log your last period start date to activate the local Room countdown.</string>
+    <string name="home_meds_title">Medication &amp; supplement alerts</string>
+    <string name="home_meds_empty">Set daily local reminders for vitamins, iron, or routine meds.</string>
+    <string name="home_meds_active">%1$d active daily alert(s) · Next: %2$s</string>
+    <string name="home_meds_cta">Manage alerts</string>
+    <string name="home_next_period_label">Next expected period</string>
+    <string name="home_next_period_value">About %1$d days (%2$s)</string>
+    <string name="home_prediction_disclaimer">Prediction, not a guarantee</string>
+    <string name="home_action_log_period">Log period</string>
+    <string name="home_action_log_symptoms">Log symptoms</string>
+    <string name="home_fertility_title">Fertility estimate</string>
+    <string name="home_fertility_window">Possible fertile window: %1$s</string>
+    <string name="home_fertility_caution">Dates are uncertain. Never use calendar estimates for contraception or as "safe days."</string>
+    <string name="home_quick_log_title">Quick wellbeing log</string>
+    <string name="home_quick_symptoms">Symptoms</string>
+    <string name="home_quick_pain">Pain relief</string>
+    <string name="home_quick_mood">Mood &amp; sleep</string>
+    <string name="home_recent_notes_title">Recent symptom entries</string>
+    <string name="home_monthly_trends_title">Monthly trends</string>
+    <string name="home_monthly_trends_subtitle">Aggregated locally from your Room history</string>
+    <string name="home_monthly_trends_full_cta">Full trends</string>
+    <string name="home_monthly_trends_avg_cycle_label">Avg cycle</string>
+    <string name="home_monthly_trends_cycle_count">%1$d cycles</string>
+    <string name="home_monthly_trends_cycle_one">1 cycle</string>
+    <string name="home_monthly_trends_cycle_baseline">Est. baseline</string>
+    <string name="home_monthly_trends_cycle_needed">Log 2+ periods</string>
+    <string name="home_monthly_trends_symptom_days_label">Symptom days</string>
+    <string name="home_monthly_trends_avg_intensity_label">Avg intensity</string>
+    <string name="home_monthly_trends_recurring_heading">Common recurring symptoms (%1$s)</string>
+    <string name="home_monthly_trends_empty">Log periods or daily symptoms to surface average cycle length and monthly symptom patterns.</string>
+    <string name="home_monthly_trends_log_cta">Log today\'s check-in</string>
+    <string name="home_monthly_trends_top_mood">Top mood in %1$s: %2$s (%3$dd)</string>
+
+    <!-- Hydration & Period-Friendly Habits Widgets -->
+    <string name="hydration_title">Daily hydration</string>
+    <string name="hydration_subtitle">Tap to log water intake—steady hydration can ease bloating &amp; cramps</string>
+    <string name="hydration_glasses_progress">%1$d / %2$d glasses</string>
+    <string name="hydration_ml_progress">%1$d / %2$d ml</string>
+    <string name="hydration_goal_chip">Goal: %1$d ml</string>
+    <string name="hydration_add_glass">+1 glass (250 ml)</string>
+    <string name="hydration_add_bottle">+500 ml</string>
+    <string name="hydration_undo">-250 ml</string>
+    <string name="hydration_goal_reached">Daily hydration goal reached</string>
+    <string name="hydration_habits_section_title">Daily habits check-in</string>
+    <string name="hydration_habits_steps_label">Step count</string>
+    <string name="hydration_habits_steps_placeholder">Steps</string>
+    <string name="hydration_habits_steps_set">Set</string>
+    <string name="hydration_habits_running_label">Running</string>
+    <string name="hydration_habits_running_hint">Toggle on when you run today</string>
+    <string name="hydration_habits_junk_label">Junk food</string>
+    <string name="hydration_habits_junk_hint">Toggle or count processed snacks</string>
+    <string name="hydration_habits_junk_count">%1$d logged</string>
+
+    <string name="habits_title">Period-friendly habits &amp; triggers</string>
+    <string name="habits_subtitle">Track gentle movement, nourishing choices, and cravings—no judgment, just patterns</string>
+    <string name="habits_movement_section">Movement &amp; gentle care</string>
+    <string name="habits_steps_label">Walking steps</string>
+    <string name="habits_steps_value">%1$d steps</string>
+    <string name="habits_steps_custom">Set steps</string>
+    <string name="habits_steps_dialog_title">Enter today\'s walking steps</string>
+    <string name="habits_steps_dialog_hint">Steps (0 – 50,000)</string>
+    <string name="habits_run_label">Running / cardio</string>
+    <string name="habits_run_value">%1$d min</string>
+    <string name="habits_stretch_label">Stretch / yoga: %1$d min</string>
+    <string name="habits_triggers_section">Food &amp; craving check-in</string>
+    <string name="habits_triggers_note">Tracking processed snacks, sugar, or caffeine alongside symptoms helps reveal what affects cramps or bloating.</string>
+
+    <!-- Calendar & Period Tracking -->
+    <string name="calendar_title">Calendar</string>
+    <string name="calendar_prev_month">Previous month</string>
+    <string name="calendar_next_month">Next month</string>
+    <string name="calendar_today">Today</string>
+    <string name="calendar_month_summary">%1$d period days · %2$d symptom days</string>
+    <string name="calendar_legend_logged">Logged period</string>
+    <string name="calendar_legend_predicted">Predicted period</string>
+    <string name="calendar_legend_symptoms">Symptoms</string>
+    <string name="calendar_legend_fertile">Fertility estimate</string>
+    <string name="calendar_selected_date">Selected date: %1$s</string>
+    <string name="calendar_cycle_day_chip">Cycle Day %1$d</string>
+    <string name="calendar_no_entries">No entries recorded on this date yet.</string>
+    <string name="calendar_add_entry">Log period</string>
+    <string name="calendar_view_details">Date details</string>
+    <string name="calendar_quick_flow_title">Daily flow for this date</string>
+    <string name="calendar_prediction_title">On-device cycle prediction</string>
+    <string name="calendar_prediction_period_range">Next expected period: %1$s (%2$s – %3$s)</string>
+    <string name="calendar_prediction_fertile_range">Estimated fertile window: %1$s – %2$s</string>
+    <string name="calendar_prediction_empty">Record a period start date to see next period and fertile window estimates.</string>
+    <string name="calendar_fertile_day_note">Estimated fertile window (uncertain — never use as safe days)</string>
+
+    <!-- Period Entry & Date Details -->
+    <string name="period_entry_title">Log period</string>
+    <string name="period_start_date">Start date (Cycle Day 1)</string>
+    <string name="period_end_date">End date (optional)</string>
+    <string name="period_ongoing">Period is ongoing</string>
+    <string name="period_flow_label">Daily flow</string>
+    <string name="period_flow_spotting">Spotting</string>
+    <string name="period_flow_light">Light</string>
+    <string name="period_flow_medium">Medium</string>
+    <string name="period_flow_heavy">Heavy</string>
+    <string name="period_spotting_rule">Cycle day 1 is the first day of menstrual bleeding, not spotting.</string>
+    <string name="period_notes_label">Optional notes (stored locally on device)</string>
+    <string name="period_save_local">Save period entry</string>
+    <string name="period_saved_feedback">Period entry saved locally on this device.</string>
+    <string name="period_history_title">Recorded periods</string>
+    <string name="period_delete">Delete</string>
+    <string name="date_details_title">Date details</string>
+    <string name="date_details_open_symptoms">Log symptoms for this day</string>
+    <string name="date_details_open_pain">Open Pain Relief Assistant</string>
+
+    <!-- Wellness, Symptoms & Pain Relief -->
+    <string name="wellness_title">Wellness</string>
+    <string name="wellness_subtitle">Record physical and emotional symptoms or open safe comfort guidance.</string>
+    <string name="wellness_card_symptoms_title">Symptom journal</string>
+    <string name="wellness_card_symptoms_desc">Track cramps, energy, mood, sleep, digestion, and more.</string>
+    <string name="wellness_card_phase_journal_title">Phase journal</string>
+    <string name="wellness_card_phase_journal_desc">Add reflective notes for your current cycle phase so AI insights understand your mood and symptom context.</string>
+    <string name="wellness_card_pain_title">Pain Relief Assistant</string>
+    <string name="wellness_card_pain_desc">Assess pain, review safety guidance, and try comfort measures.</string>
+    <string name="wellness_card_comfort_title">Comfort measure catalogue</string>
+    <string name="wellness_card_comfort_desc">Heat therapy, gentle movement, breathing, and guidance notes.</string>
+
+    <!-- Phase Journal -->
+    <string name="phase_journal_title">Phase journal</string>
+    <string name="phase_journal_subtitle">Reflective notes tied to your current cycle phase help Gemini interpret the context behind mood and symptom shifts.</string>
+    <string name="phase_journal_current_phase_badge">Active cycle phase</string>
+    <string name="phase_journal_ai_context_note">Reflections stay privately in Room SQLite and enrich optional Gemini AI insights when you choose to analyze trends.</string>
+    <string name="phase_journal_prompts_title">Guided prompts for this phase (tap to use)</string>
+    <string name="phase_journal_composer_title">Write a phase reflection</string>
+    <string name="phase_journal_composer_edit_title">Edit phase reflection</string>
+    <string name="phase_journal_date_label">Date (YYYY-MM-DD)</string>
+    <string name="phase_journal_phase_label">Cycle phase</string>
+    <string name="phase_journal_tag_label">Context factor (optional)</string>
+    <string name="phase_journal_mood_label">Mood snapshot (optional)</string>
+    <string name="phase_journal_note_title_label">Short headline (optional)</string>
+    <string name="phase_journal_note_body_label">Your reflective note</string>
+    <string name="phase_journal_note_body_placeholder">What was happening around your sleep, stress, work, or energy today?</string>
+    <string name="phase_journal_save">Save reflection</string>
+    <string name="phase_journal_update">Update reflection</string>
+    <string name="phase_journal_cancel_edit">Cancel edit</string>
+    <string name="phase_journal_saved_feedback">Phase reflection saved locally in Room.</string>
+    <string name="phase_journal_history_title">Saved phase reflections</string>
+    <string name="phase_journal_filter_all">All phases</string>
+    <string name="phase_journal_empty">No phase reflections yet. Add a note above to capture what shaped your mood or symptoms in this phase.</string>
+    <string name="phase_journal_edit">Edit</string>
+    <string name="phase_journal_delete">Delete</string>
+    <string name="home_phase_journal_title">Phase journal</string>
+    <string name="home_phase_journal_empty">Reflect on your %1$s so AI insights better understand your mood and symptom context.</string>
+    <string name="home_phase_journal_cta">Add reflection</string>
+    <string name="phase_journal_sentiment_title">Sentiment trends over time</string>
+    <string name="phase_journal_sentiment_subtitle">Use Gemini to detect positive shifts or emotional strain trends across your chronological phase notes.</string>
+    <string name="phase_journal_sentiment_privacy_note">Off by default. Only your saved Phase Journal notes are sent via Firebase AI Logic when you opt in and tap Analyze.</string>
+    <string name="phase_journal_sentiment_consent_title">Allow Gemini sentiment analysis</string>
+    <string name="phase_journal_sentiment_disabled_title">Sentiment analysis is turned off</string>
+    <string name="phase_journal_sentiment_disabled_body">Enable optional Gemini AI insights to scan your reflections for positive and negative sentiment trends over time.</string>
+    <string name="phase_journal_sentiment_enable_cta">Enable Gemini sentiment analysis</string>
+    <string name="phase_journal_sentiment_analyze_cta">Analyze sentiment trends with Gemini</string>
+    <string name="phase_journal_sentiment_refresh_cta">Refresh sentiment check</string>
+    <string name="phase_journal_sentiment_need_entries">Save at least one phase reflection above first so Gemini can flag sentiment trends over time.</string>
+    <string name="phase_journal_sentiment_loading">Scanning your reflections for positive and negative sentiment trends…</string>
+    <string name="phase_journal_sentiment_positive_heading">Positive shifts flagged</string>
+    <string name="phase_journal_sentiment_negative_heading">Negative &amp; strain trends flagged</string>
+    <string name="phase_journal_sentiment_suggestion_heading">Supportive suggestion</string>
+    <string name="phase_journal_sentiment_flag_positive">Positive</string>
+    <string name="phase_journal_sentiment_flag_negative">Strain / negative</string>
+    <string name="phase_journal_sentiment_flag_mixed">Mixed</string>
+    <string name="phase_journal_sentiment_flag_neutral">Steady</string>
+
+    <string name="symptom_log_title">Symptom journal</string>
+    <string name="symptom_sheet_title">Log daily symptoms</string>
+    <string name="symptom_sheet_selected_date">Date: %1$s</string>
+    <string name="symptom_sheet_existing_title">Saved on this date (Room DB)</string>
+    <string name="symptom_sheet_close">Close</string>
+    <string name="symptom_date_label">Date (YYYY-MM-DD)</string>
+    <string name="symptom_date_today_chip">Today</string>
+    <string name="symptom_date_yesterday_chip">Yesterday</string>
+    <string name="symptom_mood_section_title">Mood</string>
+    <string name="symptom_energy_section_title">Energy level</string>
+    <string name="symptom_flow_section_title">Flow intensity</string>
+    <string name="symptom_discomfort_section_title">Physical sensations &amp; discomfort</string>
+    <string name="symptom_other_section_title">Sleep, stress &amp; other signals</string>
+    <string name="symptom_select_categories">Select symptoms</string>
+    <string name="symptom_severity_label">Physical discomfort level: %1$d / 10</string>
+    <string name="symptom_notes_label">Optional notes</string>
+    <string name="symptom_save">Save daily check-in</string>
+    <string name="symptom_saved_feedback">Daily symptom check-in saved locally in Room.</string>
+    <string name="symptom_checkin_saved_title">Daily check-in summary (%1$s)</string>
+    <string name="symptom_checkin_edit">Edit check-in</string>
+    <string name="symptom_checkin_delete">Delete check-in</string>
+    <string name="symptom_checkin_history_title">Recent daily check-ins (Room DB)</string>
+    <string name="symptom_history_title">Recent saved symptoms</string>
+
+    <string name="pain_title">Pain assessment</string>
+    <string name="pain_intensity_question">How intense is the pain?</string>
+    <string name="pain_intensity_value">%1$d / 10</string>
+    <string name="pain_location_question">Where do you feel it?</string>
+    <string name="pain_type_question">What does it feel like?</string>
+    <string name="pain_safety_title">When to seek urgent medical care</string>
+    <string name="pain_safety_body">Sudden or severe pain, fainting, fever, very heavy bleeding, or pelvic pain with possible pregnancy may need urgent medical care. Comfort tools do not replace medical evaluation.</string>
+    <string name="pain_continue">View comfort measures</string>
+
+    <string name="comfort_title">Comfort measures</string>
+    <string name="comfort_subtitle">Evidence-informed self-care options. Stop immediately if pain or symptoms worsen.</string>
+    <string name="comfort_start_timer">Start timer</string>
+    <string name="comfort_record_feedback">Record post-session feedback</string>
+
+    <string name="timer_title">Comfort timer</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_reset">Reset</string>
+    <string name="timer_complete">Finish &amp; log feedback</string>
+    <string name="timer_safety_note">If using a warm pack, keep a cloth barrier between heat and skin. Do not fall asleep with an active heating device.</string>
+
+    <string name="feedback_title">Session feedback</string>
+    <string name="feedback_pain_before">Pain before: %1$d / 10</string>
+    <string name="feedback_pain_after">Pain after: %1$d / 10</string>
+    <string name="feedback_feeling_label">How did it feel afterward?</string>
+    <string name="feedback_save">Save feedback</string>
+    <string name="feedback_saved">Saved locally: you recorded how this comfort session felt. Individual responses vary.</string>
+
+    <!-- Insights -->
+    <string name="insights_title">Insights</string>
+    <string name="insights_subtitle">Local patterns from your Room history, plus optional on-demand Gemini lifestyle insights.</string>
+    <string name="insights_avg_cycle">Average cycle length</string>
+    <string name="insights_avg_period">Average period duration</string>
+    <string name="insights_variability">Cycle range</string>
+    <string name="insights_valid_cycles">Valid cycles used</string>
+    <string name="insights_recent_cycles_title">Recent cycle lengths</string>
+    <string name="insights_symptom_summary_title">Recorded symptoms &amp; comfort logs</string>
+    <string name="insights_trends_title">3-month symptom trends</string>
+    <string name="insights_trends_subtitle">Daily symptom intensity (1–10) plotted with your logged period days.</string>
+    <string name="insights_trends_filter_all">All</string>
+    <string name="insights_trends_compare_title">Overlay &amp; compare another symptom</string>
+    <string name="insights_trends_compare_none">No overlay</string>
+    <string name="insights_trends_compare_preset_cramps_mood">Compare Cramps vs Mood</string>
+    <string name="insights_trends_correlation_title">Correlation &amp; co-occurrence</string>
+    <string name="insights_trends_legend_intensity">Intensity</string>
+    <string name="insights_trends_legend_period">Period days</string>
+    <string name="insights_trends_legend_month">Month</string>
+    <string name="insights_trends_tap_prompt">Tap or drag across the chart to inspect any recorded day.</string>
+    <string name="insights_trends_empty_title">No symptoms logged in the last 3 months</string>
+    <string name="insights_trends_empty_body">Log symptoms as they happen to see how intensity shifts across your cycle over three months.</string>
+    <string name="insights_trends_period_overlap">During period: %1$d d</string>
+    <string name="insights_trends_pre_period_overlap">1–5d pre-period: %1$d d</string>
+    <string name="insights_trends_total_days">%1$d symptom days</string>
+    <string name="insights_non_causal_note">CycleCare describes dates and patterns you recorded without making hormonal or diagnostic claims.</string>
+    <string name="insights_not_enough_data">Not enough information yet — predictions become clearer after at least 2 completed cycles.</string>
+
+    <!-- Gemini AI Insights -->
+    <string name="ai_insights_title">Personalized AI insights</string>
+    <string name="ai_insights_badge">Gemini</string>
+    <string name="ai_insights_intro">Generate personalized lifestyle recommendations from your logged cycle phases, 3-month symptom trends, hydration, movement, and nutrition habits.</string>
+    <string name="ai_insights_privacy_note">Off by default. Only a de-identified summary of your logged metrics is sent via Firebase AI Logic when you opt in and tap Analyze.</string>
+    <string name="ai_insights_consent_title">Allow optional Gemini AI insights</string>
+    <string name="ai_insights_consent_body">Send minimized, non-identifying cycle and symptom summaries on demand when you tap Analyze.</string>
+    <string name="ai_insights_disabled_title">Gemini AI insights are turned off</string>
+    <string name="ai_insights_disabled_body">CycleCare is running in 100% on-device mode. Turn on optional AI insights above if you want personalized lifestyle tips from Gemini.</string>
+    <string name="ai_insights_enable_cta">Enable AI insights</string>
+    <string name="ai_insights_cta">Analyze trends with Gemini</string>
+    <string name="ai_insights_refresh_cta">Refresh analysis</string>
+    <string name="ai_insights_retry_cta">Try again</string>
+    <string name="ai_insights_need_data">Log at least one period, symptom, phase reflection, or daily habit first so Gemini can personalize recommendations to your history.</string>
+    <string name="ai_insights_phase_context_count">%1$d phase journal reflection(s) enriching AI context</string>
+    <string name="ai_insights_phase_context_empty">Add a Phase Journal note so Gemini understands stress, sleep, or emotional context behind your logs.</string>
+    <string name="ai_insights_phase_context_cta">Phase journal</string>
+    <string name="ai_insights_loading">Analyzing your 3-month symptom patterns and daily habits…</string>
+    <string name="ai_insights_summary_heading">Trend synthesis</string>
+    <string name="ai_insights_patterns_heading">Key patterns observed</string>
+    <string name="ai_insights_recommendations_heading">Personalized lifestyle ideas</string>
+    <string name="ai_insights_next_focus_heading">Focus for your next cycle phase</string>
+
+    <!-- Automated Symptom Pattern Alerts -->
+    <string name="pattern_alerts_title">Automated pattern alerts</string>
+    <string name="pattern_alerts_subtitle">Scans your local Room history for recurring severe pain, heavy/prolonged bleeding, persistent symptoms, or unusual cycle shifts.</string>
+    <string name="pattern_alerts_badge_clear">Monitoring active</string>
+    <string name="pattern_alerts_badge_active">%1$d to review</string>
+    <string name="pattern_alerts_empty_title">No unusual recurring patterns detected</string>
+    <string name="pattern_alerts_empty_body">CycleCare automatically checks new period, flow, symptom, and pain logs locally and alerts you if a recurring trend may warrant checking in with a healthcare professional.</string>
+    <string name="pattern_alerts_consult_heading">When to consult a professional</string>
+    <string name="pattern_alerts_evidence_dates">Recorded dates: %1$s</string>
+    <string name="pattern_alerts_mark_reviewed">Mark reviewed</string>
+    <string name="pattern_alerts_export_report">Export history for doctor</string>
+    <string name="pattern_alerts_restore_dismissed">Restore %1$d reviewed alert(s)</string>
+    <string name="pattern_alerts_home_title">Unusual symptom pattern noticed</string>
+    <string name="pattern_alerts_home_more">%1$d recurring pattern(s) detected across your recent logs. Review details and consider consulting a healthcare professional if needed.</string>
+    <string name="pattern_alerts_home_cta">Review guidance</string>
+    <string name="pattern_alerts_manage_notifications">Manage alert notifications</string>
+    <string name="pattern_alerts_non_diagnostic_footer">Automated alerts highlight logged patterns only and never replace medical evaluation or diagnosis.</string>
+
+    <!-- My Health, Settings, Reminders, Backup, Delete, Privacy -->
+    <string name="my_health_title">My Health</string>
+    <string name="cd_profile_avatar">Profile avatar</string>
+    <string name="cd_toggle_dark_mode">Toggle dark mode</string>
+    <string name="settings_profile_avatar_section">Profile picture &amp; icon</string>
+    <string name="settings_profile_avatar_subtitle">Personalize your CycleCare avatar with a curated calm icon or a photo stored privately on this device.</string>
+    <string name="settings_profile_pick_photo">Choose photo</string>
+    <string name="settings_profile_remove_photo">Remove photo</string>
+    <string name="settings_profile_icons_label">Or pick a profile icon</string>
+    <string name="settings_profile_photo_active">Custom photo saved privately on device</string>
+    <string name="settings_profile_section">Profile &amp; preferences</string>
+    <string name="settings_appearance_label">Appearance &amp; dark mode</string>
+    <string name="settings_appearance_night_note">Use Dark mode for comfortable late-night symptom logging with reduced eye strain, or System to follow Android.</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_color_theme_label">Custom color theme</string>
+    <string name="settings_color_theme_note">All themes adapt automatically between calm daytime tones and low-glare dark mode.</string>
+    <string name="settings_language_label">Language</string>
+    <string name="settings_cycle_pattern_label">Cycle pattern (used by local prediction engine)</string>
+    <string name="settings_cycle_pattern_note">Select PCOS / PCOD or Irregular to widen uncertainty bounds and extend valid cycle detection up to 120 days.</string>
+    <string name="settings_reminders_item">Local reminders</string>
+    <string name="settings_reminders_sub">Opt-in, discreet lock-screen wording</string>
+    <string name="settings_privacy_section">Privacy &amp; data controls</string>
+    <string name="settings_storage_label">Health data storage</string>
+    <string name="settings_storage_value">On this device only (Room SQLite local database)</string>
+    <string name="settings_ai_insights_title">Optional Gemini AI insights</string>
+    <string name="settings_ai_insights_sub">Off by default · Sends minimized metric summaries only when you tap Analyze</string>
+    <string name="settings_export_backup">Export local backup</string>
+    <string name="settings_export_sub">Create an encrypted backup (.ccbak) or save local JSON / CSV</string>
+    <string name="settings_import_backup">Import backup</string>
+    <string name="settings_import_sub">Restore local records from an encrypted or JSON backup</string>
+    <string name="settings_delete_all">Delete all health data</string>
+    <string name="settings_privacy_safety">Privacy &amp; medical safety info</string>
+    <string name="settings_edit_onboarding">Review onboarding preferences</string>
+
+    <string name="reminders_title">Local reminders</string>
+    <string name="reminders_local_note">Scheduled locally on your device using Android AlarmManager. No cloud push servers are used, and alarms reschedule automatically after device restart.</string>
+    <string name="reminders_permission_title">Allow notification permission</string>
+    <string name="reminders_permission_body">CycleCare only asks for notification permission when you turn reminders on. Allow notifications to receive daily symptom and cycle phase alerts.</string>
+    <string name="reminders_permission_grant_cta">Allow notifications</string>
+    <string name="reminders_permission_settings_cta">Open app notification settings</string>
+    <string name="reminders_permission_granted">System notifications allowed on this device.</string>
+    <string name="reminders_discreet_preview_title">Default lock-screen preview</string>
+    <string name="reminders_discreet_preview_body">\"You have a reminder\" — cycle, period, and symptom details are hidden on the lock screen when discreet mode is on.</string>
+    <string name="reminders_discreet_unlocked_preview_body">Detailed reminders (such as upcoming cycle phase or symptom check-in) appear on the lock screen too.</string>
+    <string name="reminders_discreet_toggle_title">Discreet lock-screen notifications</string>
+    <string name="reminders_discreet_toggle_sub">Hide cycle phase and symptom text on the lock screen</string>
+    <string name="reminders_expected_period">Expected period reminder</string>
+    <string name="reminders_expected_period_sub">Alerts ahead of your predicted period window</string>
+    <string name="reminders_cycle_checkin">Upcoming cycle phase alerts</string>
+    <string name="reminders_cycle_checkin_sub">Notifies before mid-cycle / fertile window and late-luteal transitions</string>
+    <string name="reminders_symptom_checkin">Daily symptom logging reminder</string>
+    <string name="reminders_symptom_checkin_sub">Daily AlarmManager prompt to record cramps, mood, fatigue, or flow</string>
+    <string name="reminders_pattern_alerts">Automated unusual symptom alerts</string>
+    <string name="reminders_pattern_alerts_sub">Notify locally when recurring severe pain, heavy bleeding, or unusual cycle patterns appear</string>
+    <string name="reminders_time_label">Daily reminder time</string>
+    <string name="reminders_lead_days_label">Notify before predicted period</string>
+    <string name="reminders_lead_days_chip">%1$d d before</string>
+    <string name="reminders_schedule_title">Scheduled local alarms (AlarmManager)</string>
+    <string name="reminders_schedule_empty">No active reminders scheduled. Turn on any reminder above to schedule local alarms.</string>
+    <string name="reminders_test_button">Send sample reminder now</string>
+    <string name="reminders_test_sent_feedback">Sample discreet notification sent locally.</string>
+    <string name="meds_section_title">Medication &amp; supplement reminders</string>
+    <string name="meds_section_subtitle">Schedule daily local AlarmManager alerts for supplements or routine medication. Never dosage advice.</string>
+    <string name="meds_name_label">Medication or supplement name</string>
+    <string name="meds_note_label">Optional routine note (e.g. with breakfast)</string>
+    <string name="meds_time_label">Daily alert time (24h HH:mm)</string>
+    <string name="meds_custom_time_label">Custom time (HH:mm)</string>
+    <string name="meds_add_cta">Schedule daily alert</string>
+    <string name="meds_empty_list">No medication or supplement alerts yet. Pick a preset or enter a name above.</string>
+    <string name="meds_disclaimer">Personal routine alerts only — follow your healthcare provider\'s instructions.</string>
+
+    <string name="export_title">Export local backup</string>
+    <string name="export_description">Save a personal copy of your periods, daily flows, symptoms, check-ins, pain logs, habits, and reminders. Encrypted (.ccbak) uses AES-256-GCM protection.</string>
+    <string name="export_format_label">Choose file format</string>
+    <string name="export_summary_title">Records ready to export</string>
+    <string name="export_summary_counts">%1$d periods · %2$d check-ins &amp; flows · %3$d symptoms · %4$d pain, habits &amp; meds</string>
+    <string name="export_preview_title">File preview</string>
+    <string name="export_empty_notice">No health records logged yet. Record a period or symptom first to create a backup file.</string>
+    <string name="export_passphrase_label">Encryption passphrase (min. 6 characters)</string>
+    <string name="export_confirm_passphrase_label">Confirm passphrase</string>
+    <string name="export_passphrase_warning">Keep this passphrase safe. Backups are encrypted strictly on your device with AES-256-GCM—CycleCare cannot recover a lost passphrase.</string>
+    <string name="export_passphrase_mismatch">Passphrases do not match yet.</string>
+    <string name="export_cta">Save backup file</string>
+    <string name="export_local_notice">Files are generated locally on your device using Android\'s system file picker—no internet permission or cloud upload is used.</string>
+    <string name="export_success_feedback">Backup saved locally as %1$s (%2$d records).</string>
+    <string name="export_cancelled_feedback">Export cancelled—no file was written.</string>
+
+    <string name="import_title">Import backup</string>
+    <string name="import_description">Select a CycleCare encrypted (.ccbak) or JSON backup file. CycleCare validates the entire file and passphrase before modifying any local Room records.</string>
+    <string name="import_cta">Choose backup file</string>
+    <string name="import_validation_notice">Pre-commit validation checks structure, schema version, and AES-GCM decryption before touching existing Room records.</string>
+    <string name="import_selected_file">Selected file: %1$s</string>
+    <string name="import_passphrase_label">Backup passphrase</string>
+    <string name="import_passphrase_hint">Enter the passphrase used when this encrypted backup was created.</string>
+    <string name="import_restore_mode_label">Restore behavior</string>
+    <string name="import_mode_replace">Replace existing data</string>
+    <string name="import_mode_merge">Merge into existing</string>
+    <string name="import_mode_replace_note">Replaces current local records with this backup inside a single atomic Room transaction.</string>
+    <string name="import_mode_merge_note">Keeps current records and adds or updates entries from this backup inside a single Room transaction.</string>
+    <string name="import_restore_cta">Validate &amp; restore backup</string>
+    <string name="import_restoring">Validating &amp; restoring…</string>
+
+    <string name="delete_title">Delete all health data</string>
+    <string name="delete_warning">This permanently removes all locally stored period records, daily flow logs, symptoms, pain logs, comfort sessions, and preferences from this device. This cannot be undone.</string>
+    <string name="delete_confirm_checkbox">I understand that all local health data will be permanently deleted.</string>
+    <string name="delete_cta">Delete all data</string>
+    <string name="delete_done">All local health records have been deleted from the on-device Room database.</string>
+
+    <string name="privacy_safety_title">Privacy &amp; medical safety</string>
+    <string name="privacy_section_title">Local-first privacy model</string>
+    <string name="privacy_section_body">CycleCare stores your menstrual, symptom, check-in, habit, and medication reminder records locally on this device in a Room SQLite database with no accounts, no ads, and no background cloud sync. Optional Gemini AI analysis is off by default and only sends minimized metric summaries when you explicitly opt in and tap Analyze.</string>
+    <string name="safety_section_title">Medical safety &amp; limitations</string>
+    <string name="safety_section_body">CycleCare is a personal record-keeping and educational tool. It does not diagnose PCOS, endometriosis, fibroids, or other conditions, does not offer medication dosage advice, and must never be used to identify "safe days" or prevent pregnancy.</string>
+
+    <string name="cd_delete_entry">Delete entry</string>
+
+    <!-- Security & App Lock -->
+    <string name="security_db_encrypted_badge">SQLCipher + Keystore encrypted</string>
+    <string name="security_section_title">App Lock &amp; database protection</string>
+    <string name="security_db_encryption_note">Your local SQLite database key is wrapped with Android Keystore AES-256-GCM. Add an optional PIN and biometric unlock for extra privacy.</string>
+    <string name="app_lock_gate_title">CycleCare is locked</string>
+    <string name="app_lock_gate_subtitle">Enter your local PIN or use biometrics to unlock your private records.</string>
+    <string name="app_lock_pin_label">PIN (4–8 digits)</string>
+    <string name="app_lock_unlock_cta">Unlock CycleCare</string>
+    <string name="app_lock_wrong_pin">Incorrect PIN. %1$d attempts remaining.</string>
+    <string name="app_lock_locked_out">Too many attempts. Try again in %1$d seconds.</string>
+    <string name="app_lock_biometric_cta">Unlock with biometrics</string>
+    <string name="app_lock_biometric_prompt_title">Unlock CycleCare</string>
+    <string name="app_lock_biometric_prompt_subtitle">Verify your identity to access your private health records</string>
+    <string name="app_lock_use_pin">Use PIN</string>
+    <string name="app_lock_enable_pin">Set App PIN</string>
+    <string name="app_lock_change_pin">Change PIN</string>
+    <string name="app_lock_disable_pin">Disable PIN</string>
+    <string name="app_lock_pin_removed">App PIN removed.</string>
+    <string name="app_lock_new_pin_label">New PIN (4–8 digits)</string>
+    <string name="app_lock_confirm_pin_label">Confirm PIN</string>
+    <string name="app_lock_pin_format_error">Enter 4 to 8 numeric digits.</string>
+    <string name="app_lock_pin_mismatch">PINs do not match.</string>
+    <string name="app_lock_pin_saved">App Lock PIN enabled.</string>
+    <string name="app_lock_save_pin">Save PIN</string>
+    <string name="app_lock_biometric_toggle_title">Biometric unlock</string>
+    <string name="app_lock_biometric_toggle_sub">Use fingerprint or face unlock alongside your PIN</string>
+    <string name="app_lock_biometric_unavailable">Biometric hardware is unavailable or not enrolled on this device</string>
+    <string name="app_lock_hide_recents_title">Hide preview in Recents</string>
+    <string name="app_lock_hide_recents_sub">Prevents screenshots and blurs the app switcher thumbnail</string>
+    <string name="app_lock_biometric_only_subtitle">Use fingerprint or face unlock to access your private health records.</string>
+    <string name="app_lock_biometric_cancel">Cancel</string>
+    <string name="app_lock_biometric_not_recognized">Fingerprint or face not recognized. Try again.</string>
+    <string name="app_lock_biometric_not_enrolled">No fingerprint or face enrolled on this device yet.</string>
+    <string name="app_lock_biometric_enroll_cta">Set up fingerprint or face in Settings</string>
+    <string name="app_lock_biometric_active_badge">App lock active</string>
+    <string name="app_lock_biometric_hardware_ready_sub">Require fingerprint or face unlock when opening or resuming CycleCare</string>
+    <string name="app_lock_biometric_recovery_note">Biometric unlock is unavailable on this device and no app PIN is configured.</string>
+    <string name="app_lock_biometric_recovery_cta">Disable biometric lock &amp; continue</string>
+
+    <!-- Health Connect & Connected Health -->
+    <string name="health_connect_rationale_title">Health Connect privacy</string>
+    <string name="health_connect_rationale_heading">Why CycleCare requests Health Connect access</string>
+    <string name="health_connect_rationale_body">CycleCare only asks for granular Health Connect permissions you approve: Menstruation periods (read/write), Steps (read), Running sessions (read), and Basal Body Temperature (read). Data stays on your device inside CycleCare\'s encrypted Room database.</string>
+    <string name="health_connect_rationale_privacy_title">Offline-first &amp; user-controlled</string>
+    <string name="health_connect_rationale_privacy_body">CycleCare never uploads Health Connect records to external servers, never sells health data, and lets you revoke permissions or delete local data at any time.</string>
+    <string name="health_connect_rationale_close">Close</string>
+
+    <string name="connected_health_title">Connected Health &amp; Sharing</string>
+    <string name="settings_connected_health_title">Connected Health &amp; Partner Sharing</string>
+    <string name="settings_connected_health_sub">Health Connect sync, device step sensor &amp; encrypted snapshot sharing</string>
+    <string name="cloud_sync_off_badge">Offline-first · Cloud sync off</string>
+    <string name="cloud_sync_off_title">All records remain on this device</string>
+    <string name="cloud_sync_off_body">Cloud account sync is not active. You control your data through encrypted local backups and selective encrypted partner snapshots.</string>
+    <string name="health_connect_section_title">Android Health Connect</string>
+    <string name="hc_status_available">Health Connect ready · %1$d/%2$d permissions granted</string>
+    <string name="hc_status_update_required">Health Connect update required on this device</string>
+    <string name="hc_status_not_installed">Health Connect is not installed or unavailable on this device</string>
+    <string name="hc_status_unsupported">Health Connect requires Android 8.0 or higher</string>
+    <string name="hc_scopes_summary">Granular scopes: Menstruation (R/W), Steps (R), Running sessions (R), Basal Body Temp (R).</string>
+    <string name="hc_grant_permissions_cta">Manage Health Connect permissions</string>
+    <string name="hc_sync_now_cta">Sync from Health Connect</string>
+    <string name="hc_export_periods_cta">Write periods to HC</string>
+
+    <string name="step_sensor_section_title">On-device step counter</string>
+    <string name="step_sensor_current_steps">Logged today: %1$d steps</string>
+    <string name="step_sensor_available">Hardware step counter sensor available</string>
+    <string name="step_sensor_permission_needed">Activity recognition permission needed to read hardware steps</string>
+    <string name="step_sensor_permission_denied">Activity recognition permission denied. You can still log steps manually.</string>
+    <string name="step_sensor_unavailable">Hardware step counter sensor not available on this device</string>
+    <string name="step_sensor_read_cta">Read steps from device sensor</string>
+
+    <string name="partner_share_section_title">Encrypted Partner / Caregiver Snapshot</string>
+    <string name="partner_share_description">Choose what to include in a passphrase-encrypted (.ccbak) snapshot to share locally via Android Share Sheet.</string>
+    <string name="partner_share_opt_cycle">Cycle summary &amp; period history</string>
+    <string name="partner_share_opt_symptoms">Symptom &amp; pain summary</string>
+    <string name="partner_share_opt_fertility">Fertility observations (BBT, mucus, LH)</string>
+    <string name="partner_share_opt_pregnancy">Pregnancy milestones &amp; check-ins</string>
+    <string name="partner_share_select_error">Select at least one category to include in the snapshot.</string>
+    <string name="partner_share_passphrase_error">Enter a sharing passphrase of at least 6 characters.</string>
+    <string name="partner_share_ready">Encrypted snapshot ready in Share Sheet.</string>
+    <string name="partner_share_cta">Share encrypted snapshot</string>
+
+    <!-- Fertility, Health Records, Life-Stage & Education -->
+    <string name="wellness_card_fertility_title">Fertility Observations (V2)</string>
+    <string name="wellness_card_fertility_desc">Log basal body temperature, cervical mucus &amp; LH test results</string>
+    <string name="wellness_card_records_title">Health Records &amp; Visit Notes (V2)</string>
+    <string name="wellness_card_records_desc">Store clinic notes, lab summaries &amp; Photo Picker attachments locally</string>
+    <string name="wellness_card_life_stage_title">Life-Stage Care: TTC, Pregnancy &amp; Perimenopause</string>
+    <string name="wellness_card_life_stage_desc">Switch tracking modes, gestational calculator &amp; perimenopause logs</string>
+    <string name="wellness_card_education_title">Education Library (V3)</string>
+    <string name="wellness_card_education_desc">Cycle, symptom, pain relief &amp; life-stage guides with clinical review tags</string>
+
+    <string name="home_life_stage_open_cta">Manage</string>
+    <string name="home_life_stage_ttc_badge">Trying to Conceive Mode</string>
+    <string name="home_life_stage_ttc_note">Log BBT, cervical mucus &amp; LH tests · Not for contraception</string>
+    <string name="home_life_stage_pregnancy_badge">Pregnancy Companion</string>
+    <string name="home_life_stage_pregnancy_week">Week %1$d + %2$dd · Trimester %3$d · Due %4$s</string>
+    <string name="home_life_stage_pregnancy_setup">Add LMP or due date in Life-Stage Care to track gestational weeks</string>
+    <string name="home_life_stage_perimenopause_badge">Perimenopause Mode</string>
+    <string name="home_life_stage_perimenopause_note">Log hot flashes, night sweats, sleep &amp; cycle irregularity shifts</string>
+
+    <string name="fertility_screen_title">Fertility Observations</string>
+    <string name="fertility_non_contraception_title">Observation log only — Not for contraception</string>
+    <string name="fertility_non_contraception_body">BBT, cervical mucus, and LH test logs are for personal awareness and clinic discussions. Never rely on app observations or calendar estimates to prevent pregnancy.</string>
+    <string name="fertility_date_label">Date (YYYY-MM-DD)</string>
+    <string name="fertility_bbt_label">Basal body temperature (°C)</string>
+    <string name="fertility_mucus_label">Cervical mucus observation</string>
+    <string name="fertility_lh_label">LH / Ovulation test strip</string>
+    <string name="fertility_notes_label">Notes (optional)</string>
+    <string name="fertility_save_cta">Save observation</string>
+    <string name="fertility_history_title">Saved fertility observations</string>
+    <string name="fertility_history_empty">No fertility observations logged yet.</string>
+
+    <string name="health_records_title">Health Records &amp; Visit Notes</string>
+    <string name="health_records_local_notice">Visit notes and Photo Picker attachments are saved strictly in CycleCare\'s private app storage.</string>
+    <string name="health_records_category_label">Record category</string>
+    <string name="health_records_title_label">Visit or record title</string>
+    <string name="health_records_provider_label">Clinician or clinic name (optional)</string>
+    <string name="health_records_summary_label">Summary &amp; questions for next visit</string>
+    <string name="health_records_attach_photo">Attach report photo</string>
+    <string name="health_records_photo_attached">Photo selected (tap to change)</string>
+    <string name="health_records_save_cta">Save health record</string>
+    <string name="health_records_list_title">Saved records</string>
+    <string name="health_records_empty">No visit notes or lab summaries saved yet.</string>
+    <string name="cd_health_record_photo">Attachment for %1$s</string>
+
+    <string name="life_stage_screen_title">Life-Stage Care</string>
+    <string name="life_stage_mode_title">Active tracking mode</string>
+    <string name="life_stage_ttc_card_title">Trying-to-Conceive (TTC) tools</string>
+    <string name="life_stage_ttc_card_body">Record daily BBT, cervical mucus, and LH strips to bring clear timelines to fertility visits. Not a medical device or contraceptive.</string>
+
+    <string name="pregnancy_section_title">Pregnancy Companion</string>
+    <string name="pregnancy_warning_banner_title">Obstetric urgent warning signs</string>
+    <string name="pregnancy_warning_banner_body">Seek immediate medical care for heavy bleeding, severe headache or vision changes, sudden facial/hand swelling, fever, fluid leakage, severe abdominal pain, or noticeably decreased fetal movement.</string>
+    <string name="pregnancy_lmp_label">First day of last menstrual period (LMP)</string>
+    <string name="pregnancy_edd_label">Estimated due date (optional override)</string>
+    <string name="pregnancy_save_dates_cta">Save pregnancy dates</string>
+    <string name="pregnancy_checkin_form_title">Log pregnancy check-in</string>
+    <string name="pregnancy_kicks_label">Fetal movements</string>
+    <string name="pregnancy_bp_label">Blood pressure note</string>
+    <string name="pregnancy_notes_label">Check-in notes or questions</string>
+    <string name="pregnancy_flag_warning_label">Flag warning sign to discuss with clinician</string>
+    <string name="pregnancy_save_checkin_cta">Save check-in</string>
+
+    <string name="perimenopause_section_title">Perimenopause Log</string>
+    <string name="perimenopause_hot_flashes">Hot flashes today: %1$d</string>
+    <string name="cd_decrease_hot_flashes">Decrease hot flashes</string>
+    <string name="cd_increase_hot_flashes">Increase hot flashes</string>
+    <string name="perimenopause_night_sweats">Night sweats severity: %1$d / 10</string>
+    <string name="perimenopause_sleep_disruption">Sleep disruption severity: %1$d / 10</string>
+    <string name="perimenopause_shift_label">Cycle shift or irregularity note (optional)</string>
+    <string name="perimenopause_save_cta">Save perimenopause log</string>
+
+    <string name="education_library_title">Education Library</string>
+    <string name="education_disclaimer_title">Educational information only</string>
+    <string name="education_disclaimer_body">Articles support personal awareness and doctor conversations. Every entry carries a clinician-review status tag and is not a diagnosis or treatment plan.</string>
+    <string name="education_filter_all">All topics</string>
+    <string name="education_when_to_seek_care">When to consult a clinician</string>
+
+    <!-- QA & Clinical Readiness Card -->
+    <string name="qa_readiness_title">Pre-launch QA &amp; Clinical Review Status</string>
+    <string name="qa_readiness_verified_heading">Verified in app build &amp; automated tests</string>
+    <string name="qa_readiness_verified_body">• SQLCipher encrypted Room storage + Android Keystore AES-256-GCM key wrapping\n• Optional PBKDF2 PIN &amp; Biometric App Lock + Recents privacy screen\n• Automated JVM &amp; Compose tests for cycle math, backup crypto, migrations, and non-contraception safety copy</string>
+    <string name="qa_readiness_pending_heading">External pre-release gates (not automated)</string>
+    <string name="qa_readiness_pending_body">• Qualified clinician (OB-GYN) sign-off on educational guides &amp; pattern alert wording\n• Physical-device TalkBack screen reader &amp; 200% font-scale accessibility audit\n• Google Play Console Health Apps &amp; Data Safety declarations</string>
+
+    <!-- Calendar Tracking Component -->
+    <string name="calendar_legend_start">Cycle start</string>
+    <string name="calendar_quick_track_title">Quick log · %1$s</string>
+    <string name="calendar_mark_cycle_start">Mark cycle start</string>
+    <string name="calendar_cycle_start_active">Cycle Day 1 start</string>
+    <string name="calendar_edit_cycle_dates">Edit cycle</string>
+    <string name="calendar_quick_symptoms_title">Daily symptoms</string>
+    <string name="calendar_quick_more_symptoms">Mood &amp; detailed symptoms</string>
+    <string name="calendar_flow_bars_cd">%1$s flow intensity</string>
+
+    <!-- Monthly Cycle Duration Trends Chart -->
+    <string name="calendar_duration_trend_title">Monthly cycle duration trends</string>
+    <string name="calendar_duration_trend_subtitle">Track cycle &amp; period lengths across recent months</string>
+    <string name="calendar_duration_avg_both_badge">Avg %1$dd · %2$dd flow</string>
+    <string name="calendar_duration_avg_cycle_badge">Avg %1$dd cycle</string>
+    <string name="calendar_duration_avg_period_badge">Avg %1$dd flow</string>
+    <string name="calendar_duration_avg_pending_badge">No trend yet</string>
+    <string name="calendar_duration_metric_cycle">Cycle length (days)</string>
+    <string name="calendar_duration_metric_period">Period duration (days)</string>
+    <string name="calendar_duration_empty_title">Cycle duration chart needs period dates</string>
+    <string name="calendar_duration_empty_body">Mark at least two cycle start dates on the calendar to visualize monthly cycle lengths, or add an end date to chart period duration.</string>
+    <string name="calendar_duration_need_two_cycles">Log at least two cycle start dates to chart monthly cycle length trends.</string>
+    <string name="calendar_duration_need_end_date">Add a period end date to chart monthly flow duration trends.</string>
+    <string name="calendar_duration_legend_cycle_bar">Cycle days</string>
+    <string name="calendar_duration_legend_period_bar">Period days</string>
+    <string name="calendar_duration_legend_ref_cycle">Trend · 28d dashed ref</string>
+    <string name="calendar_duration_legend_ref_period">Trend · 5d dashed ref</string>
+    <string name="calendar_duration_tap_prompt">Tap any month bar above to inspect cycle details.</string>
+    <string name="calendar_duration_inspected_cycle">Cycle: %1$d days</string>
+    <string name="calendar_duration_inspected_cycle_none">Cycle: —</string>
+    <string name="calendar_duration_inspected_period">Period: %1$d days</string>
+    <string name="calendar_duration_inspected_period_none">Period: ongoing / not set</string>
+    <string name="calendar_duration_range_badge">Range %1$d–%2$dd</string>
+    <string name="calendar_duration_count_badge">%1$d cycles charted</string>
+
+    <!-- TensorFlow Lite ML Prediction & Fertile Window Alerts -->
+    <string name="home_tflite_badge">TensorFlow Lite</string>
+    <string name="home_fertile_alert_section">Fertile window alerts</string>
+    <string name="home_fertile_ovulation_label">Est. ovulation day: %1$s</string>
+    <string name="home_fertile_alert_enable_cta">Enable fertile alert</string>
+    <string name="home_fertile_alert_manage_cta">Manage alert</string>
+    <string name="home_fertile_alert_enabled_badge">Fertile alerts active</string>
+    <string name="calendar_tflite_badge">TensorFlow Lite ML</string>
+    <string name="calendar_prediction_ovulation_text">Estimated ovulation day: %1$s</string>
+    <string name="calendar_tflite_dataset_note">Personalized via TensorFlow Lite trained on Marquette clinical cycle data (%1$d cycles · ±%2$.1fd MAE)</string>
+    <string name="reminders_fertile_window">Fertile window &amp; ovulation alerts</string>
+    <string name="reminders_fertile_window_sub">Notifies before your TensorFlow Lite predicted fertile window</string>
+
+    <!-- Cycle Day Circular Progress Indicator -->
+    <string name="cycle_ring_center_day">Day %1$d</string>
+    <string name="cycle_ring_of_predicted">of ~%1$dd</string>
+    <string name="cycle_ring_window_days">Win d%1$d–%2$d</string>
+    <string name="cycle_ring_status_in_window">In window</string>
+    <string name="cycle_ring_status_fertile">Fertile</string>
+    <string name="cycle_ring_status_past_window">Past window</string>
+    <string name="cycle_ring_legend_current_day">Day %1$d logged</string>
+    <string name="cycle_ring_legend_predicted_window">Predicted window: Days %1$d–%2$d</string>
+    <string name="cycle_ring_legend_fertile_window">Fertile window: Days %1$d–%2$d</string>
+    <string name="cycle_ring_cd">Cycle day %1$d of approximately %2$d days, predicted window days %3$d to %4$d</string>
+
+    <!-- Calendar Past Cycle Days & TFLite Predicted Phases -->
+    <string name="calendar_legend_past_cycle">Past cycle day</string>
+    <string name="calendar_legend_follicular">Predicted follicular</string>
+    <string name="calendar_legend_ovulation">Peak ovulation</string>
+    <string name="calendar_legend_luteal">Predicted luteal</string>
+    <string name="calendar_tflite_phases_badge">TFLite phase highlights</string>
+    <string name="calendar_predicted_phase_label">TFLite predicted: %1$s</string>
+    <string name="calendar_past_cycle_badge">Past cycle · Day %1$d</string>
+</resources>
