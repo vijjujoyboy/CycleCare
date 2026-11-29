@@ -54,6 +54,7 @@ import com.example.domain.model.HealthRecordCategory
 import com.example.infrastructure.database.HealthRecordEntity
 import com.example.ui.components.CalmSectionCard
 import com.example.ui.components.CycleCareSubScreenTopBar
+import com.example.ui.components.IsoDatePickerField
 import com.example.ui.components.LocalStorageBanner
 import com.example.ui.components.ResponsiveScreenContainer
 import com.example.ui.components.SectionHeader
@@ -131,12 +132,13 @@ fun HealthRecordsScreen(
                         }
 
                         Spacer(modifier = Modifier.height(12.dp))
-                        OutlinedTextField(
+                        IsoDatePickerField(
                             value = dateInput,
-                            onValueChange = { dateInput = it },
-                            label = { Text(stringResource(R.string.fertility_date_label)) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth().testTag("health_record_date_input"),
+                            onDateSelected = { dateInput = it },
+                            label = stringResource(R.string.fertility_date_label),
+                            maxDateIso = CycleCalculator.todayIsoLocal(),
+                            fieldTestTag = "health_record_date_input",
+                            pickerButtonTestTag = "health_record_date_picker_button",
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         OutlinedTextField(

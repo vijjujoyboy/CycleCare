@@ -52,6 +52,7 @@ import com.example.domain.CycleCalculator
 import com.example.domain.model.CycleTrackingMode
 import com.example.ui.components.CalmSectionCard
 import com.example.ui.components.CycleCareSubScreenTopBar
+import com.example.ui.components.IsoDatePickerField
 import com.example.ui.components.ResponsiveScreenContainer
 import com.example.ui.components.SafetyEscalationBanner
 import com.example.ui.components.SectionHeader
@@ -232,22 +233,21 @@ fun LifeStageCareScreen(
                             Spacer(modifier = Modifier.height(12.dp))
                         }
 
-                        OutlinedTextField(
+                        IsoDatePickerField(
                             value = lmpInput,
-                            onValueChange = { lmpInput = it },
-                            label = { Text(stringResource(R.string.pregnancy_lmp_label)) },
-                            placeholder = { Text("YYYY-MM-DD") },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth().testTag("pregnancy_lmp_input"),
+                            onDateSelected = { lmpInput = it },
+                            label = stringResource(R.string.pregnancy_lmp_label),
+                            maxDateIso = CycleCalculator.todayIsoLocal(),
+                            fieldTestTag = "pregnancy_lmp_input",
+                            pickerButtonTestTag = "pregnancy_lmp_picker_button",
                         )
                         Spacer(modifier = Modifier.height(8.dp))
-                        OutlinedTextField(
+                        IsoDatePickerField(
                             value = dueDateInput,
-                            onValueChange = { dueDateInput = it },
-                            label = { Text(stringResource(R.string.pregnancy_edd_label)) },
-                            placeholder = { Text("YYYY-MM-DD") },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth().testTag("pregnancy_edd_input"),
+                            onDateSelected = { dueDateInput = it },
+                            label = stringResource(R.string.pregnancy_edd_label),
+                            fieldTestTag = "pregnancy_edd_input",
+                            pickerButtonTestTag = "pregnancy_edd_picker_button",
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         OutlinedButton(
@@ -264,12 +264,11 @@ fun LifeStageCareScreen(
                             fontWeight = FontWeight.SemiBold,
                         )
                         Spacer(modifier = Modifier.height(8.dp))
-                        OutlinedTextField(
+                        IsoDatePickerField(
                             value = checkInDate,
-                            onValueChange = { checkInDate = it },
-                            label = { Text(stringResource(R.string.fertility_date_label)) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth(),
+                            onDateSelected = { checkInDate = it },
+                            label = stringResource(R.string.fertility_date_label),
+                            maxDateIso = CycleCalculator.todayIsoLocal(),
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

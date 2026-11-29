@@ -20,6 +20,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
+import com.example.application.OnboardingDraft
+import com.example.application.PeriodDraft
 import com.example.domain.CycleCalculator
 import com.example.domain.CycleDurationTrendCalculator
 import com.example.domain.CycleSummaryMetrics
@@ -30,6 +32,8 @@ import com.example.domain.model.SymptomCategory
 import com.example.features.calendar.CycleCalendarCard
 import com.example.features.calendar.CycleDurationTrendChartCard
 import com.example.features.calendar.CycleTrackingCalendarComponent
+import com.example.features.calendar.PeriodEntryScreen
+import com.example.features.onboarding.OnboardingScreen
 import com.example.infrastructure.database.PeriodDayLogEntity
 import com.example.infrastructure.database.PeriodEntryEntity
 import com.example.infrastructure.ml.TfliteCyclePredictor
@@ -466,6 +470,7 @@ class CycleCalendarUiTest {
 
             composeRule.waitForIdle()
             composeRule.onNodeWithTag("calendar_tflite_phases_badge").performScrollTo().assertIsDisplayed()
+            composeRule.onNodeWithTag("calendar_phase_legend").performScrollTo().assertIsDisplayed()
             composeRule.onNodeWithText("Past cycle day").performScrollTo().assertIsDisplayed()
             composeRule.onNodeWithText("Predicted follicular").performScrollTo().assertIsDisplayed()
             composeRule.onNodeWithText("Peak ovulation").performScrollTo().assertIsDisplayed()
@@ -521,6 +526,61 @@ class CycleCalendarUiTest {
         } finally {
             predictor.close()
         }
+    }
+
+    @Test
+    fun `onboarding and period entry fields open calendar date picker and format friendly dates`() {
+        assertEquals("Nov 10, 2026", CycleCalculator.formatFriendlyDate("2026-11-10"))
+
+        var onboardingDraft by mutableStateOf(OnboardingDraft())
+        composeRule.setContent {
+            CycleCareTheme {
+                OnboardingScreen(
+                    draft = onboardingDraft,
+                    onUpdateDraft = { transform -> onboardingDraft = transform(onboardingDraft) },
+                    onSaveAndContinue = {},
+                    onSkipAll = {},
+                    onBack = {},
+                )
+            }
+        }
+
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("onboarding_lmp_picker_button").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("iso_date_picker_dialog").assertIsDisplayed()
+        composeRule.onNodeWithTag("date_picker_confirm_button").performClick()
+        composeRule.waitForIdle()
+        assertTrue(CycleCalculator.isValidIsoDate(onboardingDraft.lastPeriodStartDate))
+    }
+
+    @Test
+    fun `period entry screen opens calendar picker for start and end dates`() {
+        var periodDraft by mutableStateOf(
+            PeriodDraft(startDate = "2026-11-10", endDate = "2026-11-14", isOngoing = false),
+        )
+        composeRule.setContent {
+            CycleCareTheme {
+                PeriodEntryScreen(
+                    draft = periodDraft,
+                    periods = emptyList(),
+                    onUpdateDraft = { transform -> periodDraft = transform(periodDraft) },
+                    onSavePeriod = {},
+                    onEditExisting = {},
+                    onDeletePeriod = {},
+                    onBack = {},
+                )
+            }
+        }
+
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("period_start_date_input").assertTextContains("Nov 10, 2026", substring = true)
+        composeRule.onNodeWithTag("period_start_date_picker_button").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("iso_date_picker_dialog").assertIsDisplayed()
+        composeRule.onNodeWithTag("date_picker_confirm_button").performClick()
+        composeRule.waitForIdle()
+        assertEquals("2026-11-10", periodDraft.startDate)
     }
 }
 

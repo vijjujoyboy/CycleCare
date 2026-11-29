@@ -50,12 +50,12 @@ import com.example.domain.CycleCalculator
 import com.example.domain.CycleDurationTrendCalculator
 import com.example.domain.FertileWindowAlertStatus
 import com.example.domain.PredictionConfidence
-import com.example.domain.model.CyclePhase
 import com.example.domain.model.FlowIntensity
 import com.example.domain.model.SymptomCategory
 import com.example.infrastructure.database.PeriodEntryEntity
 import com.example.ui.components.CalmSectionCard
 import com.example.ui.components.CycleCareSubScreenTopBar
+import com.example.ui.components.IsoDatePickerField
 import com.example.ui.components.LocalStorageBanner
 import com.example.ui.components.ResponsiveScreenContainer
 import com.example.ui.components.StatusPillBadge
@@ -132,6 +132,7 @@ fun CalendarScreen(
             LocalStorageBanner()
             Spacer(modifier = Modifier.height(16.dp))
 
+            val extended = CycleCareThemeExtras.colors
             CycleTrackingCalendarComponent(
                 monthModel = monthModel,
                 selectedDay = uiState.selectedCalendarDay,
@@ -161,6 +162,96 @@ fun CalendarScreen(
                 },
                 onOpenFullSymptomSheet = onOpenSymptomSheet,
                 errorMessage = uiState.globalError,
+                selectedDaySummaryContent = {
+                    if (selectedPeriods.isEmpty() &&
+                        selectedSymptoms.isEmpty() &&
+                        selectedCheckIn == null &&
+                        selectedDayModel?.isPredictedPeriod != true &&
+                        selectedDayModel?.isEstimatedFertile != true &&
+                        selectedDayModel?.predictedPhase == null &&
+                        selectedDayModel?.isPastCycleDay != true
+                    ) {
+                        Text(
+                            text = stringResource(R.string.calendar_no_entries),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    } else {
+                        if (selectedCheckIn != null) {
+                            val moodText = selectedCheckIn.mood?.let { m ->
+                                runCatching { com.example.domain.model.DailyMoodOption.valueOf(m).label }.getOrDefault(m)
+                            }
+                            val energyText = selectedCheckIn.energyLevel?.let { e ->
+                                runCatching { com.example.domain.model.DailyEnergyLevel.valueOf(e).label }.getOrDefault(e)
+                            }
+                            val flowText = runCatching {
+                                com.example.domain.model.DailyFlowLevel.valueOf(selectedCheckIn.flowIntensity)
+                            }.getOrDefault(com.example.domain.model.DailyFlowLevel.NONE)
+                                .takeIf { it != com.example.domain.model.DailyFlowLevel.NONE }
+                                ?.label
+                            val parts = buildList {
+                                moodText?.let { add("Mood: $it") }
+                                energyText?.let { add("Energy: $it") }
+                                flowText?.let { add("Flow: $it") }
+                                if (selectedCheckIn.discomfortLevel > 0) {
+                                    add("Discomfort: ${selectedCheckIn.discomfortLevel}/10")
+                                }
+                            }
+                            if (parts.isNotEmpty()) {
+                                Text(
+                                    text = parts.joinToString(" · "),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.testTag("calendar_selected_checkin_summary"),
+                                )
+                            }
+                        }
+                        if (selectedDayModel?.isPredictedPeriod == true && selectedPeriods.isEmpty()) {
+                            Text(
+                                text = "${stringResource(R.string.calendar_legend_predicted)} (${stringResource(R.string.home_prediction_disclaimer)})",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        if (selectedDayModel?.isEstimatedFertile == true && selectedPeriods.isEmpty()) {
+                            Text(
+                                text = stringResource(R.string.calendar_fertile_day_note),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = extended.wellnessTeal,
+                            )
+                        }
+                        selectedPeriods.forEach { period ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = "Period: ${CycleCalculator.formatFriendlyDate(period.startDate)} → ${period.endDate?.let { CycleCalculator.formatFriendlyDate(it) } ?: "Ongoing"}",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Medium,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                IconButton(
+                                    onClick = { onEditPeriod(period) },
+                                    modifier = Modifier.minimumInteractiveComponentSize(),
+                                ) {
+                                    Icon(Icons.Outlined.Edit, contentDescription = "Edit period")
+                                }
+                            }
+                        }
+                        selectedSymptoms.forEach { sym ->
+                            val label = runCatching { SymptomCategory.valueOf(sym.symptomCode).label }
+                                .getOrDefault(sym.symptomCode)
+                            Text(
+                                text = "Symptom: $label${sym.severity?.let { " ($it/10)" } ?: ""}",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                    }
+                },
+                onOpenDateDetails = onOpenDateDetails,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -176,7 +267,6 @@ fun CalendarScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             val prediction = uiState.cycleSummary.prediction
-            val extended = CycleCareThemeExtras.colors
             CalmSectionCard(modifier = Modifier.testTag("calendar_prediction_card")) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -229,12 +319,19 @@ fun CalendarScreen(
                     prediction.predictedPeriodEarliest != null &&
                     prediction.predictedPeriodLatest != null
                 ) {
+                    val e1 = com.example.domain.CycleCalculator.toEpochDay(prediction.predictedPeriodEarliest)
+                    val e2 = com.example.domain.CycleCalculator.toEpochDay(prediction.predictedPeriodLatest)
+                    val (earlyIso, lateIso) = if (e1 != null && e2 != null && e1 > e2) {
+                        prediction.predictedPeriodLatest to prediction.predictedPeriodEarliest
+                    } else {
+                        prediction.predictedPeriodEarliest to prediction.predictedPeriodLatest
+                    }
                     Text(
                         text = stringResource(
                             R.string.calendar_prediction_period_range,
                             prediction.predictedPeriodStart,
-                            prediction.predictedPeriodEarliest,
-                            prediction.predictedPeriodLatest,
+                            com.example.domain.CycleCalculator.formatFriendlyShortDate(earlyIso),
+                            com.example.domain.CycleCalculator.formatFriendlyShortDate(lateIso),
                         ),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
@@ -324,184 +421,6 @@ fun CalendarScreen(
                     )
                 }
             }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            CalmSectionCard {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(R.string.calendar_selected_date, selectedIso),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    selectedDayModel?.cycleDayNumber?.let { cycleDay ->
-                        Text(
-                            text = stringResource(R.string.calendar_cycle_day_chip, cycleDay),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(8.dp))
-
-                if (selectedPeriods.isEmpty() &&
-                    selectedSymptoms.isEmpty() &&
-                    selectedCheckIn == null &&
-                    selectedDayModel?.isPredictedPeriod != true &&
-                    selectedDayModel?.isEstimatedFertile != true &&
-                    selectedDayModel?.predictedPhase == null &&
-                    selectedDayModel?.isPastCycleDay != true
-                ) {
-                    Text(
-                        text = stringResource(R.string.calendar_no_entries),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                } else {
-                    if (selectedCheckIn != null) {
-                        val moodText = selectedCheckIn.mood?.let { m ->
-                            runCatching { com.example.domain.model.DailyMoodOption.valueOf(m).label }.getOrDefault(m)
-                        }
-                        val flowText = runCatching {
-                            com.example.domain.model.DailyFlowLevel.valueOf(selectedCheckIn.flowIntensity)
-                        }.getOrDefault(com.example.domain.model.DailyFlowLevel.NONE)
-                            .takeIf { it != com.example.domain.model.DailyFlowLevel.NONE }
-                            ?.label
-                        val parts = buildList {
-                            moodText?.let { add("Mood: $it") }
-                            flowText?.let { add("Flow: $it") }
-                            if (selectedCheckIn.discomfortLevel > 0) {
-                                add("Discomfort: ${selectedCheckIn.discomfortLevel}/10")
-                            }
-                        }
-                        if (parts.isNotEmpty()) {
-                            Text(
-                                text = parts.joinToString(" · "),
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.testTag("calendar_selected_checkin_summary"),
-                            )
-                            Spacer(modifier = Modifier.height(6.dp))
-                        }
-                    }
-                    if (selectedDayModel?.isPredictedPeriod == true && selectedPeriods.isEmpty()) {
-                        Text(
-                            text = "${stringResource(R.string.calendar_legend_predicted)} (${stringResource(R.string.home_prediction_disclaimer)})",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                    }
-                    if (selectedDayModel?.isEstimatedFertile == true && selectedPeriods.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.calendar_fertile_day_note),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = extended.wellnessTeal,
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                    }
-                    if (selectedDayModel?.predictedPhase != null && selectedPeriods.isEmpty()) {
-                        val phase = selectedDayModel.predictedPhase
-                        val (phaseBg, phaseFg) = when (phase) {
-                            CyclePhase.MENSTRUAL -> extended.periodContainer to extended.onPeriodContainer
-                            CyclePhase.FOLLICULAR -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
-                            CyclePhase.OVULATORY -> extended.wellnessContainer to extended.onWellnessContainer
-                            CyclePhase.LUTEAL -> extended.lavenderCard to extended.onLavenderCard
-                            CyclePhase.GENERAL -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
-                        }
-                        StatusPillBadge(
-                            text = stringResource(R.string.calendar_predicted_phase_label, phase.label),
-                            containerColor = phaseBg,
-                            contentColor = phaseFg,
-                            icon = null,
-                            modifier = Modifier.testTag("calendar_selected_phase_detail"),
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                    }
-                    if (selectedDayModel?.isPastCycleDay == true &&
-                        selectedDayModel.cycleDayNumber != null &&
-                        selectedPeriods.isEmpty() &&
-                        selectedSymptoms.isEmpty() &&
-                        selectedCheckIn == null
-                    ) {
-                        Text(
-                            text = stringResource(R.string.calendar_past_cycle_badge, selectedDayModel.cycleDayNumber),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.testTag("calendar_selected_past_cycle_detail"),
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                    }
-                    selectedPeriods.forEach { period ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = "Period: ${period.startDate} → ${period.endDate ?: "Ongoing"}",
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Medium,
-                            )
-                            IconButton(
-                                onClick = { onEditPeriod(period) },
-                                modifier = Modifier.minimumInteractiveComponentSize(),
-                            ) {
-                                Icon(Icons.Outlined.Edit, contentDescription = "Edit period")
-                            }
-                        }
-                    }
-                    selectedSymptoms.forEach { sym ->
-                        val label = runCatching { SymptomCategory.valueOf(sym.symptomCode).label }
-                            .getOrDefault(sym.symptomCode)
-                        Text(
-                            text = "Symptom: $label${sym.severity?.let { " ($it/10)" } ?: ""}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(vertical = 2.dp),
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(14.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Button(
-                        onClick = { onAddPeriodForSelectedDate(selectedIso) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(48.dp)
-                            .testTag("calendar_add_period_button"),
-                    ) {
-                        Text(stringResource(R.string.calendar_add_entry))
-                    }
-                    FilledTonalButton(
-                        onClick = { onOpenSymptomSheet(selectedIso) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(48.dp)
-                            .testTag("calendar_log_symptoms_button"),
-                    ) {
-                        Text(stringResource(R.string.home_action_log_symptoms))
-                    }
-                }
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedButton(
-                    onClick = onOpenDateDetails,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .testTag("calendar_date_details_button"),
-                ) {
-                    Text(stringResource(R.string.calendar_view_details))
-                }
-            }
         }
     }
 }
@@ -535,13 +454,15 @@ fun PeriodEntryScreen(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     CalmSectionCard {
-                        OutlinedTextField(
+                        IsoDatePickerField(
                             value = draft.startDate,
-                            onValueChange = { valStr -> onUpdateDraft { it.copy(startDate = valStr) } },
-                            label = { Text(stringResource(R.string.period_start_date)) },
-                            placeholder = { Text("YYYY-MM-DD") },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth().testTag("period_start_date_input"),
+                            onDateSelected = { pickedIso ->
+                                onUpdateDraft { it.copy(startDate = pickedIso) }
+                            },
+                            label = stringResource(R.string.period_start_date),
+                            maxDateIso = CycleCalculator.todayIsoLocal(),
+                            fieldTestTag = "period_start_date_input",
+                            pickerButtonTestTag = "period_start_date_picker_button",
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         Row(
@@ -561,13 +482,15 @@ fun PeriodEntryScreen(
                         }
                         if (!draft.isOngoing) {
                             Spacer(modifier = Modifier.height(12.dp))
-                            OutlinedTextField(
+                            IsoDatePickerField(
                                 value = draft.endDate,
-                                onValueChange = { valStr -> onUpdateDraft { it.copy(endDate = valStr) } },
-                                label = { Text(stringResource(R.string.period_end_date)) },
-                                placeholder = { Text("YYYY-MM-DD") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth().testTag("period_end_date_input"),
+                                onDateSelected = { pickedIso ->
+                                    onUpdateDraft { it.copy(endDate = pickedIso) }
+                                },
+                                label = stringResource(R.string.period_end_date),
+                                maxDateIso = CycleCalculator.todayIsoLocal(),
+                                fieldTestTag = "period_end_date_input",
+                                pickerButtonTestTag = "period_end_date_picker_button",
                             )
                         }
 

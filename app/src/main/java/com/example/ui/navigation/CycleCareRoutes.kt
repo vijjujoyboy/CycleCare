@@ -23,6 +23,8 @@ object CycleCareRoutes {
     const val ROUTE_IMPORT_BACKUP = "import_backup"
     const val ROUTE_DELETE_ALL = "delete_all"
     const val ROUTE_PRIVACY_SAFETY = "privacy_safety"
+    const val ROUTE_PRIVACY_POLICY = "privacy_policy"
+    const val ROUTE_TERMS_LEGAL = "terms_legal"
 
     // V2, V3 & V4 routes
     const val ROUTE_FERTILITY_OBSERVATIONS = "fertility_observations"

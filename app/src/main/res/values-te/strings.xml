@@ -703,4 +703,12 @@
     <string name="calendar_tflite_phases_badge">TFLite దశల హైలైట్</string>
     <string name="calendar_predicted_phase_label">TFLite అంచనా: %1$s</string>
     <string name="calendar_past_cycle_badge">గత సైకిల్ · రోజు %1$d</string>
+
+    <!-- Calendar Date Picker & Simplified Calendar UI -->
+    <string name="date_picker_choose_hint">క్యాలెండర్‌లో తేదీని ఎంచుకోవడానికి ట్యాప్ చేయండి</string>
+    <string name="date_picker_confirm">ఎంచుకోండి</string>
+    <string name="date_picker_cancel">రద్దు</string>
+    <string name="date_picker_cd_open">క్యాలెండర్‌లో తేదీని ఎంచుకోండి</string>
+    <string name="calendar_quick_update_label">ఈ తేదీకి త్వరిత లాగ్</string>
+    <string name="calendar_phase_legend_title">దశలు:</string>
 </resources>

@@ -37,6 +37,12 @@ data class CycleCareExtendedColors(
     val onSafetyContainer: Color,
     val lavenderCard: Color,
     val onLavenderCard: Color,
+    val follicularAccent: Color = PlumFollicularAccent,
+    val follicularContainer: Color = PlumFollicularTint,
+    val onFollicularContainer: Color = OnPlumFollicularTint,
+    val lutealAccent: Color = DeepPlum,
+    val lutealContainer: Color = lavenderCard,
+    val onLutealContainer: Color = onLavenderCard,
 )
 
 enum class ThemeAppearance {
@@ -111,6 +117,12 @@ private val BaseLightExtendedColors = CycleCareExtendedColors(
     onSafetyContainer = OnAmberSafety,
     lavenderCard = SoftLavender,
     onLavenderCard = OnLavenderContainer,
+    follicularAccent = PlumFollicularAccent,
+    follicularContainer = PlumFollicularTint,
+    onFollicularContainer = OnPlumFollicularTint,
+    lutealAccent = MutedBerry,
+    lutealContainer = SoftLavender,
+    onLutealContainer = OnLavenderContainer,
 )
 
 private val BaseDarkExtendedColors = CycleCareExtendedColors(
@@ -125,6 +137,12 @@ private val BaseDarkExtendedColors = CycleCareExtendedColors(
     onSafetyContainer = DarkOnSurface,
     lavenderCard = DarkLavenderContainer,
     onLavenderCard = DarkOnSurface,
+    follicularAccent = DarkFollicularAccent,
+    follicularContainer = DarkFollicularTint,
+    onFollicularContainer = DarkOnSurface,
+    lutealAccent = DarkPlumPrimary,
+    lutealContainer = DarkLavenderContainer,
+    onLutealContainer = DarkOnSurface,
 )
 
 val LocalCycleCareColors = staticCompositionLocalOf { BaseLightExtendedColors }
@@ -409,20 +427,65 @@ private fun extendedColorsFor(palette: ThemePalette, isDark: Boolean): CycleCare
         return when (palette) {
             ThemePalette.PLUM_IVORY -> BaseLightExtendedColors
             ThemePalette.BLUSH_PINK -> BaseLightExtendedColors.copy(
+                periodMarker = RosePeriodMarker,
+                periodContainer = RosePeriodTint,
+                onPeriodContainer = OnRosePeriodTint,
                 lavenderCard = RoseCardTint,
                 onLavenderCard = OnRoseContainer,
+                follicularAccent = RoseFollicularAccent,
+                follicularContainer = RoseFollicularTint,
+                onFollicularContainer = OnRoseFollicularTint,
+                lutealAccent = RoseLutealAccent,
+                lutealContainer = RoseCardTint,
+                onLutealContainer = OnRoseContainer,
             )
             ThemePalette.SAGE_GREEN -> BaseLightExtendedColors.copy(
+                periodMarker = SagePeriodMarker,
+                periodContainer = SagePeriodTint,
+                onPeriodContainer = OnSagePeriodTint,
+                wellnessTeal = SageOvulatoryAccent,
+                wellnessContainer = SageOvulatoryTint,
+                onWellnessContainer = OnSageOvulatoryTint,
                 lavenderCard = SageCardTint,
                 onLavenderCard = OnSageContainer,
+                follicularAccent = SageFollicularAccent,
+                follicularContainer = SageFollicularTint,
+                onFollicularContainer = OnSageFollicularTint,
+                lutealAccent = SageLutealAccent,
+                lutealContainer = SageCardTint,
+                onLutealContainer = OnSageContainer,
             )
             ThemePalette.OCEAN_SKY -> BaseLightExtendedColors.copy(
+                periodMarker = SkyPeriodMarker,
+                periodContainer = SkyPeriodTint,
+                onPeriodContainer = OnSkyPeriodTint,
+                wellnessTeal = SkyOvulatoryAccent,
+                wellnessContainer = SkyOvulatoryTint,
+                onWellnessContainer = OnSkyOvulatoryTint,
                 lavenderCard = SkyCardTint,
                 onLavenderCard = OnSkyContainer,
+                follicularAccent = SkyFollicularAccent,
+                follicularContainer = SkyFollicularTint,
+                onFollicularContainer = OnSkyFollicularTint,
+                lutealAccent = SkyLutealAccent,
+                lutealContainer = SkyCardTint,
+                onLutealContainer = OnSkyContainer,
             )
             ThemePalette.PEACH_SUNSET -> BaseLightExtendedColors.copy(
+                periodMarker = PeachPeriodMarker,
+                periodContainer = PeachPeriodTint,
+                onPeriodContainer = OnPeachPeriodTint,
+                wellnessTeal = PeachOvulatoryAccent,
+                wellnessContainer = PeachOvulatoryTint,
+                onWellnessContainer = OnPeachOvulatoryTint,
                 lavenderCard = PeachCardTint,
                 onLavenderCard = OnPeachContainer,
+                follicularAccent = PeachFollicularAccent,
+                follicularContainer = PeachFollicularTint,
+                onFollicularContainer = OnPeachFollicularTint,
+                lutealAccent = PeachLutealAccent,
+                lutealContainer = PeachCardTint,
+                onLutealContainer = OnPeachContainer,
             )
         }
     }
@@ -431,18 +494,42 @@ private fun extendedColorsFor(palette: ThemePalette, isDark: Boolean): CycleCare
         ThemePalette.BLUSH_PINK -> BaseDarkExtendedColors.copy(
             lavenderCard = DarkRoseCardTint,
             onLavenderCard = DarkOnSurface,
+            follicularAccent = DarkRoseFollicularAccent,
+            follicularContainer = DarkRoseFollicularTint,
+            onFollicularContainer = DarkOnSurface,
+            lutealAccent = DarkRosePrimary,
+            lutealContainer = DarkRoseCardTint,
+            onLutealContainer = DarkOnSurface,
         )
         ThemePalette.SAGE_GREEN -> BaseDarkExtendedColors.copy(
             lavenderCard = DarkSageCardTint,
             onLavenderCard = DarkOnSurface,
+            follicularAccent = DarkFollicularAccent,
+            follicularContainer = DarkFollicularTint,
+            onFollicularContainer = DarkOnSurface,
+            lutealAccent = DarkSagePrimary,
+            lutealContainer = DarkSageCardTint,
+            onLutealContainer = DarkOnSurface,
         )
         ThemePalette.OCEAN_SKY -> BaseDarkExtendedColors.copy(
             lavenderCard = DarkSkyCardTint,
             onLavenderCard = DarkOnSurface,
+            follicularAccent = DarkSkyFollicularAccent,
+            follicularContainer = DarkSkyFollicularTint,
+            onFollicularContainer = DarkOnSurface,
+            lutealAccent = DarkSkyPrimary,
+            lutealContainer = DarkSkyCardTint,
+            onLutealContainer = DarkOnSurface,
         )
         ThemePalette.PEACH_SUNSET -> BaseDarkExtendedColors.copy(
             lavenderCard = DarkPeachCardTint,
             onLavenderCard = DarkOnSurface,
+            follicularAccent = DarkPeachFollicularAccent,
+            follicularContainer = DarkPeachFollicularTint,
+            onFollicularContainer = DarkOnSurface,
+            lutealAccent = DarkPeachPrimary,
+            lutealContainer = DarkPeachCardTint,
+            onLutealContainer = DarkOnSurface,
         )
     }
 }

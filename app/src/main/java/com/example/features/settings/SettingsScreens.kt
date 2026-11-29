@@ -32,25 +32,37 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.HealthAndSafety
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Medication
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.NotificationsNone
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.UploadFile
+import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -70,6 +82,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -80,6 +93,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -97,6 +112,7 @@ import com.example.domain.model.CycleRegularity
 import com.example.domain.model.ProfileAvatarIcon
 import com.example.domain.model.ReminderType
 import com.example.infrastructure.notifications.CycleCareNotificationHelper
+import com.example.infrastructure.repositories.CycleCareRepository
 import com.example.infrastructure.security.AppLockManager
 import com.example.ui.components.CalmSectionCard
 import com.example.ui.components.CycleCareSubScreenTopBar
@@ -120,6 +136,7 @@ fun MyHealthScreen(
     onClearProfilePhoto: () -> Unit = {},
     onSelectLanguage: (AppLanguage) -> Unit,
     onSelectRegularity: (CycleRegularity) -> Unit = {},
+    onUpdateDisplayName: (String) -> Unit = {},
     onToggleAiInsightsEnabled: (Boolean) -> Unit = {},
     onOpenOnboarding: () -> Unit,
     onOpenReminders: () -> Unit,
@@ -127,6 +144,8 @@ fun MyHealthScreen(
     onOpenImport: () -> Unit,
     onOpenDeleteAll: () -> Unit,
     onOpenPrivacySafety: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit = {},
+    onOpenTermsAndLegal: () -> Unit = {},
     onOpenConnectedHealth: () -> Unit = {},
     onHideInRecentsChanged: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier,
@@ -254,6 +273,93 @@ fun MyHealthScreen(
                             },
                             label = { Text(icon.label) },
                             modifier = Modifier.testTag("profile_icon_${icon.name.lowercase()}"),
+                        )
+                    }
+                }
+
+                HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
+
+                var displayNameDraft by rememberSaveable(uiState.displayName) {
+                    mutableStateOf(uiState.displayName)
+                }
+                var nameFeedbackMessage by remember { mutableStateOf<String?>(null) }
+                val normalizedDraft = CycleCareRepository.normalizeDisplayName(displayNameDraft)
+                val savedMsg = stringResource(R.string.settings_profile_name_saved)
+                val clearedMsg = stringResource(R.string.settings_profile_name_cleared)
+
+                Text(
+                    text = stringResource(R.string.settings_profile_name_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = stringResource(R.string.settings_profile_name_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                OutlinedTextField(
+                    value = displayNameDraft,
+                    onValueChange = { raw ->
+                        if (raw.length <= CycleCareRepository.MAX_DISPLAY_NAME_LENGTH) {
+                            displayNameDraft = raw
+                            nameFeedbackMessage = null
+                        }
+                    },
+                    label = { Text(stringResource(R.string.settings_profile_name_label)) },
+                    placeholder = { Text(stringResource(R.string.settings_profile_name_placeholder)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.Words,
+                        imeAction = ImeAction.Done,
+                    ),
+                    trailingIcon = {
+                        if (displayNameDraft.isNotEmpty()) {
+                            IconButton(
+                                onClick = {
+                                    displayNameDraft = ""
+                                    onUpdateDisplayName("")
+                                    nameFeedbackMessage = clearedMsg
+                                },
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("profile_clear_name_button"),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Close,
+                                    contentDescription = stringResource(R.string.cd_clear_display_name),
+                                )
+                            }
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("profile_display_name_input"),
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    FilledTonalButton(
+                        onClick = {
+                            onUpdateDisplayName(normalizedDraft)
+                            displayNameDraft = normalizedDraft
+                            nameFeedbackMessage = if (normalizedDraft.isEmpty()) clearedMsg else savedMsg
+                        },
+                        enabled = normalizedDraft != uiState.displayName,
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("profile_save_name_button"),
+                    ) {
+                        Text(stringResource(R.string.settings_profile_name_save))
+                    }
+                    if (!nameFeedbackMessage.isNullOrBlank()) {
+                        Text(
+                            text = nameFeedbackMessage!!,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.testTag("profile_name_saved_status"),
                         )
                     }
                 }
@@ -501,6 +607,20 @@ fun MyHealthScreen(
                     modifier = Modifier.testTag("settings_privacy_safety_row"),
                 )
                 SettingsRowItem(
+                    title = stringResource(R.string.settings_privacy_policy),
+                    subtitle = stringResource(R.string.settings_privacy_policy_sub),
+                    icon = Icons.Outlined.VerifiedUser,
+                    onClick = onOpenPrivacyPolicy,
+                    modifier = Modifier.testTag("settings_privacy_policy_row"),
+                )
+                SettingsRowItem(
+                    title = stringResource(R.string.settings_terms_legal),
+                    subtitle = stringResource(R.string.settings_terms_legal_sub),
+                    icon = Icons.Outlined.Gavel,
+                    onClick = onOpenTermsAndLegal,
+                    modifier = Modifier.testTag("settings_terms_legal_row"),
+                )
+                SettingsRowItem(
                     title = stringResource(R.string.settings_delete_all),
                     subtitle = stringResource(R.string.delete_warning),
                     icon = Icons.Outlined.DeleteForever,
@@ -509,6 +629,10 @@ fun MyHealthScreen(
                     modifier = Modifier.testTag("settings_delete_all_row"),
                 )
             }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            AboutAndContactCard()
         }
     }
 }
@@ -1973,6 +2097,7 @@ fun DeleteAllScreen(
 @Composable
 fun PrivacySafetyScreen(
     onBack: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -2048,7 +2173,172 @@ fun PrivacySafetyScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                    Spacer(modifier = Modifier.height(14.dp))
+                    OutlinedButton(
+                        onClick = onOpenPrivacyPolicy,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .minimumInteractiveComponentSize()
+                            .testTag("privacy_safety_open_policy_button"),
+                        shape = MaterialTheme.shapes.medium,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.VerifiedUser,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(text = stringResource(R.string.privacy_safety_open_policy))
+                    }
+                    Spacer(modifier = Modifier.height(14.dp))
+                    AboutAndContactCard()
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun AboutAndContactCard(
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val extended = CycleCareThemeExtras.colors
+    val email = stringResource(R.string.about_contact_email)
+    val emailSubject = stringResource(R.string.about_contact_email_subject)
+    val copiedFallback = stringResource(R.string.about_contact_copied_fallback, email)
+
+    CalmSectionCard(
+        modifier = modifier.testTag("settings_about_card"),
+    ) {
+        Text(
+            text = stringResource(R.string.about_section_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        Surface(
+            shape = MaterialTheme.shapes.medium,
+            color = extended.wellnessContainer.copy(alpha = 0.72f),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Row(
+                modifier = Modifier.padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.FavoriteBorder,
+                    contentDescription = null,
+                    tint = extended.wellnessTeal,
+                    modifier = Modifier.size(20.dp),
+                )
+                Column {
+                    Text(
+                        text = stringResource(R.string.about_free_no_ads_title),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = extended.onWellnessContainer,
+                    )
+                    Text(
+                        text = stringResource(R.string.about_free_no_ads_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = extended.onWellnessContainer,
+                    )
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Person,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(18.dp),
+            )
+            Text(
+                text = stringResource(
+                    R.string.about_developer_label,
+                    stringResource(R.string.about_developer_name),
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.testTag("settings_developer_text"),
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = stringResource(R.string.about_contact_subtitle),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        OutlinedButton(
+            onClick = {
+                val mailIntent = Intent(Intent.ACTION_SENDTO).apply {
+                    data = Uri.parse("mailto:$email?subject=${Uri.encode(emailSubject)}")
+                }
+                val launched = runCatching { context.startActivity(mailIntent) }.isSuccess
+                if (!launched) {
+                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                    clipboard?.setPrimaryClip(ClipData.newPlainText("CycleCare Contact Email", email))
+                    Toast.makeText(context, copiedFallback, Toast.LENGTH_SHORT).show()
+                }
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .minimumInteractiveComponentSize()
+                .testTag("settings_contact_email_button"),
+            shape = MaterialTheme.shapes.medium,
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Email,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = email,
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
+        val publicPolicyUrl = stringResource(R.string.public_privacy_policy_url).trim()
+        if (publicPolicyUrl.startsWith("https://")) {
+            val policyCopiedFallback = stringResource(
+                R.string.about_public_privacy_policy_copied_fallback,
+                publicPolicyUrl,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = {
+                    val viewIntent = Intent(Intent.ACTION_VIEW, Uri.parse(publicPolicyUrl))
+                    val launched = runCatching { context.startActivity(viewIntent) }.isSuccess
+                    if (!launched) {
+                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                        clipboard?.setPrimaryClip(ClipData.newPlainText("CycleCare Privacy Policy URL", publicPolicyUrl))
+                        Toast.makeText(context, policyCopiedFallback, Toast.LENGTH_SHORT).show()
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .minimumInteractiveComponentSize()
+                    .testTag("settings_public_privacy_policy_button"),
+                shape = MaterialTheme.shapes.medium,
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Public,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.about_public_privacy_policy_cta),
+                    style = MaterialTheme.typography.labelLarge,
+                )
             }
         }
     }

@@ -220,6 +220,8 @@ private data class DraftState(
 data class CycleCareUiState(
     val isLoading: Boolean = true,
     val hasCompletedWelcome: Boolean = false,
+    val hasAcceptedTerms: Boolean = false,
+    val displayName: String = "",
     val hasCompletedOnboarding: Boolean = false,
     val themeAppearance: ThemeAppearance = ThemeAppearance.SYSTEM,
     val themePalette: ThemePalette = ThemePalette.PLUM_IVORY,
@@ -512,6 +514,8 @@ class CycleCareViewModel(
         CycleCareUiState(
             isLoading = false,
             hasCompletedWelcome = profile?.welcomeCompleted == true,
+            hasAcceptedTerms = profile?.termsAccepted == true,
+            displayName = profile?.displayName.orEmpty().trim(),
             hasCompletedOnboarding = profile?.onboardingCompleted == true,
             themeAppearance = appearance,
             themePalette = palette,
@@ -625,11 +629,14 @@ class CycleCareViewModel(
         return String.format(Locale.US, "%04d-%02d-%02d", d.calendarYear, d.calendarMonth, d.selectedCalendarDay)
     }
 
-    fun completeWelcome(skipToDashboard: Boolean = false) {
+    fun completeWelcome(
+        skipToDashboard: Boolean = false,
+        displayName: String = uiState.value.displayName,
+    ) {
         viewModelScope.launch {
             val current = uiState.value
-            repository.saveProfilePreferences(
-                welcomeCompleted = true,
+            repository.saveWelcomeConsentAndName(
+                displayName = displayName,
                 onboardingCompleted = skipToDashboard || current.hasCompletedOnboarding,
                 preferredLanguage = current.preferredLanguage,
                 typicalCycleLengthDays = current.onboardingDraft.cycleLengthDays.toIntOrNull(),
@@ -637,6 +644,12 @@ class CycleCareViewModel(
                 regularity = current.onboardingDraft.regularity,
                 themeAppearance = current.themeAppearance,
             )
+        }
+    }
+
+    fun updateDisplayName(rawName: String) {
+        viewModelScope.launch {
+            repository.updateDisplayName(rawName)
         }
     }
 
@@ -657,11 +670,21 @@ class CycleCareViewModel(
                 regularity = if (skipped) CycleRegularity.NOT_SURE else draft.regularity,
                 themeAppearance = currentTheme,
             )
-            if (!skipped && CycleCalculator.isValidIsoDate(draft.lastPeriodStartDate.trim())) {
+            val onboardingStart = draft.lastPeriodStartDate.trim()
+            if (!skipped && CycleCalculator.isValidIsoDate(onboardingStart)) {
+                val todayIso = CycleCalculator.todayIsoLocal()
+                val daysSinceStart = CycleCalculator.daysBetween(onboardingStart, todayIso)
+                val typicalDur = draft.periodDurationDays.toIntOrNull()?.coerceIn(2, 10) ?: 5
+                val isCompletedPastPeriod = daysSinceStart != null && daysSinceStart >= typicalDur
+                val estimatedEnd = if (isCompletedPastPeriod) {
+                    CycleCalculator.addDays(onboardingStart, typicalDur - 1)
+                } else {
+                    null
+                }
                 repository.createOrUpdatePeriodEntry(
-                    startDate = draft.lastPeriodStartDate.trim(),
-                    endDate = null,
-                    isOngoing = false,
+                    startDate = onboardingStart,
+                    endDate = estimatedEnd,
+                    isOngoing = !isCompletedPastPeriod,
                     initialFlow = FlowIntensity.MEDIUM,
                     notes = null,
                 )

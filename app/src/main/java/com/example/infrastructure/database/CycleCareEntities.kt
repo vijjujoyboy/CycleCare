@@ -27,6 +27,9 @@ data class AppProfileEntity(
     val trackingMode: String = "STANDARD",
     val pregnancyLmpDate: String? = null,
     val pregnancyDueDate: String? = null,
+    val displayName: String = "",
+    val termsAccepted: Boolean = false,
+    val termsAcceptedAt: Long? = null,
 )
 
 @Entity(

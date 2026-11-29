@@ -46,6 +46,7 @@ import com.example.domain.model.LhTestResult
 import com.example.infrastructure.database.FertilityObservationEntity
 import com.example.ui.components.CalmSectionCard
 import com.example.ui.components.CycleCareSubScreenTopBar
+import com.example.ui.components.IsoDatePickerField
 import com.example.ui.components.ResponsiveScreenContainer
 import com.example.ui.components.SafetyEscalationBanner
 import com.example.ui.components.SectionHeader
@@ -97,17 +98,16 @@ fun FertilityObservationsScreen(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     CalmSectionCard {
-                        OutlinedTextField(
+                        IsoDatePickerField(
                             value = dateInput,
-                            onValueChange = {
+                            onDateSelected = {
                                 dateInput = it
                                 localValidationError = null
                             },
-                            label = { Text(stringResource(R.string.fertility_date_label)) },
-                            singleLine = true,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("fertility_date_input"),
+                            label = stringResource(R.string.fertility_date_label),
+                            maxDateIso = CycleCalculator.todayIsoLocal(),
+                            fieldTestTag = "fertility_date_input",
+                            pickerButtonTestTag = "fertility_date_picker_button",
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         OutlinedTextField(

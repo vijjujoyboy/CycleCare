@@ -1,8 +1,6 @@
 package com.example.features.home
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,21 +13,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.Healing
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Medication
-import androidx.compose.material.icons.outlined.Mood
 import androidx.compose.material.icons.outlined.NotificationsActive
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.WaterDrop
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -39,12 +29,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.application.CycleCareUiState
@@ -55,8 +46,6 @@ import com.example.domain.model.DailyHabitCounterType
 import com.example.domain.model.SymptomCategory
 import com.example.features.insights.HomePatternAlertBanner
 import com.example.ui.components.CalmSectionCard
-import com.example.ui.components.CycleDayCircularProgressIndicator
-import com.example.ui.components.LocalStorageBanner
 import com.example.ui.components.ProfileAvatar
 import com.example.ui.components.ResponsiveScreenContainer
 import com.example.ui.components.SectionHeader
@@ -85,19 +74,24 @@ fun HomeScreen(
     onOpenPhaseJournal: () -> Unit = {},
     onOpenLifeStageCare: () -> Unit = {},
     onAcknowledgePatternAlert: (ruleId: String, fingerprint: String) -> Unit = { _, _ -> },
+    onQuickToggleTodaySymptom: (SymptomCategory) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val extended = CycleCareThemeExtras.colors
     val themeState = CycleCareThemeExtras.themeState
     val summary = uiState.cycleSummary
+    val todayIso = remember(uiState.todayHabitLog.date) {
+        uiState.todayHabitLog.date.ifBlank { CycleCalculator.todayIsoLocal() }
+    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(vertical = 20.dp),
+            .padding(vertical = 18.dp),
     ) {
         ResponsiveScreenContainer {
+            // Compact, friendly Header with Avatar, Privacy Pill, 1-Tap Calendar & Theme Toggle
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -116,35 +110,64 @@ fun HomeScreen(
                         modifier = Modifier.testTag("home_profile_avatar"),
                     )
                     Column {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.app_name),
+                                style = MaterialTheme.typography.headlineMedium,
+                                color = MaterialTheme.colorScheme.onBackground,
+                            )
+                            StatusPillBadge(
+                                text = stringResource(R.string.home_on_device_pill),
+                                containerColor = extended.lavenderCard,
+                                contentColor = extended.onLavenderCard,
+                                icon = Icons.Outlined.Lock,
+                            )
+                        }
+                        val greetingText = if (uiState.displayName.isNotBlank()) {
+                            stringResource(R.string.home_greeting_named, uiState.displayName)
+                        } else {
+                            stringResource(R.string.home_greeting)
+                        }
                         Text(
-                            text = stringResource(R.string.app_name),
-                            style = MaterialTheme.typography.headlineMedium,
-                            color = MaterialTheme.colorScheme.onBackground,
-                        )
-                        Text(
-                            text = stringResource(R.string.home_greeting),
-                            style = MaterialTheme.typography.bodyLarge,
+                            text = greetingText,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.testTag("home_greeting_text"),
                         )
                     }
                 }
-                IconButton(
-                    onClick = themeState.onToggleDarkMode,
-                    modifier = Modifier
-                        .minimumInteractiveComponentSize()
-                        .testTag("home_dark_mode_toggle"),
-                ) {
-                    Icon(
-                        imageVector = if (themeState.isDark) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
-                        contentDescription = stringResource(R.string.cd_toggle_dark_mode),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(
+                        onClick = onOpenCalendar,
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("home_header_calendar_button"),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.CalendarMonth,
+                            contentDescription = stringResource(R.string.nav_calendar),
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    IconButton(
+                        onClick = themeState.onToggleDarkMode,
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("home_dark_mode_toggle"),
+                    ) {
+                        Icon(
+                            imageVector = if (themeState.isDark) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
+                            contentDescription = stringResource(R.string.cd_toggle_dark_mode),
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                 }
             }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            LocalStorageBanner()
 
             if (uiState.trackingMode != CycleTrackingMode.STANDARD) {
                 Spacer(modifier = Modifier.height(12.dp))
@@ -155,7 +178,7 @@ fun HomeScreen(
             }
 
             if (uiState.activePatternAlerts.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(12.dp))
                 HomePatternAlertBanner(
                     alerts = uiState.activePatternAlerts,
                     onReviewGuidance = onOpenInsights,
@@ -163,333 +186,59 @@ fun HomeScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
-            // Cycle summary & predictive countdown hero card backed by live Room records
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("home_countdown_card"),
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.primaryContainer,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    val cycleDay = summary.currentCycleDay
-                    if (uiState.periods.isEmpty() || cycleDay == null) {
-                        Text(
-                            text = stringResource(R.string.home_empty_title),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = stringResource(R.string.home_empty_subtitle),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Surface(
-                            shape = MaterialTheme.shapes.medium,
-                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("home_countdown_empty_state"),
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(12.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Timer,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                )
-                                Text(
-                                    text = stringResource(R.string.home_countdown_empty),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-                            }
-                        }
-                    } else {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.home_cycle_day, cycleDay),
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = summary.estimatedPhaseLabel ?: "",
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                )
-                            }
-                            Column(
-                                horizontalAlignment = Alignment.End,
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                StatusPillBadge(
-                                    text = summary.prediction.confidence.label,
-                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
-                                    contentColor = MaterialTheme.colorScheme.primary,
-                                    icon = null,
-                                )
-                                if (summary.prediction.mlBacked) {
-                                    StatusPillBadge(
-                                        text = stringResource(R.string.home_tflite_badge),
-                                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                                        icon = null,
-                                        modifier = Modifier.testTag("home_tflite_badge"),
-                                    )
-                                }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(16.dp))
-                        HorizontalDivider(color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.14f))
-                        Spacer(modifier = Modifier.height(14.dp))
-
-                        val predictedStart = summary.predictedNextPeriodStart
-                        val daysUntil = summary.daysUntilNextPeriod
-                        val pred = summary.prediction
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Timer,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp),
-                                )
-                                Text(
-                                    text = stringResource(R.string.home_countdown_title),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                            }
-                            pred.predictedCycleLengthDays?.let { estLen ->
-                                Text(
-                                    text = "Day $cycleDay of ~$estLen",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        if (predictedStart != null && daysUntil != null) {
-                            val countdownHeadline = when {
-                                daysUntil <= 0 -> stringResource(R.string.home_countdown_due_today)
-                                daysUntil == 1 -> stringResource(R.string.home_countdown_days_one)
-                                else -> stringResource(R.string.home_countdown_days_many, daysUntil)
-                            }
-                            val countdownSubLabel = if (pred.isDelayedOrOverdue) {
-                                stringResource(R.string.home_countdown_overdue_label)
-                            } else {
-                                stringResource(R.string.home_countdown_until_label)
-                            }
-
-                            val cycleLen = (pred.predictedCycleLengthDays ?: 28).coerceAtLeast(1)
-                            val lastStartIso = summary.lastRecordedPeriodStart
-                            val fertileStartDay = if (lastStartIso != null && pred.fertileWindowStart != null) {
-                                CycleCalculator.daysBetween(lastStartIso, pred.fertileWindowStart)?.plus(1)
-                            } else null
-                            val fertileEndDay = if (lastStartIso != null && pred.fertileWindowEnd != null) {
-                                CycleCalculator.daysBetween(lastStartIso, pred.fertileWindowEnd)?.plus(1)
-                            } else null
-
-                            Surface(
-                                shape = MaterialTheme.shapes.medium,
-                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.86f),
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                BoxWithConstraints(modifier = Modifier.padding(14.dp)) {
-                                    if (maxWidth >= 360.dp) {
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(16.dp),
-                                        ) {
-                                            CycleDayCircularProgressIndicator(
-                                                currentCycleDay = cycleDay,
-                                                predictedCycleLengthDays = cycleLen,
-                                                uncertaintyDays = pred.uncertaintyDays,
-                                                expectedPeriodDurationDays = pred.expectedPeriodDurationDays,
-                                                fertileWindowStartDay = fertileStartDay,
-                                                fertileWindowEndDay = fertileEndDay,
-                                                isDelayedOrOverdue = pred.isDelayedOrOverdue,
-                                                ringSize = 148.dp,
-                                                strokeWidth = 11.dp,
-                                                showWindowLegend = false,
-                                                progressTestTag = "home_countdown_progress",
-                                            )
-                                            Column(
-                                                modifier = Modifier.weight(1f),
-                                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                                            ) {
-                                                Text(
-                                                    text = countdownHeadline,
-                                                    style = MaterialTheme.typography.displaySmall,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.primary,
-                                                    modifier = Modifier.testTag("home_countdown_value"),
-                                                )
-                                                Text(
-                                                    text = countdownSubLabel,
-                                                    style = MaterialTheme.typography.bodySmall,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                )
-                                                Spacer(modifier = Modifier.height(4.dp))
-                                                Text(
-                                                    text = stringResource(R.string.home_countdown_estimated_start, predictedStart),
-                                                    style = MaterialTheme.typography.labelLarge,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    color = MaterialTheme.colorScheme.onSurface,
-                                                    modifier = Modifier.testTag("home_countdown_date"),
-                                                )
-                                            }
-                                        }
-                                    } else {
-                                        Column(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalAlignment = Alignment.CenterHorizontally,
-                                        ) {
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.SpaceBetween,
-                                                verticalAlignment = Alignment.Bottom,
-                                            ) {
-                                                Text(
-                                                    text = countdownHeadline,
-                                                    style = MaterialTheme.typography.displaySmall,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.primary,
-                                                    modifier = Modifier.testTag("home_countdown_value"),
-                                                )
-                                                Text(
-                                                    text = stringResource(R.string.home_countdown_estimated_start, predictedStart),
-                                                    style = MaterialTheme.typography.labelLarge,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    color = MaterialTheme.colorScheme.onSurface,
-                                                    modifier = Modifier.testTag("home_countdown_date"),
-                                                )
-                                            }
-                                            Spacer(modifier = Modifier.height(2.dp))
-                                            Text(
-                                                text = countdownSubLabel,
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.fillMaxWidth(),
-                                            )
-                                            Spacer(modifier = Modifier.height(14.dp))
-                                            CycleDayCircularProgressIndicator(
-                                                currentCycleDay = cycleDay,
-                                                predictedCycleLengthDays = cycleLen,
-                                                uncertaintyDays = pred.uncertaintyDays,
-                                                expectedPeriodDurationDays = pred.expectedPeriodDurationDays,
-                                                fertileWindowStartDay = fertileStartDay,
-                                                fertileWindowEndDay = fertileEndDay,
-                                                isDelayedOrOverdue = pred.isDelayedOrOverdue,
-                                                ringSize = 152.dp,
-                                                strokeWidth = 12.dp,
-                                                showWindowLegend = true,
-                                                progressTestTag = "home_countdown_progress",
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        } else {
-                            Text(
-                                text = stringResource(R.string.insights_not_enough_data),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            )
-                        }
-
-                        if (pred.predictedPeriodEarliest != null && pred.predictedPeriodLatest != null) {
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                text = "Expected range: ${pred.predictedPeriodEarliest} – ${pred.predictedPeriodLatest} · ${pred.regularityProfile.label}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f),
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "${stringResource(R.string.home_prediction_disclaimer)} · ${pred.explanationSummary}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
-                        )
-                    }
-                }
-            }
+            // 1. Hero Current Cycle Status + TFLite Upcoming Predictions Card
+            HeroCycleDashboardCard(
+                uiState = uiState,
+                todayIso = todayIso,
+                onLogSymptoms = onLogSymptoms,
+                onOpenCalendar = onOpenCalendar,
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Primary actions
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Button(
-                    onClick = onLogPeriod,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(52.dp)
-                        .testTag("home_log_period_button"),
-                    shape = MaterialTheme.shapes.medium,
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.WaterDrop,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.size(6.dp))
-                    Text(stringResource(R.string.home_action_log_period))
-                }
-
-                FilledTonalButton(
-                    onClick = onLogSymptoms,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(52.dp)
-                        .testTag("home_log_symptoms_button"),
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Add,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.size(6.dp))
-                    Text(stringResource(R.string.home_action_log_symptoms))
-                }
-            }
+            // 2. Quick-Log Daily Symptoms + 1-Click Feature Dock
+            QuickLogAndFeaturesDock(
+                uiState = uiState,
+                todayIso = todayIso,
+                onLogPeriod = onLogPeriod,
+                onLogSymptoms = onLogSymptoms,
+                onQuickToggleTodaySymptom = onQuickToggleTodaySymptom,
+                onOpenPainRelief = onOpenPainRelief,
+                onOpenCalendar = onOpenCalendar,
+                onOpenPhaseJournal = onOpenPhaseJournal,
+                onOpenInsights = onOpenInsights,
+                onOpenReminders = onOpenReminders,
+                onOpenLifeStageCare = onOpenLifeStageCare,
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Daily Hydration & Quick Habits Tracker Widget
+            // 3. Interactive Theme-Based Color Planner
+            ThemeColorPlannerCard()
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // 4. TFLite Fertility & Ovulation Forecast Alert Card
+            FertileForecastDashboardCard(
+                uiState = uiState,
+                onOpenReminders = onOpenReminders,
+                onEnableFertileWindowAlerts = onEnableFertileWindowAlerts,
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // 5. Monthly Trends Summary
+            MonthlyTrendsDashboardCard(
+                trends = uiState.monthlyTrends,
+                onOpenInsights = onOpenInsights,
+                onLogSymptoms = onLogSymptoms,
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // 6. Hydration & Daily Habits Trackers
             HydrationTrackerWidgetCard(
                 habitLog = uiState.todayHabitLog,
                 onAdjustHydrationMl = onAdjustHydrationMl,
@@ -503,7 +252,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Period-friendly habits (walking steps, running, stretch, tea, meals & junk/trigger check-in)
             PeriodFriendlyHabitsCard(
                 habitLog = uiState.todayHabitLog,
                 onAdjustSteps = onAdjustSteps,
@@ -515,16 +263,7 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Monthly trends dashboard card aggregating Room cycle, symptom, and check-in history
-            MonthlyTrendsDashboardCard(
-                trends = uiState.monthlyTrends,
-                onOpenInsights = onOpenInsights,
-                onLogSymptoms = onLogSymptoms,
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Medication & supplement daily alerts summary card
+            // 7. Medication & Supplement Alerts Summary
             val activeMeds = uiState.reminders.scheduledMedicationReminders
             CalmSectionCard(
                 modifier = Modifier.testTag("home_medication_reminders_card"),
@@ -582,7 +321,7 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Phase Journal quick reflection card
+            // 8. Phase Journal Quick Reflection Card
             val latestJournal = uiState.phaseJournalEntries.firstOrNull()
             CalmSectionCard(
                 modifier = Modifier.testTag("home_phase_journal_card"),
@@ -593,7 +332,9 @@ fun HomeScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Row(
-                        modifier = Modifier.weight(1f).padding(end = 10.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
@@ -632,193 +373,9 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Fertility estimate & TensorFlow Lite fertile window alert card with non-contraception caution
-            val fertilePred = summary.prediction
-            val fertileAlert = fertilePred.fertileWindowAlert
-            CalmSectionCard(
-                containerColor = extended.wellnessContainer,
-                modifier = Modifier.testTag("home_fertile_alert_card"),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.CalendarMonth,
-                            contentDescription = null,
-                            tint = extended.wellnessTeal,
-                        )
-                        Text(
-                            text = stringResource(R.string.home_fertility_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = extended.onWellnessContainer,
-                        )
-                    }
-                    if (fertileAlert.status != FertileWindowAlertStatus.NONE) {
-                        val (alertBg, alertFg) = when (fertileAlert.status) {
-                            FertileWindowAlertStatus.PEAK_OVULATION ->
-                                MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
-                            FertileWindowAlertStatus.ACTIVE ->
-                                extended.wellnessTeal to MaterialTheme.colorScheme.surface
-                            FertileWindowAlertStatus.APPROACHING ->
-                                MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
-                            FertileWindowAlertStatus.UPCOMING, FertileWindowAlertStatus.NONE ->
-                                MaterialTheme.colorScheme.surface.copy(alpha = 0.85f) to extended.onWellnessContainer
-                        }
-                        StatusPillBadge(
-                            text = fertileAlert.status.badgeLabel,
-                            containerColor = alertBg,
-                            contentColor = alertFg,
-                            icon = null,
-                            modifier = Modifier.testTag("home_fertile_alert_badge"),
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = summary.estimatedFertileRangeLabel?.let {
-                        stringResource(R.string.home_fertility_window, it)
-                    } ?: stringResource(R.string.insights_not_enough_data),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = extended.onWellnessContainer,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                fertilePred.estimatedOvulationDate?.let { ovDate ->
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.home_fertile_ovulation_label, ovDate),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = extended.wellnessTeal,
-                        fontWeight = FontWeight.Medium,
-                        modifier = Modifier.testTag("home_fertile_ovulation_text"),
-                    )
-                }
-                if (fertileAlert.status != FertileWindowAlertStatus.NONE) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Surface(
-                        shape = MaterialTheme.shapes.medium,
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("home_fertile_alert_banner"),
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Text(
-                                text = fertileAlert.title,
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = fertileAlert.body,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f).padding(end = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.NotificationsActive,
-                            contentDescription = null,
-                            tint = extended.wellnessTeal,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Text(
-                            text = if (uiState.reminders.fertileWindowEnabled) {
-                                stringResource(R.string.home_fertile_alert_enabled_badge)
-                            } else {
-                                stringResource(R.string.home_fertile_alert_section)
-                            },
-                            style = MaterialTheme.typography.labelLarge,
-                            color = extended.onWellnessContainer,
-                        )
-                    }
-                    FilledTonalButton(
-                        onClick = {
-                            if (uiState.reminders.fertileWindowEnabled) {
-                                onOpenReminders()
-                            } else {
-                                onEnableFertileWindowAlerts()
-                            }
-                        },
-                        modifier = Modifier
-                            .height(48.dp)
-                            .testTag("home_fertile_alert_cta"),
-                    ) {
-                        Text(
-                            text = if (uiState.reminders.fertileWindowEnabled) {
-                                stringResource(R.string.home_fertile_alert_manage_cta)
-                            } else {
-                                stringResource(R.string.home_fertile_alert_enable_cta)
-                            },
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = stringResource(R.string.home_fertility_caution),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = extended.onWellnessContainer,
-                )
-            }
-
             Spacer(modifier = Modifier.height(18.dp))
 
-            SectionHeader(title = stringResource(R.string.home_quick_log_title))
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                QuickShortcutTile(
-                    title = stringResource(R.string.home_quick_symptoms),
-                    icon = Icons.Outlined.EditNote,
-                    onClick = onLogSymptoms,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("home_quick_symptoms_tile"),
-                )
-                QuickShortcutTile(
-                    title = stringResource(R.string.home_quick_pain),
-                    icon = Icons.Outlined.Healing,
-                    onClick = onOpenPainRelief,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("home_quick_pain_tile"),
-                )
-                QuickShortcutTile(
-                    title = stringResource(R.string.home_quick_mood),
-                    icon = Icons.Outlined.Mood,
-                    onClick = onLogSymptoms,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("home_quick_mood_tile"),
-                )
-            }
-
-            Spacer(modifier = Modifier.height(18.dp))
-
+            // 9. Recent Symptom Entries & Calendar Shortcut
             SectionHeader(title = stringResource(R.string.home_recent_notes_title))
             Spacer(modifier = Modifier.height(10.dp))
 
@@ -873,39 +430,161 @@ fun HomeScreen(
 }
 
 @Composable
-private fun QuickShortcutTile(
-    title: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
+private fun FertileForecastDashboardCard(
+    uiState: CycleCareUiState,
+    onOpenReminders: () -> Unit,
+    onEnableFertileWindowAlerts: () -> Unit,
 ) {
-    Surface(
-        onClick = onClick,
-        modifier = modifier.height(84.dp),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    val extended = CycleCareThemeExtras.colors
+    val summary = uiState.cycleSummary
+    val fertilePred = summary.prediction
+    val fertileAlert = fertilePred.fertileWindowAlert
+
+    CalmSectionCard(
+        containerColor = extended.wellnessContainer,
+        modifier = Modifier.testTag("home_fertile_alert_card"),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(10.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(22.dp),
-            )
-            Spacer(modifier = Modifier.height(6.dp))
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.CalendarMonth,
+                    contentDescription = null,
+                    tint = extended.wellnessTeal,
+                )
+                Text(
+                    text = stringResource(R.string.home_fertility_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = extended.onWellnessContainer,
+                )
+            }
+            if (fertileAlert.status != FertileWindowAlertStatus.NONE) {
+                val (alertBg, alertFg) = when (fertileAlert.status) {
+                    FertileWindowAlertStatus.PEAK_OVULATION ->
+                        MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
+                    FertileWindowAlertStatus.ACTIVE ->
+                        extended.wellnessTeal to MaterialTheme.colorScheme.surface
+                    FertileWindowAlertStatus.APPROACHING ->
+                        MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+                    FertileWindowAlertStatus.UPCOMING, FertileWindowAlertStatus.NONE ->
+                        MaterialTheme.colorScheme.surface.copy(alpha = 0.85f) to extended.onWellnessContainer
+                }
+                StatusPillBadge(
+                    text = fertileAlert.status.badgeLabel,
+                    containerColor = alertBg,
+                    contentColor = alertFg,
+                    icon = null,
+                    modifier = Modifier.testTag("home_fertile_alert_badge"),
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = summary.estimatedFertileRangeLabel?.let {
+                stringResource(R.string.home_fertility_window, it)
+            } ?: stringResource(R.string.insights_not_enough_data),
+            style = MaterialTheme.typography.titleSmall,
+            color = extended.onWellnessContainer,
+            fontWeight = FontWeight.SemiBold,
+        )
+        fertilePred.estimatedOvulationDate?.let { ovDate ->
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = title,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurface,
+                text = stringResource(R.string.home_fertile_ovulation_label, ovDate),
+                style = MaterialTheme.typography.bodyMedium,
+                color = extended.wellnessTeal,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.testTag("home_fertile_ovulation_text"),
             )
         }
+        if (fertileAlert.status != FertileWindowAlertStatus.NONE) {
+            Spacer(modifier = Modifier.height(10.dp))
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("home_fertile_alert_banner"),
+            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Text(
+                        text = fertileAlert.title,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = fertileAlert.body,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.NotificationsActive,
+                    contentDescription = null,
+                    tint = extended.wellnessTeal,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(
+                    text = if (uiState.reminders.fertileWindowEnabled) {
+                        stringResource(R.string.home_fertile_alert_enabled_badge)
+                    } else {
+                        stringResource(R.string.home_fertile_alert_section)
+                    },
+                    style = MaterialTheme.typography.labelLarge,
+                    color = extended.onWellnessContainer,
+                )
+            }
+            FilledTonalButton(
+                onClick = {
+                    if (uiState.reminders.fertileWindowEnabled) {
+                        onOpenReminders()
+                    } else {
+                        onEnableFertileWindowAlerts()
+                    }
+                },
+                modifier = Modifier
+                    .height(48.dp)
+                    .testTag("home_fertile_alert_cta"),
+            ) {
+                Text(
+                    text = if (uiState.reminders.fertileWindowEnabled) {
+                        stringResource(R.string.home_fertile_alert_manage_cta)
+                    } else {
+                        stringResource(R.string.home_fertile_alert_enable_cta)
+                    },
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = stringResource(R.string.home_fertility_caution),
+            style = MaterialTheme.typography.bodySmall,
+            color = extended.onWellnessContainer,
+        )
     }
 }
 
@@ -961,7 +640,9 @@ private fun LifeStageModeHomeBanner(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(
-                modifier = Modifier.weight(1f).padding(end = 10.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 StatusPillBadge(
@@ -994,4 +675,3 @@ private data class Tuple4<A, B, C, D>(
     val third: C,
     val fourth: D,
 )
-

@@ -293,10 +293,11 @@ object CyclePredictionEngine {
         } + currentCyclePain.size
 
         // Subtle symptom-feature adjustment only when user is already near expected late-luteal window
+        val isLikelyActiveMenses = latestPeriod.status == "ongoing" && (todayEpoch - latestStartEpoch) in 0L..14L
         val rawPredictedEpoch = latestStartEpoch + predictedCycleDays
         val daysToRawPrediction = (rawPredictedEpoch - todayEpoch).toInt()
         var symptomAdjustmentNote: String? = null
-        if (matchingSignals > 0 && daysToRawPrediction in 2..7 && latestPeriod.status != "ongoing") {
+        if (matchingSignals > 0 && daysToRawPrediction in 2..7 && !isLikelyActiveMenses) {
             val nudge = if (matchingSignals >= 2) 2 else 1
             predictedCycleDays = (predictedCycleDays - nudge).coerceAtLeast((todayEpoch - latestStartEpoch).toInt() + 1)
             symptomAdjustmentNote = "recent pre-period symptom signals ($matchingSignals)"
@@ -319,7 +320,7 @@ object CyclePredictionEngine {
         // 7. Handle delayed / overdue cycles gracefully (very common in PCOD/PCOS & irregular profiles)
         var predictedStartEpoch = latestStartEpoch + predictedCycleDays
         var isDelayed = false
-        if (predictedStartEpoch < todayEpoch && latestPeriod.status != "ongoing") {
+        if (predictedStartEpoch < todayEpoch && !isLikelyActiveMenses) {
             isDelayed = true
             val overdueBy = (todayEpoch - predictedStartEpoch).toInt()
             uncertaintyDays = (uncertaintyDays + (overdueBy / 3).coerceAtMost(4)).coerceAtMost(12)
@@ -327,9 +328,14 @@ object CyclePredictionEngine {
             predictedStartEpoch = todayEpoch + 2
         }
 
+        val rawLatestEpoch = predictedStartEpoch + uncertaintyDays
+        val rawEarliestEpoch = maxOf(todayEpoch, predictedStartEpoch - uncertaintyDays)
+        val earliestEpoch = minOf(rawEarliestEpoch, rawLatestEpoch)
+        val latestEpoch = maxOf(earliestEpoch, rawLatestEpoch)
+
         val predictedStartIso = CycleCalculator.fromEpochDay(predictedStartEpoch)
-        val earliestIso = CycleCalculator.fromEpochDay(maxOf(todayEpoch, predictedStartEpoch - uncertaintyDays))
-        val latestIso = CycleCalculator.fromEpochDay(predictedStartEpoch + uncertaintyDays)
+        val earliestIso = CycleCalculator.fromEpochDay(earliestEpoch)
+        val latestIso = CycleCalculator.fromEpochDay(latestEpoch)
         val daysUntil = (predictedStartEpoch - todayEpoch).toInt()
 
         // 8. Personalized ovulation & fertile window (informed by TensorFlow Lite outputs + cycle variability)
@@ -368,10 +374,12 @@ object CyclePredictionEngine {
         } else {
             ovulationEpoch + (1 + postExpand)
         }
-        val fertileEndEpoch = maxOf(fertileStartEpoch + 4, minOf(baseFertileEndEpoch, predictedStartEpoch - 3))
+        val rawFertileEndEpoch = maxOf(fertileStartEpoch + 4, minOf(baseFertileEndEpoch, predictedStartEpoch - 3))
+        val safeFertileStartEpoch = minOf(fertileStartEpoch, rawFertileEndEpoch)
+        val safeFertileEndEpoch = maxOf(fertileStartEpoch, rawFertileEndEpoch)
 
-        val fertileStartIso = CycleCalculator.fromEpochDay(fertileStartEpoch)
-        val fertileEndIso = CycleCalculator.fromEpochDay(fertileEndEpoch)
+        val fertileStartIso = CycleCalculator.fromEpochDay(safeFertileStartEpoch)
+        val fertileEndIso = CycleCalculator.fromEpochDay(safeFertileEndEpoch)
 
         // Exclude actual logged period epochs from predicted/fertile sets
         val loggedPeriodEpochs = HashSet<Long>()
@@ -387,7 +395,7 @@ object CyclePredictionEngine {
         val predictedPeriodSet = (predictedStartEpoch until (predictedStartEpoch + expectedDuration))
             .filter { it !in loggedPeriodEpochs }
             .toSet()
-        val fertileSet = (fertileStartEpoch..fertileEndEpoch)
+        val fertileSet = (safeFertileStartEpoch..safeFertileEndEpoch)
             .filter { it !in loggedPeriodEpochs && it !in predictedPeriodSet }
             .toSet()
 
@@ -430,8 +438,8 @@ object CyclePredictionEngine {
 
         val fertileWindowAlert = buildFertileWindowAlert(
             todayEpoch = todayEpoch,
-            fertileStartEpoch = fertileStartEpoch,
-            fertileEndEpoch = fertileEndEpoch,
+            fertileStartEpoch = safeFertileStartEpoch,
+            fertileEndEpoch = safeFertileEndEpoch,
             ovulationEpoch = ovulationEpoch,
             fertileStartIso = fertileStartIso,
             fertileEndIso = fertileEndIso,

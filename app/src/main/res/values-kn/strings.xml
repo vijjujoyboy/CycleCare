@@ -703,4 +703,12 @@
     <string name="calendar_tflite_phases_badge">TFLite ಹಂತದ ಹೈಲೈಟ್</string>
     <string name="calendar_predicted_phase_label">TFLite ಅಂದಾಜು: %1$s</string>
     <string name="calendar_past_cycle_badge">ಹಿಂದಿನ ಚಕ್ರ · ದಿನ %1$d</string>
+
+    <!-- Calendar Date Picker & Simplified Calendar UI -->
+    <string name="date_picker_choose_hint">ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ ದಿನಾಂಕ ಆಯ್ಕೆಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="date_picker_confirm">ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="date_picker_cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="date_picker_cd_open">ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ ದಿನಾಂಕ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="calendar_quick_update_label">ಈ ದಿನಾಂಕಕ್ಕೆ ತ್ವರಿತ ಲಾಗ್</string>
+    <string name="calendar_phase_legend_title">ಹಂತಗಳು:</string>
 </resources>

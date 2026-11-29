@@ -703,4 +703,12 @@
     <string name="calendar_tflite_phases_badge">TFLite चरण हाइलाइट</string>
     <string name="calendar_predicted_phase_label">TFLite अनुमान: %1$s</string>
     <string name="calendar_past_cycle_badge">पिछला चक्र · दिन %1$d</string>
+
+    <!-- Calendar Date Picker & Simplified Calendar UI -->
+    <string name="date_picker_choose_hint">कैलेंडर से तारीख चुनने के लिए टैप करें</string>
+    <string name="date_picker_confirm">चुनें</string>
+    <string name="date_picker_cancel">रद्द करें</string>
+    <string name="date_picker_cd_open">कैलेंडर पर तारीख चुनें</string>
+    <string name="calendar_quick_update_label">इस तारीख के लिए त्वरित लॉग</string>
+    <string name="calendar_phase_legend_title">चरण:</string>
 </resources>

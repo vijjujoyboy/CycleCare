@@ -107,6 +107,89 @@ object CycleCalculator {
         )
     }
 
+    fun formatFriendlyDate(isoDate: String): String {
+        if (!isValidIsoDate(isoDate)) return isoDate
+        val parts = isoDate.split("-")
+        val year = parts[0].toIntOrNull() ?: return isoDate
+        val month = parts[1].toIntOrNull() ?: return isoDate
+        val day = parts[2].toIntOrNull() ?: return isoDate
+        val shortMonth = monthDisplayName(month).take(3)
+        return "$shortMonth $day, $year"
+    }
+
+    fun dayWithOrdinal(day: Int): String {
+        val mod100 = day % 100
+        val suffix = if (mod100 in 11..13) {
+            "th"
+        } else {
+            when (day % 10) {
+                1 -> "st"
+                2 -> "nd"
+                3 -> "rd"
+                else -> "th"
+            }
+        }
+        return "$day$suffix"
+    }
+
+    fun formatFriendlyShortDate(isoDate: String): String {
+        if (!isValidIsoDate(isoDate)) return isoDate
+        val parts = isoDate.split("-")
+        val month = parts[1].toIntOrNull() ?: return isoDate
+        val day = parts[2].toIntOrNull() ?: return isoDate
+        val shortMonth = monthDisplayName(month).take(3)
+        return "${dayWithOrdinal(day)} $shortMonth"
+    }
+
+    /**
+     * Formats an ISO date range strictly in chronological ascending order (earliest -> latest),
+     * e.g. "12th to 15th Nov", "3rd to 6th Dec", or "29th Nov to 6th Dec".
+     */
+    fun formatFriendlyDateRange(
+        startIso: String,
+        endIso: String,
+        includeYear: Boolean = false,
+    ): String {
+        val startEpoch = toEpochDay(startIso)
+        val endEpoch = toEpochDay(endIso)
+        if (startEpoch == null || endEpoch == null) {
+            return "$startIso to $endIso"
+        }
+        val (earlyIso, lateIso) = if (startEpoch <= endEpoch) {
+            startIso to endIso
+        } else {
+            endIso to startIso
+        }
+        val p1 = earlyIso.split("-")
+        val p2 = lateIso.split("-")
+        val y1 = p1[0].toInt()
+        val m1 = p1[1].toInt()
+        val d1 = p1[2].toInt()
+        val y2 = p2[0].toInt()
+        val m2 = p2[1].toInt()
+        val d2 = p2[2].toInt()
+
+        val mon1 = monthDisplayName(m1).take(3)
+        val mon2 = monthDisplayName(m2).take(3)
+
+        return when {
+            y1 == y2 && m1 == m2 && d1 == d2 -> {
+                if (includeYear) "${dayWithOrdinal(d1)} $mon1 $y1" else "${dayWithOrdinal(d1)} $mon1"
+            }
+            y1 == y2 && m1 == m2 -> {
+                val base = "${dayWithOrdinal(d1)} to ${dayWithOrdinal(d2)} $mon1"
+                if (includeYear) "$base $y1" else base
+            }
+            y1 == y2 -> {
+                val base = "${dayWithOrdinal(d1)} $mon1 to ${dayWithOrdinal(d2)} $mon2"
+                if (includeYear) "$base $y1" else base
+            }
+            else -> {
+                "${dayWithOrdinal(d1)} $mon1 $y1 to ${dayWithOrdinal(d2)} $mon2 $y2"
+            }
+        }
+    }
+
     /**
      * Checks if a candidate period [startDate..endDate] overlaps any existing period.
      * Ongoing periods are treated as spanning at least their startDate (or up to today if ongoing).
@@ -216,9 +299,10 @@ object CycleCalculator {
         val minCycle = cycleLengths.minOfOrNull { it.second }
         val maxCycle = cycleLengths.maxOfOrNull { it.second }
 
+        val isActiveOngoingBleed = latest.status == "ongoing" && (currentCycleDay == null || currentCycleDay <= 15)
         val estimationCycleDays = prediction.predictedCycleLengthDays ?: avgCycle ?: typicalCycleLengthFallback
         val resolvedPhase: CyclePhase = when {
-            latest.status == "ongoing" -> CyclePhase.MENSTRUAL
+            isActiveOngoingBleed -> CyclePhase.MENSTRUAL
             currentCycleDay != null && currentCycleDay <= (avgDuration ?: typicalPeriodDurationFallback ?: 5) -> CyclePhase.MENSTRUAL
             currentCycleDay != null && estimationCycleDays != null -> {
                 val estOvulationDay = (estimationCycleDays - 14).coerceAtLeast(8)
@@ -231,7 +315,7 @@ object CycleCalculator {
             else -> CyclePhase.GENERAL
         }
         val estimatedPhase = when {
-            latest.status == "ongoing" -> "Menstrual phase (logged ongoing)"
+            isActiveOngoingBleed -> "Menstrual phase (logged ongoing)"
             currentCycleDay != null && currentCycleDay <= (avgDuration ?: 5) -> "Menstrual window (estimate)"
             currentCycleDay != null && estimationCycleDays != null -> {
                 val estOvulationDay = (estimationCycleDays - 14).coerceAtLeast(8)

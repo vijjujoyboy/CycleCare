@@ -14,14 +14,57 @@
     <string name="nav_my_health">My Health</string>
     <string name="cd_back">Navigate back</string>
 
-    <!-- Welcome & Privacy -->
+    <!-- Launch, Pre-Load Showcase, Minimal Landing & Terms Pop-up -->
+    <string name="launch_app_tagline">Understand your cycle. Track your wellbeing.</string>
+    <string name="launch_what_it_does">On-device cycle predictions, gentle daily symptom care, and personal wellness insights — privately stored on your phone.</string>
+    <string name="launch_free_pill">Always free · No ads</string>
+    <string name="launch_cta_explore">See how it works</string>
+    <string name="preload_skip">Skip</string>
+    <string name="preload_next">Next</string>
+    <string name="preload_get_started">Get started</string>
+    <string name="preload_feature_1_eyebrow">SMART PREDICTIONS</string>
+    <string name="preload_feature_1_title">Cycle &amp; ovulation forecasts</string>
+    <string name="preload_feature_1_body">On-device TensorFlow Lite modeling adapts to your patterns with clear cycle windows and fertility estimates.</string>
+    <string name="preload_feature_2_eyebrow">DAILY CARE</string>
+    <string name="preload_feature_2_title">One-tap mood, flow &amp; relief</string>
+    <string name="preload_feature_2_body">Track daily symptoms, hydration, phase journals, and guided pain-relief timers in seconds.</string>
+    <string name="preload_feature_3_eyebrow">PRIVATE BY DESIGN</string>
+    <string name="preload_feature_3_title">Encrypted on your device</string>
+    <string name="preload_feature_3_body">Protected with SQLCipher AES-256 storage. Zero accounts, zero trackers, and zero cloud uploads.</string>
+    <string name="landing_hey_question">Hey, what should I call you?</string>
+    <string name="landing_name_placeholder">Your name or nickname</string>
+    <string name="landing_optional_badge">Optional</string>
+    <string name="landing_continue_cta">Continue</string>
+
     <string name="welcome_title">Welcome to CycleCare</string>
-    <string name="welcome_subtitle">A calm, private companion for menstrual health tracking and everyday comfort.</string>
+    <string name="welcome_subtitle">A calm, private companion for menstrual health tracking and everyday comfort — always free with no ads.</string>
     <string name="welcome_privacy_card_title">Your health information stays with you</string>
     <string name="welcome_privacy_point_1">No account, login, or cloud sync required.</string>
     <string name="welcome_privacy_point_2">No advertisements, trackers, or health-data sharing.</string>
     <string name="welcome_privacy_point_3">No background cloud sync; optional Gemini AI insights are off by default and strictly opt-in.</string>
     <string name="welcome_privacy_point_4">Estimates are educational only—never medical diagnosis or contraception.</string>
+    <string name="welcome_name_question_title">Before we begin — what should we call you?</string>
+    <string name="welcome_name_question_label">Your name or nickname (optional)</string>
+    <string name="welcome_name_placeholder">e.g. Asha or a nickname</string>
+    <string name="welcome_name_helper">Stored locally in this device\'s encrypted database. It doesn\'t need to be unique and can be changed or cleared anytime in My Health.</string>
+    <string name="welcome_terms_card_title">Terms &amp; Conditions</string>
+    <string name="welcome_terms_summary_1">Consent to local storage: By agreeing, you give consent to store the display name, period dates, symptoms, and health notes you enter inside this locally stored application (encrypted via SQLCipher).</string>
+    <string name="welcome_terms_summary_2">Not medical advice or birth control: Cycle estimates are for educational awareness only—never medical diagnosis or contraception.</string>
+    <string name="welcome_terms_summary_3">Acceptable use: For personal, lawful tracking (ages 13+); do not log another person\'s data without consent or tamper with the app.</string>
+    <string name="welcome_terms_summary_4">Always free &amp; ad-free: Provided at no cost with zero ads or tracking by independent developer vijjujoyboy.</string>
+    <string name="welcome_terms_read_full">Full Privacy Policy</string>
+    <string name="welcome_terms_scroll_hint">Scroll to the bottom to enable Agree</string>
+    <string name="welcome_terms_scroll_done">Reached end of terms</string>
+    <string name="welcome_terms_checkbox_label">I have read and agree to the Terms &amp; Conditions and Privacy Policy.</string>
+    <string name="welcome_terms_required_hint">Tick the checkbox above to enable Agree &amp; continue.</string>
+    <string name="welcome_cta_agree">Agree</string>
+    <string name="welcome_cta_agree_continue">Agree &amp; get started</string>
+    <string name="welcome_cta_agree_skip">Agree &amp; skip setup</string>
+    <string name="welcome_cta_disagree">Disagree</string>
+    <string name="welcome_disagree_dialog_title">Terms acceptance required</string>
+    <string name="welcome_disagree_dialog_body">CycleCare stores everything locally with no account, but accepting the Terms &amp; Conditions and non-contraception safety disclaimer is required information before using the app. Would you like to review the terms or exit CycleCare?</string>
+    <string name="welcome_disagree_review_cta">Review Terms</string>
+    <string name="welcome_disagree_exit_cta">Exit App</string>
     <string name="welcome_cta_continue">Get started</string>
     <string name="welcome_cta_skip">Skip setup &amp; explore</string>
 
@@ -53,6 +96,7 @@
 
     <!-- Home Dashboard -->
     <string name="home_greeting">Good morning</string>
+    <string name="home_greeting_named">Hi, %1$s</string>
     <string name="home_cycle_day">Cycle day %1$d</string>
     <string name="home_empty_title">No periods recorded yet</string>
     <string name="home_empty_subtitle">Tap Log period when bleeding begins, or Log symptoms anytime.</string>
@@ -703,4 +747,113 @@
     <string name="calendar_tflite_phases_badge">TFLite phase highlights</string>
     <string name="calendar_predicted_phase_label">TFLite predicted: %1$s</string>
     <string name="calendar_past_cycle_badge">Past cycle · Day %1$d</string>
+
+    <!-- Calendar Date Picker & Simplified Calendar UI -->
+    <string name="date_picker_choose_hint">Tap to choose date on calendar</string>
+    <string name="date_picker_confirm">Select</string>
+    <string name="date_picker_cancel">Cancel</string>
+    <string name="date_picker_cd_open">Choose date on calendar</string>
+    <string name="calendar_quick_update_label">Quick log for this date</string>
+    <string name="calendar_phase_legend_title">Phases:</string>
+
+    <!-- Redesigned Main Dashboard, TFLite Forecast, 1-Tap Quick Log & Theme Color Planner -->
+    <string name="home_on_device_pill">On-device</string>
+    <string name="home_hero_tflite_forecast_label">TFLite model predictions</string>
+    <string name="home_hero_next_period_label">Next period</string>
+    <string name="home_hero_ovulation_label">Est. ovulation</string>
+    <string name="home_hero_fertile_label">Fertile window</string>
+    <string name="home_hero_today_checkin_empty">Nothing logged today yet — tap to check in</string>
+    <string name="home_hero_today_checkin_summary">Today: %1$s</string>
+    <string name="home_quick_symptom_row_title">1-tap today\'s symptoms</string>
+    <string name="home_quick_symptom_more">+ More</string>
+    <string name="home_quick_features_title">Quick access</string>
+    <string name="home_quick_calendar">Calendar</string>
+    <string name="home_quick_journal">Journal</string>
+    <string name="home_quick_insights">Insights</string>
+    <string name="home_quick_reminders">Alerts</string>
+    <string name="home_quick_lifestage">Life-stage</string>
+    <string name="home_color_planner_title">Theme &amp; phase color planner</string>
+    <string name="home_color_planner_subtitle">Switch theme to adapt cycle phase colors across your dashboard &amp; calendar</string>
+    <string name="home_color_planner_phase_menstrual">Menstrual</string>
+    <string name="home_color_planner_phase_follicular">Follicular</string>
+    <string name="home_color_planner_phase_ovulatory">Ovulatory</string>
+    <string name="home_color_planner_phase_luteal">Luteal</string>
+    <string name="home_expected_range">Expected range: %1$s · %2$s</string>
+    <string name="home_color_planner_cd_select_theme">Select %1$s color theme</string>
+
+    <!-- About & Contact -->
+    <string name="about_section_title">About &amp; Contact</string>
+    <string name="about_free_no_ads_title">Always free · No ads</string>
+    <string name="about_free_no_ads_body">CycleCare will always stay free to use with no ads.</string>
+    <string name="about_developer_label">Developer: %1$s</string>
+    <string name="about_developer_name">vijjujoyboy</string>
+    <string name="about_contact_subtitle">For queries, feedback, or to connect, reach out anytime:</string>
+    <string name="about_contact_email">cyclecareassit@gmail.com</string>
+    <string name="about_contact_email_subject">CycleCare Feedback / Query</string>
+    <string name="about_contact_copied_fallback">Email copied: %1$s</string>
+    <!-- After enabling GitHub Pages (Settings -> Pages -> Deploy from main /docs), paste your live https://... URL below -->
+    <string name="public_privacy_policy_url" translatable="false"></string>
+    <string name="about_public_privacy_policy_cta">Open web Privacy Policy</string>
+    <string name="about_public_privacy_policy_copied_fallback">Policy URL copied: %1$s</string>
+
+    <!-- Privacy Policy Screen -->
+    <string name="settings_privacy_policy">Privacy policy</string>
+    <string name="settings_privacy_policy_sub">SQLCipher local encryption · Zero external sharing or analytics</string>
+    <string name="privacy_safety_open_policy">Read full Privacy Policy</string>
+    <string name="privacy_policy_title">Privacy Policy</string>
+    <string name="privacy_policy_hero_title">Your health data stays on your device</string>
+    <string name="privacy_policy_hero_subtitle">CycleCare is designed with a local-first privacy architecture: encrypted on-device storage, zero ads, and no sharing with external parties or analytics providers.</string>
+    <string name="privacy_policy_badge_sqlcipher">SQLCipher encrypted</string>
+    <string name="privacy_policy_badge_no_sharing">No external sharing</string>
+    <string name="privacy_policy_badge_no_analytics">Zero analytics</string>
+    <string name="privacy_policy_storage_title">1. Local Storage &amp; SQLCipher Encryption</string>
+    <string name="privacy_policy_storage_body">All personal health records—including period dates, cycle history, daily symptoms, mood, energy, pain logs, phase journals, fertility observations, health notes, and reminder preferences—are stored strictly locally on this device in a Room SQLite database encrypted with SQLCipher. Database encryption keys are generated locally and protected by Android Keystore (AES-256-GCM).</string>
+    <string name="privacy_policy_sharing_title">2. No External Sharing or Analytics Providers</string>
+    <string name="privacy_policy_sharing_body">CycleCare never sells, rents, uploads, or shares your health data with advertisers, data brokers, or third-party analytics providers. The app contains no advertising SDKs, no third-party behavioral tracking, and no background cloud synchronization. Data only leaves your device if you explicitly opt in to optional Gemini AI insights or manually share an encrypted (.ccbak) backup.</string>
+    <string name="privacy_policy_ondevice_title">3. On-Device Predictions, Health Connect &amp; Opt-In AI</string>
+    <string name="privacy_policy_ondevice_body">Cycle length, period window, and fertile phase predictions run 100% locally on your device using an embedded TensorFlow Lite model and statistical calculations. Optional Android Health Connect records remain locally encrypted in accordance with Health Connect Limited Use rules. Optional Gemini AI insights and sentiment analysis are off by default; only when you explicitly turn them on and tap Analyze is a de-identified summary sent over HTTPS via Firebase AI Logic (protected by Firebase App Check) strictly to generate your requested response.</string>
+    <string name="privacy_policy_rights_title">4. Your Controls, App Lock &amp; Full Deletion</string>
+    <string name="privacy_policy_rights_body">You have full control over your data at all times: lock access with Biometric/PIN App Lock and Hide-in-Recents privacy mode, export an encrypted local backup, or permanently erase all stored records and encryption keys via Settings → Delete all local data. For privacy questions, contact developer vijjujoyboy at cyclecareassit@gmail.com.</string>
+    <string name="privacy_policy_updated_note">Effective locally on your device · Always free · No ads</string>
+
+    <!-- Terms of Use, Misuse Prevention & Legal Policies -->
+    <string name="settings_terms_legal">Terms, misuse &amp; legal notices</string>
+    <string name="settings_terms_legal_sub">Acceptable use, medical disclaimers, age &amp; open-source credits</string>
+    <string name="welcome_view_policies">Read Privacy Policy &amp; Terms</string>
+    <string name="policy_tab_privacy">Privacy</string>
+    <string name="policy_tab_terms">Terms &amp; Misuse</string>
+    <string name="policy_tab_legal">Medical &amp; Legal</string>
+    <string name="legal_center_title">Privacy &amp; Legal Policies</string>
+
+    <string name="terms_hero_title">Terms of Use &amp; Acceptable Use</string>
+    <string name="terms_hero_subtitle">By agreeing, you consent to store your personal cycle and wellness records locally on this device for non-diagnostic tracking.</string>
+    <string name="terms_consent_title">1. Consent to Local Data Storage</string>
+    <string name="terms_consent_body">By agreeing to these terms, you give explicit consent to add and store the information you choose to enter—including your optional display name, menstrual dates, symptoms, moods, pain logs, and journal notes—locally on this device inside CycleCare\'s SQLCipher-encrypted database. No account is required, and you control all local backups and deletions.</string>
+    <string name="terms_misuse_title">2. Prohibited Misuse &amp; Conduct</string>
+    <string name="terms_misuse_body">To protect user safety and app integrity, you agree NOT to: (a) use cycle predictions as birth control, contraception, or to determine safe days; (b) log or access another person\'s sensitive health data without their explicit informed consent; (c) reverse-engineer, redistribute altered APKs, or attempt to extract/bypass SQLCipher or .ccbak backup encryption; (d) submit automated spam, abusive prompts, or bypass Firebase App Check on optional AI features; or (e) present CycleCare outputs as certified clinical diagnoses.</string>
+    <string name="terms_license_title">3. Free Personal License</string>
+    <string name="terms_license_body">You are granted a personal, non-exclusive, revocable license to use CycleCare on your device at no cost and without advertisements. CycleCare will remain free to use with zero ads or behavioral trackers.</string>
+    <string name="terms_warranty_title">4. As-Is Provision &amp; Limitation of Liability</string>
+    <string name="terms_warranty_body">CycleCare is provided \"as is\" and \"as available\" without warranties of clinical accuracy or uninterrupted operation. Biological cycles naturally vary; predictions are statistical estimates only. To the fullest extent permitted by law, the independent developer is not liable for any indirect, incidental, or consequential damages resulting from reliance on app estimates or optional features.</string>
+    <string name="terms_enforcement_title">5. Policy Updates, Developer &amp; Inquiries</string>
+    <string name="terms_enforcement_body">These terms and policies may be updated in future app versions to maintain legal compliance and user protection; continued use after updates reflects acceptance. CycleCare is developed independently by vijjujoyboy. For legal notices, misuse reports, or feedback, contact cyclecareassit@gmail.com.</string>
+
+    <string name="legal_medical_title">1. Non-Medical-Device &amp; Contraception Warning</string>
+    <string name="legal_medical_body">CycleCare is an educational wellness and personal record-keeping app—not a medical device, diagnostic instrument, or emergency service. Never use predicted fertile windows or cycle dates to prevent pregnancy or diagnose PCOS, endometriosis, or other conditions. Consult a licensed clinician for medical advice, severe pain, abnormal bleeding, or pregnancy care.</string>
+    <string name="legal_prediction_title">2. Prediction Limitations &amp; Irregular Cycles</string>
+    <string name="legal_prediction_body">On-device TensorFlow Lite and statistical models estimate future dates from historical patterns and typical luteal ranges. Stress, illness, travel, hormonal changes, postpartum shifts, perimenopause, and PCOS/PCOD can shift cycles unpredictably, widening uncertainty ranges.</string>
+    <string name="legal_age_title">3. Age Eligibility &amp; Youth Guidance</string>
+    <string name="legal_age_body">CycleCare is intended for users aged 13 and older (or the minimum digital consent age in your region). Younger adolescents tracking first cycles should use the app with a parent, guardian, or healthcare provider\'s guidance. CycleCare does not knowingly collect personal data from children.</string>
+    <string name="legal_attributions_title">4. Open-Source &amp; Research Attributions</string>
+    <string name="legal_attributions_body">CycleCare uses on-device TensorFlow Lite, SQLCipher for encrypted SQLite storage, Android Jetpack &amp; Health Connect APIs, and Material 3 components. Prediction benchmarks reference Marquette University\'s anonymized FedCycleData071012 menstrual cycle research dataset.</string>
+
+    <!-- Editable Profile Display Name in My Health -->
+    <string name="settings_profile_name_title">What should we call you? (Optional)</string>
+    <string name="settings_profile_name_subtitle">Shown in your Home greeting. Stored locally, need not be unique, and can be changed anytime.</string>
+    <string name="settings_profile_name_label">Display name or nickname</string>
+    <string name="settings_profile_name_placeholder">Leave blank for a standard greeting</string>
+    <string name="settings_profile_name_save">Save name</string>
+    <string name="settings_profile_name_saved">Display name saved on device.</string>
+    <string name="settings_profile_name_cleared">Display name cleared.</string>
+    <string name="cd_clear_display_name">Clear display name</string>
 </resources>

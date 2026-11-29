@@ -1,5 +1,6 @@
 package com.example.ui.navigation
 
+import android.app.Activity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -61,6 +62,8 @@ import com.example.features.settings.DeleteAllScreen
 import com.example.features.settings.ExportBackupScreen
 import com.example.features.settings.ImportBackupScreen
 import com.example.features.settings.MyHealthScreen
+import com.example.features.settings.PolicyTab
+import com.example.features.settings.PrivacyPolicyScreen
 import com.example.features.settings.PrivacySafetyScreen
 import com.example.features.settings.ReminderSettingsScreen
 import com.example.features.wellness.ComfortMeasuresScreen
@@ -148,9 +151,9 @@ fun CycleCareNavHost(
     val showTopLevelChrome = currentDestination?.route in topLevelRoutes
 
     val startRoute = when {
+        !uiState.hasAcceptedTerms || !uiState.hasCompletedWelcome -> CycleCareRoutes.ROUTE_WELCOME
         uiState.hasCompletedOnboarding -> CycleCareRoutes.ROUTE_HOME
-        uiState.hasCompletedWelcome -> CycleCareRoutes.ROUTE_ONBOARDING
-        else -> CycleCareRoutes.ROUTE_WELCOME
+        else -> CycleCareRoutes.ROUTE_ONBOARDING
     }
 
     val navigateToTopLevel: (String) -> Unit = { route ->
@@ -242,16 +245,24 @@ fun CycleCareNavHost(
                         startDestination = startRoute,
                     ) {
                         composable(CycleCareRoutes.ROUTE_WELCOME) {
+                            val welcomeContext = LocalContext.current
                             WelcomeScreen(
-                                onContinueToOnboarding = {
-                                    viewModel.completeWelcome(skipToDashboard = false)
-                                    navController.navigate(CycleCareRoutes.ROUTE_ONBOARDING)
-                                },
-                                onSkipSetup = {
-                                    viewModel.completeWelcome(skipToDashboard = true)
-                                    navController.navigate(CycleCareRoutes.ROUTE_HOME) {
-                                        popUpTo(CycleCareRoutes.ROUTE_WELCOME) { inclusive = true }
+                                initialDisplayName = uiState.displayName,
+                                startAtLanding = uiState.hasCompletedWelcome && !uiState.hasAcceptedTerms,
+                                onContinueToOnboarding = { enteredName ->
+                                    if (uiState.hasCompletedOnboarding) {
+                                        viewModel.completeWelcome(skipToDashboard = true, displayName = enteredName)
+                                        navController.navigate(CycleCareRoutes.ROUTE_HOME) {
+                                            popUpTo(CycleCareRoutes.ROUTE_WELCOME) { inclusive = true }
+                                        }
+                                    } else {
+                                        viewModel.completeWelcome(skipToDashboard = false, displayName = enteredName)
+                                        navController.navigate(CycleCareRoutes.ROUTE_ONBOARDING)
                                     }
+                                },
+                                onOpenTerms = { navController.navigate(CycleCareRoutes.ROUTE_PRIVACY_POLICY) },
+                                onExitApp = {
+                                    (welcomeContext as? Activity)?.finishAffinity()
                                 },
                             )
                         }
@@ -316,6 +327,9 @@ fun CycleCareNavHost(
                                 onAdjustRunningMinutes = { viewModel.adjustTodayRunningMinutes(it) },
                                 onAdjustStretchingMinutes = { viewModel.adjustTodayStretchingMinutes(it) },
                                 onAdjustHabitCounter = { type, delta -> viewModel.adjustTodayHabitCounter(type, delta) },
+                                onQuickToggleTodaySymptom = { category ->
+                                    viewModel.quickToggleCalendarSymptom(CycleCalculator.todayIsoLocal(), category)
+                                },
                             )
                         }
 
@@ -414,6 +428,7 @@ fun CycleCareNavHost(
                                 },
                                 onSelectLanguage = viewModel::setPreferredLanguage,
                                 onSelectRegularity = viewModel::setCycleRegularity,
+                                onUpdateDisplayName = viewModel::updateDisplayName,
                                 onToggleAiInsightsEnabled = viewModel::setAiInsightsEnabled,
                                 onOpenOnboarding = { navController.navigate(CycleCareRoutes.ROUTE_ONBOARDING) },
                                 onOpenReminders = { navController.navigate(CycleCareRoutes.ROUTE_REMINDER_SETTINGS) },
@@ -430,6 +445,8 @@ fun CycleCareNavHost(
                                     navController.navigate(CycleCareRoutes.ROUTE_DELETE_ALL)
                                 },
                                 onOpenPrivacySafety = { navController.navigate(CycleCareRoutes.ROUTE_PRIVACY_SAFETY) },
+                                onOpenPrivacyPolicy = { navController.navigate(CycleCareRoutes.ROUTE_PRIVACY_POLICY) },
+                                onOpenTermsAndLegal = { navController.navigate(CycleCareRoutes.ROUTE_TERMS_LEGAL) },
                                 onOpenConnectedHealth = { navController.navigate(CycleCareRoutes.ROUTE_CONNECTED_HEALTH) },
                                 onHideInRecentsChanged = onHideInRecentsChanged,
                             )
@@ -615,7 +632,24 @@ fun CycleCareNavHost(
                         }
 
                         composable(CycleCareRoutes.ROUTE_PRIVACY_SAFETY) {
-                            PrivacySafetyScreen(onBack = { navController.popBackStack() })
+                            PrivacySafetyScreen(
+                                onBack = { navController.popBackStack() },
+                                onOpenPrivacyPolicy = { navController.navigate(CycleCareRoutes.ROUTE_PRIVACY_POLICY) },
+                            )
+                        }
+
+                        composable(CycleCareRoutes.ROUTE_PRIVACY_POLICY) {
+                            PrivacyPolicyScreen(
+                                initialTab = PolicyTab.PRIVACY,
+                                onBack = { navController.popBackStack() },
+                            )
+                        }
+
+                        composable(CycleCareRoutes.ROUTE_TERMS_LEGAL) {
+                            PrivacyPolicyScreen(
+                                initialTab = PolicyTab.TERMS_MISUSE,
+                                onBack = { navController.popBackStack() },
+                            )
                         }
 
                         composable(CycleCareRoutes.ROUTE_FERTILITY_OBSERVATIONS) {

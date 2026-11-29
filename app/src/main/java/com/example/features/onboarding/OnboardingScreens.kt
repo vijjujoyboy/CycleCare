@@ -5,9 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -19,15 +17,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.NotificationsNone
-import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -42,8 +36,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -52,178 +44,32 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.R
 import com.example.application.OnboardingDraft
+import com.example.domain.CycleCalculator
 import com.example.domain.model.AppLanguage
 import com.example.domain.model.CycleRegularity
 import com.example.ui.components.CalmSectionCard
 import com.example.ui.components.CycleCareSubScreenTopBar
+import com.example.ui.components.IsoDatePickerField
 import com.example.ui.components.ResponsiveScreenContainer
-import com.example.ui.components.StatusPillBadge
 import com.example.ui.theme.CycleCareThemeExtras
 
 @Composable
 fun WelcomeScreen(
-    onContinueToOnboarding: () -> Unit,
-    onSkipSetup: () -> Unit,
+    initialDisplayName: String = "",
+    startAtLanding: Boolean = false,
+    onContinueToOnboarding: (String) -> Unit,
+    onOpenTerms: () -> Unit = {},
+    onExitApp: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    val extended = CycleCareThemeExtras.colors
-    val primaryColor = MaterialTheme.colorScheme.primary
-    val lavenderColor = extended.lavenderCard
-    val tealColor = extended.wellnessContainer
-
-    Surface(
-        modifier = modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background,
-    ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            // Subtle organic atmosphere at top
-            Canvas(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(260.dp),
-            ) {
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(lavenderColor.copy(alpha = 0.85f), lavenderColor.copy(alpha = 0f)),
-                        center = Offset(size.width * 0.85f, size.height * 0.25f),
-                        radius = size.width * 0.65f,
-                    ),
-                    radius = size.width * 0.65f,
-                    center = Offset(size.width * 0.85f, size.height * 0.25f),
-                )
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(tealColor.copy(alpha = 0.7f), tealColor.copy(alpha = 0f)),
-                        center = Offset(size.width * 0.15f, size.height * 0.55f),
-                        radius = size.width * 0.45f,
-                    ),
-                    radius = size.width * 0.45f,
-                    center = Offset(size.width * 0.15f, size.height * 0.55f),
-                )
-            }
-
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .verticalScroll(rememberScrollState())
-                    .padding(vertical = 24.dp),
-            ) {
-                ResponsiveScreenContainer {
-                    StatusPillBadge(
-                        text = stringResource(R.string.local_storage_badge),
-                        containerColor = extended.wellnessContainer,
-                        contentColor = extended.onWellnessContainer,
-                        icon = Icons.Outlined.Spa,
-                    )
-
-                    Spacer(modifier = Modifier.height(20.dp))
-
-                    Text(
-                        text = stringResource(R.string.welcome_title),
-                        style = MaterialTheme.typography.displaySmall,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Text(
-                        text = stringResource(R.string.welcome_subtitle),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Text(
-                        text = stringResource(R.string.brand_tagline),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = primaryColor,
-                    )
-
-                    Spacer(modifier = Modifier.height(24.dp))
-
-                    CalmSectionCard(containerColor = MaterialTheme.colorScheme.surface) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Lock,
-                                contentDescription = null,
-                                tint = primaryColor,
-                            )
-                            Text(
-                                text = stringResource(R.string.welcome_privacy_card_title),
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(14.dp))
-
-                        val points = listOf(
-                            stringResource(R.string.welcome_privacy_point_1),
-                            stringResource(R.string.welcome_privacy_point_2),
-                            stringResource(R.string.welcome_privacy_point_3),
-                            stringResource(R.string.welcome_privacy_point_4),
-                        )
-                        points.forEach { point ->
-                            Row(
-                                modifier = Modifier.padding(vertical = 6.dp),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                verticalAlignment = Alignment.Top,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.CheckCircle,
-                                    contentDescription = null,
-                                    tint = extended.wellnessTeal,
-                                    modifier = Modifier.size(18.dp),
-                                )
-                                Text(
-                                    text = point,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(28.dp))
-
-                    Button(
-                        onClick = onContinueToOnboarding,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp)
-                            .testTag("welcome_get_started_button"),
-                        shape = MaterialTheme.shapes.medium,
-                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.welcome_cta_continue),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    OutlinedButton(
-                        onClick = onSkipSetup,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp)
-                            .testTag("welcome_skip_button"),
-                        shape = MaterialTheme.shapes.medium,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.welcome_cta_skip),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
-                }
-            }
-        }
-    }
+    LaunchAndLandingScreen(
+        initialDisplayName = initialDisplayName,
+        startAtLanding = startAtLanding,
+        onContinueToApp = onContinueToOnboarding,
+        onOpenFullPolicyScreen = onOpenTerms,
+        onExitApp = onExitApp,
+        modifier = modifier,
+    )
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -291,14 +137,15 @@ fun OnboardingScreen(
                                 Text(stringResource(R.string.onboarding_dont_know))
                             }
                         }
-                        OutlinedTextField(
+                        IsoDatePickerField(
                             value = draft.lastPeriodStartDate,
-                            onValueChange = { value -> onUpdateDraft { it.copy(lastPeriodStartDate = value) } },
-                            placeholder = { Text(stringResource(R.string.onboarding_lmp_placeholder)) },
-                            singleLine = true,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("onboarding_lmp_input"),
+                            onDateSelected = { pickedIso ->
+                                onUpdateDraft { it.copy(lastPeriodStartDate = pickedIso) }
+                            },
+                            placeholder = stringResource(R.string.date_picker_choose_hint),
+                            maxDateIso = CycleCalculator.todayIsoLocal(),
+                            fieldTestTag = "onboarding_lmp_input",
+                            pickerButtonTestTag = "onboarding_lmp_picker_button",
                         )
 
                         Spacer(modifier = Modifier.height(16.dp))

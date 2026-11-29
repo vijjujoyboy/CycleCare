@@ -131,6 +131,69 @@ class CycleCareRepository(
         }
     }
 
+    suspend fun saveWelcomeConsentAndName(
+        displayName: String,
+        onboardingCompleted: Boolean,
+        preferredLanguage: AppLanguage,
+        typicalCycleLengthDays: Int?,
+        typicalPeriodDurationDays: Int?,
+        regularity: CycleRegularity,
+        themeAppearance: ThemeAppearance,
+        acceptedAtMillis: Long = System.currentTimeMillis(),
+    ): PersistenceResult<Unit> {
+        return try {
+            val existing = profileDao.getProfileOnce()
+            val normalizedName = normalizeDisplayName(displayName)
+            val updated = (existing ?: AppProfileEntity(timezone = TimeZone.getDefault().id)).copy(
+                welcomeCompleted = true,
+                termsAccepted = true,
+                termsAcceptedAt = existing?.termsAcceptedAt ?: acceptedAtMillis,
+                displayName = normalizedName,
+                onboardingCompleted = onboardingCompleted,
+                preferredLanguage = preferredLanguage.code,
+                timezone = TimeZone.getDefault().id,
+                typicalCycleLengthDays = typicalCycleLengthDays,
+                typicalPeriodDurationDays = typicalPeriodDurationDays,
+                regularity = regularity.name,
+                themeAppearance = themeAppearance.name,
+            )
+            profileDao.upsertProfile(updated)
+            PersistenceResult.Success(Unit)
+        } catch (_: Exception) {
+            PersistenceResult.Failure(
+                CycleCareErrorCode.DATABASE_UNAVAILABLE,
+                "Unable to save welcome consent locally.",
+            )
+        }
+    }
+
+    suspend fun updateDisplayName(displayName: String): PersistenceResult<Unit> {
+        return try {
+            val existing = profileDao.getProfileOnce()
+                ?: AppProfileEntity(timezone = TimeZone.getDefault().id)
+            profileDao.upsertProfile(
+                existing.copy(displayName = normalizeDisplayName(displayName)),
+            )
+            PersistenceResult.Success(Unit)
+        } catch (_: Exception) {
+            PersistenceResult.Failure(
+                CycleCareErrorCode.DATABASE_UNAVAILABLE,
+                "Unable to update display name.",
+            )
+        }
+    }
+
+    companion object {
+        const val MAX_DISPLAY_NAME_LENGTH = 40
+
+        fun normalizeDisplayName(raw: String): String {
+            return raw
+                .replace(Regex("\\s+"), " ")
+                .trim()
+                .take(MAX_DISPLAY_NAME_LENGTH)
+        }
+    }
+
     suspend fun updateThemeAppearance(appearance: ThemeAppearance): PersistenceResult<Unit> {
         return try {
             val existing = profileDao.getProfileOnce()
