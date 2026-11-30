@@ -19,6 +19,3 @@ debug.keystore
 *.jks
 *.keystore
 my-upload-key.jks
-*.jks
-*.keystore
-my-upload-key.jks

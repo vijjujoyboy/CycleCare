@@ -791,8 +791,7 @@
     <string name="about_contact_email">cyclecareassit@gmail.com</string>
     <string name="about_contact_email_subject">CycleCare Feedback / Query</string>
     <string name="about_contact_copied_fallback">Email copied: %1$s</string>
-    <!-- After enabling GitHub Pages (Settings -> Pages -> Deploy from main /docs), paste your live https://... URL below -->
-    <string name="public_privacy_policy_url" translatable="false"></string>
+    <string name="public_privacy_policy_url" translatable="false">https://vijjujoyboy.github.io/CycleCare/privacy-policy.html</string>
     <string name="about_public_privacy_policy_cta">Open web Privacy Policy</string>
     <string name="about_public_privacy_policy_copied_fallback">Policy URL copied: %1$s</string>
 
