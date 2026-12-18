@@ -316,7 +316,7 @@ object CycleCalculator {
         }
         val estimatedPhase = when {
             isActiveOngoingBleed -> "Menstrual phase (logged ongoing)"
-            currentCycleDay != null && currentCycleDay <= (avgDuration ?: 5) -> "Menstrual window (estimate)"
+            currentCycleDay != null && currentCycleDay <= (avgDuration ?: typicalPeriodDurationFallback ?: 5) -> "Menstrual window (estimate)"
             currentCycleDay != null && estimationCycleDays != null -> {
                 val estOvulationDay = (estimationCycleDays - 14).coerceAtLeast(8)
                 when {
@@ -403,7 +403,7 @@ object CycleCalculator {
         val latestPeriodStartEpoch = sortedPeriods.lastOrNull()?.let { toEpochDay(it.startDate) }
         val prediction = summary.prediction
         val predCycleLen = prediction.predictedCycleLengthDays?.coerceIn(18, 120)
-        val expectedPeriodDur = prediction.expectedPeriodDurationDays.coerceIn(2, 8)
+        val expectedPeriodDur = prediction.expectedPeriodDurationDays.coerceIn(2, 10)
         val predPeriodStartEpoch = prediction.predictedPeriodStart?.let { toEpochDay(it) }
         val ovulationEpoch = prediction.estimatedOvulationDate?.let { toEpochDay(it) }
         val fertileStartEpoch = prediction.fertileWindowStart?.let { toEpochDay(it) }

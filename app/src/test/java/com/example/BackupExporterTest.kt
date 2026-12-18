@@ -126,6 +126,31 @@ class BackupExporterTest {
         assertEquals("Morning cramps", parsed.getJSONArray("symptoms").getJSONObject(0).getString("notes"))
         assertEquals(1, parsed.getJSONArray("painLogs").length())
         assertEquals(1, parsed.getJSONArray("remedySessions").length())
+
+        val smokingJson = BackupExporter.toJson(
+            periods = periods,
+            dayLogs = dayLogs,
+            symptoms = symptoms,
+            painLogs = painLogs,
+            remedySessions = remedies,
+            preferredLanguageCode = "en",
+            typicalCycleLengthDays = 28,
+            typicalPeriodDurationDays = 5,
+            regularity = CycleRegularity.REGULAR,
+            exportedDateIso = "2026-11-30",
+            dailyHabitLogs = listOf(
+                com.example.infrastructure.database.DailyHabitLogEntity(
+                    date = "2026-11-30",
+                    smokingCount = 3,
+                ),
+            ),
+            smokingStatus = com.example.domain.model.SmokingStatus.SMOKER,
+        )
+        val reimported = com.example.domain.BackupImporter.parseAndValidate(smokingJson)
+        assertTrue(reimported is com.example.domain.BackupImportResult.Success)
+        val bundle = (reimported as com.example.domain.BackupImportResult.Success).bundle
+        assertEquals(com.example.domain.model.SmokingStatus.SMOKER, bundle.smokingStatus)
+        assertEquals(3, bundle.dailyHabitLogs.first().smokingCount)
     }
 
     @Test

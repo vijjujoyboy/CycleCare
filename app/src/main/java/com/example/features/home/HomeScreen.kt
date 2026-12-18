@@ -43,6 +43,7 @@ import com.example.domain.CycleCalculator
 import com.example.domain.FertileWindowAlertStatus
 import com.example.domain.model.CycleTrackingMode
 import com.example.domain.model.DailyHabitCounterType
+import com.example.domain.model.SmokingStatus
 import com.example.domain.model.SymptomCategory
 import com.example.features.insights.HomePatternAlertBanner
 import com.example.ui.components.CalmSectionCard
@@ -67,6 +68,7 @@ fun HomeScreen(
     onAdjustRunningMinutes: (Int) -> Unit = {},
     onAdjustStretchingMinutes: (Int) -> Unit = {},
     onAdjustHabitCounter: (DailyHabitCounterType, Int) -> Unit = { _, _ -> },
+    onSelectSmokingStatus: (SmokingStatus) -> Unit = {},
     onOpenReminders: () -> Unit = {},
     onEnableFertileWindowAlerts: () -> Unit = onOpenReminders,
     onOpenInsights: () -> Unit = {},
@@ -248,6 +250,8 @@ fun HomeScreen(
                 onSetSteps = onSetSteps,
                 onAdjustRunningMinutes = onAdjustRunningMinutes,
                 onAdjustHabitCounter = onAdjustHabitCounter,
+                smokingStatus = uiState.smokingStatus,
+                onSelectSmokingStatus = onSelectSmokingStatus,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -259,6 +263,7 @@ fun HomeScreen(
                 onAdjustRunningMinutes = onAdjustRunningMinutes,
                 onAdjustStretchingMinutes = onAdjustStretchingMinutes,
                 onAdjustHabitCounter = onAdjustHabitCounter,
+                smokingStatus = uiState.smokingStatus,
             )
 
             Spacer(modifier = Modifier.height(16.dp))

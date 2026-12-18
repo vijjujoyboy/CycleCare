@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -35,6 +36,8 @@ import androidx.compose.material.icons.outlined.LocalDrink
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material.icons.outlined.SelfImprovement
+import androidx.compose.material.icons.outlined.SmokeFree
+import androidx.compose.material.icons.outlined.SmokingRooms
 import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material3.AlertDialog
@@ -75,6 +78,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.domain.model.DailyHabitCounterType
+import com.example.domain.model.SmokingStatus
 import com.example.infrastructure.database.DailyHabitLogEntity
 import com.example.ui.components.CalmSectionCard
 import com.example.ui.components.StatusPillBadge
@@ -93,6 +97,8 @@ fun HydrationTrackerWidgetCard(
     onSetSteps: (Int) -> Unit = {},
     onAdjustRunningMinutes: (Int) -> Unit = {},
     onAdjustHabitCounter: (DailyHabitCounterType, Int) -> Unit = { _, _ -> },
+    smokingStatus: SmokingStatus = SmokingStatus.UNSPECIFIED,
+    onSelectSmokingStatus: (SmokingStatus) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val extended = CycleCareThemeExtras.colors
@@ -228,21 +234,20 @@ fun HydrationTrackerWidgetCard(
 
         // Interactive one-tap glass dots (up to 8 visible quick-set droplets)
         val displayGlasses = totalGlassesTarget.coerceAtMost(8)
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             for (index in 1..displayGlasses) {
                 val filled = glassesFilled >= index
                 val targetMl = index * GLASS_SIZE_ML
-                val glassDesc = "Set hydration to $index glasses ($targetMl ml)"
+                val glassDesc = stringResource(R.string.hydration_glass_cd, index, targetMl)
                 Box(
                     modifier = Modifier
-                        .size(38.dp)
+                        .minimumInteractiveComponentSize()
+                        .size(48.dp)
                         .clip(CircleShape)
-                        .background(
-                            if (filled) extended.wellnessTeal else extended.wellnessContainer.copy(alpha = 0.7f),
-                        )
                         .clickable {
                             val nextMl = if (glassesFilled == index && habitLog.waterMl == targetMl) {
                                 (index - 1) * GLASS_SIZE_ML
@@ -255,12 +260,22 @@ fun HydrationTrackerWidgetCard(
                         .testTag("hydration_glass_$index"),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(
-                        imageVector = Icons.Outlined.LocalDrink,
-                        contentDescription = null,
-                        tint = if (filled) MaterialTheme.colorScheme.onTertiary else extended.wellnessTeal,
-                        modifier = Modifier.size(18.dp),
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (filled) extended.wellnessTeal else extended.wellnessContainer.copy(alpha = 0.7f),
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.LocalDrink,
+                            contentDescription = null,
+                            tint = if (filled) MaterialTheme.colorScheme.onTertiary else extended.wellnessTeal,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
                 }
             }
         }
@@ -312,9 +327,11 @@ fun HydrationTrackerWidgetCard(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Embedded Daily Habits Quick-Log (step count input, running toggle, junk food toggle)
+        // Embedded Daily Habits Quick-Log (step count input, running toggle, junk food & conditional smoking)
         HydrationEmbeddedDailyHabitsSection(
             habitLog = habitLog,
+            smokingStatus = smokingStatus,
+            onSelectSmokingStatus = onSelectSmokingStatus,
             onAdjustSteps = onAdjustSteps,
             onSetSteps = onSetSteps,
             onAdjustRunningMinutes = onAdjustRunningMinutes,
@@ -327,6 +344,8 @@ fun HydrationTrackerWidgetCard(
 @Composable
 private fun HydrationEmbeddedDailyHabitsSection(
     habitLog: DailyHabitLogEntity,
+    smokingStatus: SmokingStatus,
+    onSelectSmokingStatus: (SmokingStatus) -> Unit,
     onAdjustSteps: (Int) -> Unit,
     onSetSteps: (Int) -> Unit,
     onAdjustRunningMinutes: (Int) -> Unit,
@@ -442,7 +461,7 @@ private fun HydrationEmbeddedDailyHabitsSection(
                             .minimumInteractiveComponentSize()
                             .testTag("hydration_habit_steps_add_1k"),
                     ) {
-                        Text("+1k")
+                        Text(stringResource(R.string.hydration_habits_steps_add_1k))
                     }
                 }
             }
@@ -504,6 +523,7 @@ private fun HydrationEmbeddedDailyHabitsSection(
                             )
                         }
                     }
+                    val runningToggleCd = stringResource(R.string.hydration_habits_running_toggle_cd)
                     Switch(
                         checked = hasRunToday,
                         onCheckedChange = { checked ->
@@ -515,7 +535,7 @@ private fun HydrationEmbeddedDailyHabitsSection(
                         },
                         modifier = Modifier
                             .minimumInteractiveComponentSize()
-                            .semantics { contentDescription = "Toggle daily running habit" }
+                            .semantics { contentDescription = runningToggleCd }
                             .testTag("hydration_habit_running_toggle"),
                     )
                 }
@@ -525,13 +545,13 @@ private fun HydrationEmbeddedDailyHabitsSection(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     SmallQuickActionButton(
-                        label = "+15 min",
+                        label = stringResource(R.string.hydration_habits_run_add_15),
                         onClick = { onAdjustRunningMinutes(15) },
                         testTag = "hydration_habit_run_add_15",
                     )
                     if (hasRunToday) {
                         SmallQuickActionButton(
-                            label = "-15 min",
+                            label = stringResource(R.string.hydration_habits_run_minus_15),
                             onClick = { onAdjustRunningMinutes(-15) },
                             testTag = "hydration_habit_run_minus_15",
                         )
@@ -596,6 +616,7 @@ private fun HydrationEmbeddedDailyHabitsSection(
                             )
                         }
                     }
+                    val junkToggleCd = stringResource(R.string.hydration_habits_junk_toggle_cd)
                     Switch(
                         checked = hasJunkToday,
                         onCheckedChange = { checked ->
@@ -607,7 +628,7 @@ private fun HydrationEmbeddedDailyHabitsSection(
                         },
                         modifier = Modifier
                             .minimumInteractiveComponentSize()
-                            .semantics { contentDescription = "Toggle daily junk food intake" }
+                            .semantics { contentDescription = junkToggleCd }
                             .testTag("hydration_habit_junk_toggle"),
                     )
                 }
@@ -617,16 +638,183 @@ private fun HydrationEmbeddedDailyHabitsSection(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     SmallQuickActionButton(
-                        label = "+1 serving",
+                        label = stringResource(R.string.hydration_habits_junk_add),
                         onClick = { onAdjustHabitCounter(DailyHabitCounterType.JUNK_FOOD, 1) },
                         testTag = "hydration_habit_junk_add",
                     )
                     if (hasJunkToday) {
                         SmallQuickActionButton(
-                            label = "-1",
+                            label = stringResource(R.string.habits_counter_minus_one),
                             onClick = { onAdjustHabitCounter(DailyHabitCounterType.JUNK_FOOD, -1) },
                             testTag = "hydration_habit_junk_remove",
                         )
+                    }
+                }
+            }
+        }
+
+        // 4. Conditional Smoking input (never shown if user selected Non-smoker)
+        when (smokingStatus) {
+            SmokingStatus.NON_SMOKER -> Unit
+            SmokingStatus.UNSPECIFIED -> {
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("hydration_habit_smoking_prompt_card"),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.SmokingRooms,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(20.dp),
+                            )
+                            Column {
+                                Text(
+                                    text = stringResource(R.string.habits_smoking_prompt_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                )
+                                Text(
+                                    text = stringResource(R.string.habits_smoking_prompt_body),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            OutlinedButton(
+                                onClick = { onSelectSmokingStatus(SmokingStatus.NON_SMOKER) },
+                                modifier = Modifier
+                                    .height(48.dp)
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("hydration_habit_smoking_no_button"),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.SmokeFree,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(stringResource(R.string.habits_smoking_no_cta))
+                            }
+                            FilledTonalButton(
+                                onClick = { onSelectSmokingStatus(SmokingStatus.SMOKER) },
+                                modifier = Modifier
+                                    .height(48.dp)
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("hydration_habit_smoking_yes_button"),
+                            ) {
+                                Text(stringResource(R.string.habits_smoking_yes_cta))
+                            }
+                        }
+                    }
+                }
+            }
+            SmokingStatus.SMOKER -> {
+                val hasSmokedToday = habitLog.smokingCount > 0
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = if (hasSmokedToday) {
+                        extended.lavenderCard.copy(alpha = 0.7f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                    },
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("hydration_habit_smoking_card"),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.SmokingRooms,
+                                    contentDescription = null,
+                                    tint = if (hasSmokedToday) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                                Column {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.hydration_habits_smoking_label),
+                                            style = MaterialTheme.typography.titleSmall,
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.hydration_habits_smoking_count, habitLog.smokingCount),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = if (hasSmokedToday) extended.onLavenderCard else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.testTag("hydration_habit_smoking_value"),
+                                        )
+                                    }
+                                    Text(
+                                        text = stringResource(R.string.hydration_habits_smoking_hint),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                            val smokingToggleCd = stringResource(R.string.hydration_habits_smoking_toggle_cd)
+                            Switch(
+                                checked = hasSmokedToday,
+                                onCheckedChange = { checked ->
+                                    if (checked && habitLog.smokingCount == 0) {
+                                        onAdjustHabitCounter(DailyHabitCounterType.SMOKING, 1)
+                                    } else if (!checked && habitLog.smokingCount > 0) {
+                                        onAdjustHabitCounter(DailyHabitCounterType.SMOKING, -habitLog.smokingCount)
+                                    }
+                                },
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .semantics { contentDescription = smokingToggleCd }
+                                    .testTag("hydration_habit_smoking_toggle"),
+                            )
+                        }
+
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            SmallQuickActionButton(
+                                label = stringResource(R.string.habits_smoking_add_one),
+                                onClick = { onAdjustHabitCounter(DailyHabitCounterType.SMOKING, 1) },
+                                testTag = "hydration_habit_smoking_add",
+                            )
+                            if (hasSmokedToday) {
+                                SmallQuickActionButton(
+                                    label = stringResource(R.string.habits_counter_minus_one),
+                                    onClick = { onAdjustHabitCounter(DailyHabitCounterType.SMOKING, -1) },
+                                    testTag = "hydration_habit_smoking_remove",
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -643,6 +831,7 @@ fun PeriodFriendlyHabitsCard(
     onAdjustRunningMinutes: (Int) -> Unit,
     onAdjustStretchingMinutes: (Int) -> Unit,
     onAdjustHabitCounter: (DailyHabitCounterType, Int) -> Unit,
+    smokingStatus: SmokingStatus = SmokingStatus.UNSPECIFIED,
     modifier: Modifier = Modifier,
 ) {
     val extended = CycleCareThemeExtras.colors
@@ -680,12 +869,12 @@ fun PeriodFriendlyHabitsCard(
                     },
                     modifier = Modifier.testTag("habit_steps_dialog_confirm"),
                 ) {
-                    Text("Save")
+                    Text(stringResource(R.string.habits_action_save))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showStepsDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.habits_action_cancel))
                 }
             },
         )
@@ -730,12 +919,12 @@ fun PeriodFriendlyHabitsCard(
             valueTag = "habit_steps_value",
             actions = {
                 SmallQuickActionButton(
-                    label = "+1,000",
+                    label = stringResource(R.string.habits_steps_add_1000),
                     onClick = { onAdjustSteps(1000) },
                     testTag = "habit_steps_add_1k",
                 )
                 SmallQuickActionButton(
-                    label = "+2,500",
+                    label = stringResource(R.string.habits_steps_add_2500),
                     onClick = { onAdjustSteps(2500) },
                     testTag = "habit_steps_add_2500",
                 )
@@ -746,7 +935,7 @@ fun PeriodFriendlyHabitsCard(
                 )
                 if (habitLog.walkingSteps > 0) {
                     SmallUndoButton(
-                        contentDescription = "Undo 1,000 steps",
+                        contentDescription = stringResource(R.string.habits_steps_undo_cd),
                         onClick = { onAdjustSteps(-1000) },
                         testTag = "habit_steps_undo",
                     )
@@ -766,18 +955,18 @@ fun PeriodFriendlyHabitsCard(
             valueTag = "habit_run_value",
             actions = {
                 SmallQuickActionButton(
-                    label = "+15 min",
+                    label = stringResource(R.string.habits_run_add_15),
                     onClick = { onAdjustRunningMinutes(15) },
                     testTag = "habit_run_add_15",
                 )
                 SmallQuickActionButton(
-                    label = "+30 min",
+                    label = stringResource(R.string.habits_run_add_30),
                     onClick = { onAdjustRunningMinutes(30) },
                     testTag = "habit_run_add_30",
                 )
                 if (habitLog.runningMinutes > 0) {
                     SmallUndoButton(
-                        contentDescription = "Subtract 15 running minutes",
+                        contentDescription = stringResource(R.string.habits_run_undo_cd),
                         onClick = { onAdjustRunningMinutes(-15) },
                         testTag = "habit_run_undo",
                     )
@@ -796,7 +985,7 @@ fun PeriodFriendlyHabitsCard(
             HabitCounterPill(
                 icon = Icons.Outlined.SelfImprovement,
                 label = stringResource(R.string.habits_stretch_label, habitLog.stretchingMinutes),
-                addLabel = "+10m",
+                addLabel = stringResource(R.string.habits_stretch_add_10m),
                 countPositive = habitLog.stretchingMinutes > 0,
                 containerColor = extended.wellnessContainer,
                 contentColor = extended.onWellnessContainer,
@@ -807,8 +996,8 @@ fun PeriodFriendlyHabitsCard(
             )
             HabitCounterPill(
                 icon = Icons.Outlined.Spa,
-                label = "${DailyHabitCounterType.HERBAL_TEA.label}: ${habitLog.herbalTeaCount}",
-                addLabel = "+1",
+                label = stringResource(R.string.habits_tea_pill_label, habitLog.herbalTeaCount),
+                addLabel = stringResource(R.string.habits_counter_plus_one),
                 countPositive = habitLog.herbalTeaCount > 0,
                 containerColor = extended.wellnessContainer,
                 contentColor = extended.onWellnessContainer,
@@ -819,8 +1008,8 @@ fun PeriodFriendlyHabitsCard(
             )
             HabitCounterPill(
                 icon = Icons.Outlined.Restaurant,
-                label = "${DailyHabitCounterType.BALANCED_MEAL.label}: ${habitLog.balancedMealsCount}",
-                addLabel = "+1",
+                label = stringResource(R.string.habits_balanced_meal_pill_label, habitLog.balancedMealsCount),
+                addLabel = stringResource(R.string.habits_counter_plus_one),
                 countPositive = habitLog.balancedMealsCount > 0,
                 containerColor = extended.wellnessContainer,
                 contentColor = extended.onWellnessContainer,
@@ -856,8 +1045,8 @@ fun PeriodFriendlyHabitsCard(
         ) {
             HabitCounterPill(
                 icon = Icons.Outlined.Fastfood,
-                label = "${DailyHabitCounterType.JUNK_FOOD.label}: ${habitLog.junkFoodCount}",
-                addLabel = "+1",
+                label = stringResource(R.string.habits_junk_pill_label, habitLog.junkFoodCount),
+                addLabel = stringResource(R.string.habits_counter_plus_one),
                 countPositive = habitLog.junkFoodCount > 0,
                 containerColor = extended.lavenderCard,
                 contentColor = extended.onLavenderCard,
@@ -868,8 +1057,8 @@ fun PeriodFriendlyHabitsCard(
             )
             HabitCounterPill(
                 icon = Icons.Outlined.Icecream,
-                label = "${DailyHabitCounterType.HIGH_SUGAR.label}: ${habitLog.highSugarCount}",
-                addLabel = "+1",
+                label = stringResource(R.string.habits_sugar_pill_label, habitLog.highSugarCount),
+                addLabel = stringResource(R.string.habits_counter_plus_one),
                 countPositive = habitLog.highSugarCount > 0,
                 containerColor = extended.lavenderCard,
                 contentColor = extended.onLavenderCard,
@@ -880,8 +1069,8 @@ fun PeriodFriendlyHabitsCard(
             )
             HabitCounterPill(
                 icon = Icons.Outlined.Coffee,
-                label = "${DailyHabitCounterType.CAFFEINE.label}: ${habitLog.caffeineCount}",
-                addLabel = "+1",
+                label = stringResource(R.string.habits_caffeine_pill_label, habitLog.caffeineCount),
+                addLabel = stringResource(R.string.habits_counter_plus_one),
                 countPositive = habitLog.caffeineCount > 0,
                 containerColor = extended.lavenderCard,
                 contentColor = extended.onLavenderCard,
@@ -890,11 +1079,25 @@ fun PeriodFriendlyHabitsCard(
                 addTag = "habit_caffeine_add",
                 undoTag = "habit_caffeine_undo",
             )
+            if (smokingStatus == SmokingStatus.SMOKER) {
+                HabitCounterPill(
+                    icon = Icons.Outlined.SmokingRooms,
+                    label = stringResource(R.string.habits_smoking_pill_label, habitLog.smokingCount),
+                    addLabel = stringResource(R.string.habits_counter_plus_one),
+                    countPositive = habitLog.smokingCount > 0,
+                    containerColor = extended.lavenderCard,
+                    contentColor = extended.onLavenderCard,
+                    onIncrement = { onAdjustHabitCounter(DailyHabitCounterType.SMOKING, 1) },
+                    onDecrement = { onAdjustHabitCounter(DailyHabitCounterType.SMOKING, -1) },
+                    addTag = "habit_smoking_add",
+                    undoTag = "habit_smoking_undo",
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = buildDailyHabitSummaryNote(habitLog),
+            text = buildDailyHabitSummaryNote(habitLog, smokingStatus),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.testTag("home_habits_summary_note"),
@@ -958,9 +1161,9 @@ private fun SmallQuickActionButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
         modifier = Modifier
-            .height(40.dp)
+            .heightIn(min = 48.dp)
             .minimumInteractiveComponentSize()
             .testTag(testTag),
     ) {
@@ -977,7 +1180,6 @@ private fun SmallUndoButton(
     IconButton(
         onClick = onClick,
         modifier = Modifier
-            .size(40.dp)
             .minimumInteractiveComponentSize()
             .testTag(testTag),
     ) {
@@ -985,6 +1187,7 @@ private fun SmallUndoButton(
             imageVector = Icons.Outlined.Remove,
             contentDescription = contentDescription,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(20.dp),
         )
     }
 }
@@ -1026,6 +1229,7 @@ private fun HabitCounterPill(
                 style = MaterialTheme.typography.labelLarge,
                 color = if (countPositive) contentColor else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
+                    .minimumInteractiveComponentSize()
                     .clickable(onClick = onIncrement)
                     .padding(vertical = 8.dp)
                     .testTag(addTag),
@@ -1036,6 +1240,7 @@ private fun HabitCounterPill(
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
+                    .minimumInteractiveComponentSize()
                     .clickable(onClick = onIncrement)
                     .padding(horizontal = 4.dp, vertical = 8.dp),
             )
@@ -1043,12 +1248,12 @@ private fun HabitCounterPill(
                 IconButton(
                     onClick = onDecrement,
                     modifier = Modifier
-                        .size(32.dp)
+                        .minimumInteractiveComponentSize()
                         .testTag(undoTag),
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Remove,
-                        contentDescription = "Decrease $label",
+                        contentDescription = stringResource(R.string.habits_pill_decrease_cd, label),
                         tint = contentColor,
                         modifier = Modifier.size(16.dp),
                     )
@@ -1058,27 +1263,38 @@ private fun HabitCounterPill(
     }
 }
 
-private fun buildDailyHabitSummaryNote(log: DailyHabitLogEntity): String {
+@Composable
+private fun buildDailyHabitSummaryNote(
+    log: DailyHabitLogEntity,
+    smokingStatus: SmokingStatus,
+): String {
     val parts = mutableListOf<String>()
-    if (log.waterMl > 0) parts += "${log.waterMl} ml water"
-    if (log.walkingSteps > 0) parts += "${log.walkingSteps} steps"
-    if (log.runningMinutes > 0) parts += "${log.runningMinutes}m run"
-    if (log.stretchingMinutes > 0) parts += "${log.stretchingMinutes}m stretch"
-    if (log.herbalTeaCount > 0) parts += "${log.herbalTeaCount} tea"
-    if (log.balancedMealsCount > 0) parts += "${log.balancedMealsCount} iron-rich meal"
+    if (log.waterMl > 0) parts += stringResource(R.string.habits_summary_part_water, log.waterMl)
+    if (log.walkingSteps > 0) parts += stringResource(R.string.habits_summary_part_steps, log.walkingSteps)
+    if (log.runningMinutes > 0) parts += stringResource(R.string.habits_summary_part_run, log.runningMinutes)
+    if (log.stretchingMinutes > 0) parts += stringResource(R.string.habits_summary_part_stretch, log.stretchingMinutes)
+    if (log.herbalTeaCount > 0) parts += stringResource(R.string.habits_summary_part_tea, log.herbalTeaCount)
+    if (log.balancedMealsCount > 0) parts += stringResource(R.string.habits_summary_part_meal, log.balancedMealsCount)
     val triggers = mutableListOf<String>()
-    if (log.junkFoodCount > 0) triggers += "${log.junkFoodCount} junk food"
-    if (log.highSugarCount > 0) triggers += "${log.highSugarCount} sugary snack"
-    if (log.caffeineCount > 0) triggers += "${log.caffeineCount} caffeine"
+    if (log.junkFoodCount > 0) triggers += stringResource(R.string.habits_summary_trigger_junk, log.junkFoodCount)
+    if (log.highSugarCount > 0) triggers += stringResource(R.string.habits_summary_trigger_sugar, log.highSugarCount)
+    if (log.caffeineCount > 0) triggers += stringResource(R.string.habits_summary_trigger_caffeine, log.caffeineCount)
+    if (smokingStatus != SmokingStatus.NON_SMOKER && log.smokingCount > 0) {
+        triggers += stringResource(R.string.habits_summary_trigger_smoking, log.smokingCount)
+    }
 
     return when {
         parts.isEmpty() && triggers.isEmpty() ->
-            "Saved locally on-device. Tap any item above as you move through your day."
+            stringResource(R.string.habits_summary_empty)
         triggers.isEmpty() ->
-            "Today's supportive habits: ${parts.joinToString(" · ")}. Saved locally in Room."
+            stringResource(R.string.habits_summary_supportive_only, parts.joinToString(" · "))
         parts.isEmpty() ->
-            "Logged for pattern awareness: ${triggers.joinToString(" · ")}. Pair with extra water if you feel bloated."
+            stringResource(R.string.habits_summary_triggers_only, triggers.joinToString(" · "))
         else ->
-            "Today: ${parts.joinToString(" · ")} | Awareness: ${triggers.joinToString(" · ")}."
+            stringResource(
+                R.string.habits_summary_combined,
+                parts.joinToString(" · "),
+                triggers.joinToString(" · "),
+            )
     }
 }

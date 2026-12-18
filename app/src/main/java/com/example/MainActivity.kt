@@ -3,6 +3,7 @@ package com.example
 import android.content.Intent
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.WindowManager
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -14,8 +15,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -63,24 +67,31 @@ class MainActivity : FragmentActivity() {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val isDark = resolveDarkTheme(uiState.themeAppearance)
 
-            var isAppLocked by remember { mutableStateOf(appLockManager.isAppLockEnabled()) }
+            var isAppLocked by rememberSaveable { mutableStateOf(appLockManager.isAppLockEnabled()) }
             var hideInRecents by remember { mutableStateOf(appLockManager.isHideInRecentsEnabled()) }
-            var wasBackgrounded by remember { mutableStateOf(false) }
+            var wasBackgrounded by rememberSaveable { mutableStateOf(false) }
+            var backgroundedAtElapsedMs by rememberSaveable { mutableStateOf(0L) }
 
             val lifecycleOwner = LocalLifecycleOwner.current
             DisposableEffect(lifecycleOwner) {
                 val observer = LifecycleEventObserver { _, event ->
                     when (event) {
                         Lifecycle.Event.ON_STOP -> {
-                            if (!isAppLocked && appLockManager.isAppLockEnabled()) {
+                            if (!isChangingConfigurations && !isAppLocked && appLockManager.isAppLockEnabled()) {
                                 wasBackgrounded = true
+                                backgroundedAtElapsedMs = SystemClock.elapsedRealtime()
                             }
                         }
                         Lifecycle.Event.ON_START -> {
-                            if (wasBackgrounded && appLockManager.isAppLockEnabled()) {
+                            if (appLockManager.shouldLockOnForeground(
+                                    wasBackgrounded = wasBackgrounded,
+                                    backgroundedAtElapsedMs = backgroundedAtElapsedMs,
+                                )
+                            ) {
                                 isAppLocked = true
                             }
                             wasBackgrounded = false
+                            backgroundedAtElapsedMs = 0L
                         }
                         else -> Unit
                     }
@@ -89,8 +100,17 @@ class MainActivity : FragmentActivity() {
                 onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
             }
 
-            LaunchedEffect(hideInRecents) {
-                if (hideInRecents) {
+            val showAppLockGate = isAppLocked && appLockManager.isAppLockEnabled()
+            val focusManager = LocalFocusManager.current
+
+            LaunchedEffect(showAppLockGate) {
+                if (showAppLockGate) {
+                    focusManager.clearFocus(force = true)
+                }
+            }
+
+            LaunchedEffect(hideInRecents, showAppLockGate) {
+                if (hideInRecents || showAppLockGate) {
                     window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
                 } else {
                     window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -126,16 +146,26 @@ class MainActivity : FragmentActivity() {
                 onToggleDarkMode = { viewModel.toggleDarkMode(isDark) },
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
-                    if (isAppLocked && appLockManager.isAppLockEnabled()) {
-                        AppLockGateOverlay(
-                            appLockManager = appLockManager,
-                            onUnlocked = { isAppLocked = false },
-                        )
-                    } else {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .focusProperties { canFocus = !showAppLockGate },
+                    ) {
                         CycleCareNavHost(
                             uiState = uiState,
                             viewModel = viewModel,
                             onHideInRecentsChanged = { hideInRecents = it },
+                            onLockAppNow = {
+                                if (appLockManager.isAppLockEnabled()) {
+                                    isAppLocked = true
+                                }
+                            },
+                        )
+                    }
+                    if (showAppLockGate) {
+                        AppLockGateOverlay(
+                            appLockManager = appLockManager,
+                            onUnlocked = { isAppLocked = false },
                         )
                     }
                 }

@@ -7,6 +7,7 @@ import com.example.domain.model.DailyMoodOption
 import com.example.domain.model.PhaseJournalTag
 import com.example.domain.model.RemedyFeedbackOption
 import com.example.domain.model.SamplePreviewData
+import com.example.domain.model.SmokingStatus
 import com.example.domain.model.SymptomCategory
 import com.example.infrastructure.database.DailyHabitLogEntity
 import com.example.infrastructure.database.DailySymptomCheckInEntity
@@ -65,6 +66,7 @@ object CycleInsightsPromptBuilder {
         todayIso: String,
         phaseJournalEntries: List<PhaseJournalEntryEntity> = emptyList(),
         dailyCheckIns: List<DailySymptomCheckInEntity> = emptyList(),
+        smokingStatus: SmokingStatus = SmokingStatus.UNSPECIFIED,
     ): CycleAnalyticsDigest {
         val hasData = periods.isNotEmpty() ||
             symptoms.isNotEmpty() ||
@@ -75,7 +77,7 @@ object CycleInsightsPromptBuilder {
             dailyHabitLogs.any {
                 it.waterMl > 0 || it.walkingSteps > 0 || it.runningMinutes > 0 ||
                     it.stretchingMinutes > 0 || it.junkFoodCount > 0 || it.highSugarCount > 0 ||
-                    it.caffeineCount > 0 || it.herbalTeaCount > 0 || it.balancedMealsCount > 0
+                    it.caffeineCount > 0 || it.smokingCount > 0 || it.herbalTeaCount > 0 || it.balancedMealsCount > 0
             }
 
         val recentHabits = dailyHabitLogs
@@ -185,10 +187,14 @@ object CycleInsightsPromptBuilder {
                 val totalJunk = recentHabits.sumOf { it.junkFoodCount }
                 val totalSugar = recentHabits.sumOf { it.highSugarCount }
                 val totalCaffeine = recentHabits.sumOf { it.caffeineCount }
+                val totalSmoking = recentHabits.sumOf { it.smokingCount }
                 appendLine("- Avg daily hydration: $avgWater ml / $avgGoal ml target")
                 appendLine("- Avg daily walking: $avgSteps steps; total running: $totalRunMin min; total gentle stretch: $totalStretchMin min")
                 appendLine("- Supportive habits logged: $totalBalanced balanced meals, $totalHerbalTea herbal/warm teas")
-                appendLine("- Potential trigger logs: $totalJunk junk food, $totalSugar high-sugar snacks, $totalCaffeine caffeinated drinks")
+                val smokingPart = if (smokingStatus != SmokingStatus.NON_SMOKER && totalSmoking > 0) {
+                    ", $totalSmoking smoking log(s)"
+                } else ""
+                appendLine("- Potential trigger logs: $totalJunk junk food, $totalSugar high-sugar snacks, $totalCaffeine caffeinated drinks$smokingPart")
             }
 
             if (medicationReminders.isNotEmpty()) {

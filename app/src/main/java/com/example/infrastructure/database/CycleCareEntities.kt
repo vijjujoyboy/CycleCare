@@ -30,6 +30,7 @@ data class AppProfileEntity(
     val displayName: String = "",
     val termsAccepted: Boolean = false,
     val termsAcceptedAt: Long? = null,
+    val smokingStatus: String = "UNSPECIFIED",
 )
 
 @Entity(
@@ -137,6 +138,7 @@ data class DailyHabitLogEntity(
     val junkFoodCount: Int = 0,
     val highSugarCount: Int = 0,
     val caffeineCount: Int = 0,
+    val smokingCount: Int = 0,
     val updatedAt: Long = System.currentTimeMillis(),
 )
 

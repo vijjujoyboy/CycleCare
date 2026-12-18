@@ -114,7 +114,8 @@ object CyclePredictionEngine {
         if (sortedPeriods.isEmpty()) {
             return CyclePredictionResult(
                 regularityProfile = regularity,
-                expectedPeriodDurationDays = (typicalPeriodDurationFallback ?: 5).coerceIn(2, 8),
+                predictedCycleLengthDays = typicalCycleLengthFallback?.coerceIn(21, 90),
+                expectedPeriodDurationDays = (typicalPeriodDurationFallback ?: 5).coerceIn(2, 10),
                 confidence = PredictionConfidence.LOW,
                 mlModelVersion = mlPredictor?.metadata()?.modelVersion,
                 mlDatasetAttribution = mlPredictor?.metadata()?.let {
@@ -155,9 +156,9 @@ object CyclePredictionEngine {
             completedDurations.isNotEmpty() -> {
                 val weights = completedDurations.indices.map { idx -> exp(0.35 * (idx - completedDurations.lastIndex)) }
                 val weightedAvg = completedDurations.zip(weights).sumOf { (d, w) -> d * w } / weights.sum()
-                weightedAvg.roundToInt().coerceIn(2, 8)
+                weightedAvg.roundToInt().coerceIn(2, 10)
             }
-            else -> (typicalPeriodDurationFallback ?: 5).coerceIn(2, 8)
+            else -> (typicalPeriodDurationFallback ?: 5).coerceIn(2, 10)
         }
 
         // 3. Regularity-aware Bayesian prior
@@ -248,6 +249,9 @@ object CyclePredictionEngine {
         val blendedCycleDouble = if (mlPrediction != null) {
             val mlCycle = mlPrediction.predictedCycleLengthDays.toDouble().coerceIn(18.0, 56.0)
             when {
+                // Honor explicit custom initial cycle length before 2 periods (1 interval) are logged
+                n == 0 && typicalCycleLengthFallback != null ->
+                    estimatedCycleFloat
                 // FedCycleData covers 21..51d; let statistical Huber model dominate extreme PCOS >50d outliers
                 isVariableProfile && estimatedCycleFloat > 46.0 ->
                     0.80 * estimatedCycleFloat + 0.20 * mlCycle

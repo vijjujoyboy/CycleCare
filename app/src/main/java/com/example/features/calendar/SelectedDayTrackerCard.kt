@@ -166,17 +166,15 @@ fun SelectedDayQuickTrackerCard(
                 }
             }
 
-            val showPredictedPhaseBadge = selectedDayModel?.predictedPhase != null &&
-                selectedDayModel.isLoggedPeriod.not()
-            val showPastCycleBadge = selectedDayModel?.isPastCycleDay == true &&
-                selectedDayModel.cycleDayNumber != null
-            if (showPredictedPhaseBadge || showPastCycleBadge) {
+            val predictedPhaseToShow = selectedDayModel?.predictedPhase?.takeIf { !selectedDayModel.isLoggedPeriod }
+            val pastCycleDayNumberToShow = selectedDayModel?.cycleDayNumber?.takeIf { selectedDayModel.isPastCycleDay }
+            if (predictedPhaseToShow != null || pastCycleDayNumberToShow != null) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    selectedDayModel?.predictedPhase?.takeIf { !selectedDayModel.isLoggedPeriod }?.let { phase ->
-                        val (phaseBg, phaseFg) = when (phase) {
+                    if (predictedPhaseToShow != null) {
+                        val (phaseBg, phaseFg) = when (predictedPhaseToShow) {
                             CyclePhase.MENSTRUAL -> extended.periodContainer to extended.onPeriodContainer
                             CyclePhase.FOLLICULAR -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
                             CyclePhase.OVULATORY -> extended.wellnessContainer to extended.onWellnessContainer
@@ -184,18 +182,18 @@ fun SelectedDayQuickTrackerCard(
                             CyclePhase.GENERAL -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
                         }
                         StatusPillBadge(
-                            text = stringResource(R.string.calendar_predicted_phase_label, phase.label),
+                            text = stringResource(R.string.calendar_predicted_phase_label, predictedPhaseToShow.label),
                             containerColor = phaseBg,
                             contentColor = phaseFg,
                             icon = null,
                             modifier = Modifier.testTag("calendar_selected_predicted_phase_badge"),
                         )
                     }
-                    if (showPastCycleBadge) {
+                    if (pastCycleDayNumberToShow != null) {
                         StatusPillBadge(
                             text = stringResource(
                                 R.string.calendar_past_cycle_badge,
-                                selectedDayModel?.cycleDayNumber ?: 1,
+                                pastCycleDayNumberToShow,
                             ),
                             containerColor = MaterialTheme.colorScheme.surfaceVariant,
                             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,

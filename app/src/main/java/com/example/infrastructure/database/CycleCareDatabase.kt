@@ -29,7 +29,7 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         PregnancyCheckInEntity::class,
         PerimenopauseLogEntity::class,
     ],
-    version = 11,
+    version = 12,
     exportSchema = false,
 )
 abstract class CycleCareDatabase : RoomDatabase() {
@@ -302,6 +302,17 @@ abstract class CycleCareDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_11_12 = object : Migration(11, 12) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE `app_profiles` ADD COLUMN `smokingStatus` TEXT NOT NULL DEFAULT 'UNSPECIFIED'",
+                )
+                db.execSQL(
+                    "ALTER TABLE `daily_habit_logs` ADD COLUMN `smokingCount` INTEGER NOT NULL DEFAULT 0",
+                )
+            }
+        }
+
         val ALL_MIGRATIONS = arrayOf(
             MIGRATION_1_2,
             MIGRATION_2_3,
@@ -313,6 +324,7 @@ abstract class CycleCareDatabase : RoomDatabase() {
             MIGRATION_8_9,
             MIGRATION_9_10,
             MIGRATION_10_11,
+            MIGRATION_11_12,
         )
 
         @Volatile
@@ -350,12 +362,10 @@ abstract class CycleCareDatabase : RoomDatabase() {
         fun resetEncryptionKeyAndFiles(context: Context) {
             synchronized(this) {
                 val appContext = context.applicationContext
+                runCatching { INSTANCE?.close() }
+                INSTANCE = null
+                DatabaseKeyManager.deleteDatabaseAndCompanions(appContext, DATABASE_NAME)
                 DatabaseKeyManager.from(appContext).clearKeys()
-                // Re-provision a fresh Keystore-wrapped passphrase if DB stays open for ongoing empty state,
-                // or remove stale unreferenced companion files.
-                runCatching {
-                    DatabaseKeyManager.from(appContext).getOrCreateHexPassphrase()
-                }
             }
         }
 

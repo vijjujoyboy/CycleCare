@@ -8,12 +8,21 @@ import com.example.domain.PhaseJournalSentimentDigest
 import com.example.domain.PhaseJournalSentimentJsonParser
 import com.example.domain.PhaseJournalSentimentResult
 import com.google.firebase.Firebase
+import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.Content
+import com.google.firebase.ai.type.QuotaExceededException
+import com.google.firebase.ai.type.RequestTimeoutException
 import com.google.firebase.ai.type.Schema
+import com.google.firebase.ai.type.ServerException
+import com.google.firebase.ai.type.ThinkingLevel
 import com.google.firebase.ai.type.content
 import com.google.firebase.ai.type.generationConfig
+import com.google.firebase.ai.type.thinkingConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withTimeout
 
 interface CycleInsightsAiClient {
@@ -122,68 +131,141 @@ class FirebaseAiCycleInsightsClient : CycleInsightsAiClient {
         ),
     )
 
-    private val model by lazy {
+    private val insightsSystemInstruction: Content by lazy {
+        content {
+            text(
+                """
+                You are a calm, supportive menstrual wellness and lifestyle insights assistant inside CycleCare.
+                Rules:
+                - Ground every observation and recommendation in the user's actual logged metrics provided in the prompt.
+                - When Phase Journal reflections are provided, use the user's personal emotional, sleep, stress, or routine notes within each cycle phase to interpret why mood and symptom logs may have shifted.
+                - Do NOT diagnose PCOS, PCOD, endometriosis, or any medical condition.
+                - Do NOT recommend medication dosages, prescriptions, or starting/stopping medications.
+                - Do NOT claim contraception efficacy or "safe days".
+                - Keep lifestyle suggestions practical, encouraging, and non-judgmental (hydration, walking/gentle movement, balanced meals, rest, heat/comfort tools, symptom logging).
+                """.trimIndent(),
+            )
+        }
+    }
+
+    private val sentimentSystemInstruction: Content by lazy {
+        content {
+            text(
+                """
+                You are an empathetic sentiment trend analyzer for a private menstrual wellness journal inside CycleCare.
+                Rules:
+                - Evaluate chronological Phase Journal notes from oldest to newest and accurately flag positive sentiment trends, negative or emotional strain trends, or mixed shifts across cycle phases.
+                - Ground every flag, cue, and summary strictly in what the user actually wrote.
+                - Preserve each note's exact entryId in entryFlags.
+                - Do NOT diagnose mental health disorders, depression, anxiety disorders, PMDD, or any medical condition.
+                - Keep tone warm, validating, non-judgmental, and informational.
+                """.trimIndent(),
+            )
+        }
+    }
+
+    private fun insightsGenerationConfig(level: ThinkingLevel) = generationConfig {
+        responseMimeType = "application/json"
+        responseSchema = insightsResponseSchema
+        temperature = 0.4f
+        maxOutputTokens = STRUCTURED_MAX_OUTPUT_TOKENS
+        thinkingConfig = thinkingConfig {
+            thinkingLevel = level
+        }
+    }
+
+    private fun sentimentGenerationConfig(level: ThinkingLevel) = generationConfig {
+        responseMimeType = "application/json"
+        responseSchema = sentimentResponseSchema
+        temperature = 0.25f
+        maxOutputTokens = STRUCTURED_MAX_OUTPUT_TOKENS
+        thinkingConfig = thinkingConfig {
+            thinkingLevel = level
+        }
+    }
+
+    private val primaryInsightsModel: GenerativeModel by lazy {
         Firebase.ai.generativeModel(
-            modelName = "gemini-3.8-flash",
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                responseSchema = insightsResponseSchema
-                temperature = 0.4f
-            },
-            systemInstruction = content {
-                text(
-                    """
-                    You are a calm, supportive menstrual wellness and lifestyle insights assistant inside CycleCare.
-                    Rules:
-                    - Ground every observation and recommendation in the user's actual logged metrics provided in the prompt.
-                    - When Phase Journal reflections are provided, use the user's personal emotional, sleep, stress, or routine notes within each cycle phase to interpret why mood and symptom logs may have shifted.
-                    - Do NOT diagnose PCOS, PCOD, endometriosis, or any medical condition.
-                    - Do NOT recommend medication dosages, prescriptions, or starting/stopping medications.
-                    - Do NOT claim contraception efficacy or "safe days".
-                    - Keep lifestyle suggestions practical, encouraging, and non-judgmental (hydration, walking/gentle movement, balanced meals, rest, heat/comfort tools, symptom logging).
-                    """.trimIndent(),
-                )
-            },
+            modelName = PRIMARY_MODEL_NAME,
+            generationConfig = insightsGenerationConfig(ThinkingLevel.LOW),
+            systemInstruction = insightsSystemInstruction,
         )
     }
 
-    private val sentimentModel by lazy {
+    private val fallbackInsightsModel: GenerativeModel by lazy {
         Firebase.ai.generativeModel(
-            modelName = "gemini-3.8-flash",
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                responseSchema = sentimentResponseSchema
-                temperature = 0.25f
-            },
-            systemInstruction = content {
-                text(
-                    """
-                    You are an empathetic sentiment trend analyzer for a private menstrual wellness journal inside CycleCare.
-                    Rules:
-                    - Evaluate chronological Phase Journal notes from oldest to newest and accurately flag positive sentiment trends, negative or emotional strain trends, or mixed shifts across cycle phases.
-                    - Ground every flag, cue, and summary strictly in what the user actually wrote.
-                    - Preserve each note's exact entryId in entryFlags.
-                    - Do NOT diagnose mental health disorders, depression, anxiety disorders, PMDD, or any medical condition.
-                    - Keep tone warm, validating, non-judgmental, and informational.
-                    """.trimIndent(),
-                )
-            },
+            modelName = FALLBACK_MODEL_NAME,
+            generationConfig = insightsGenerationConfig(ThinkingLevel.MINIMAL),
+            systemInstruction = insightsSystemInstruction,
         )
+    }
+
+    private val primarySentimentModel: GenerativeModel by lazy {
+        Firebase.ai.generativeModel(
+            modelName = PRIMARY_MODEL_NAME,
+            generationConfig = sentimentGenerationConfig(ThinkingLevel.LOW),
+            systemInstruction = sentimentSystemInstruction,
+        )
+    }
+
+    private val fallbackSentimentModel: GenerativeModel by lazy {
+        Firebase.ai.generativeModel(
+            modelName = FALLBACK_MODEL_NAME,
+            generationConfig = sentimentGenerationConfig(ThinkingLevel.MINIMAL),
+            systemInstruction = sentimentSystemInstruction,
+        )
+    }
+
+    private suspend fun streamStructuredJson(
+        model: GenerativeModel,
+        prompt: String,
+    ): String {
+        val buffer = StringBuilder()
+        model.generateContentStream(prompt).collect { chunk ->
+            val delta = chunk.text
+            if (!delta.isNullOrEmpty()) {
+                buffer.append(delta)
+            }
+        }
+        return buffer.toString()
+    }
+
+    private suspend fun <T> runWithFallback(
+        primary: GenerativeModel,
+        fallback: GenerativeModel,
+        block: suspend (GenerativeModel) -> T,
+    ): T {
+        try {
+            return withTimeout(PRIMARY_TIMEOUT_MS) { block(primary) }
+        } catch (e: TimeoutCancellationException) {
+            currentCoroutineContext().ensureActive()
+            Log.w(TAG, "Primary Gemini model timed out after ${PRIMARY_TIMEOUT_MS}ms; falling back to $FALLBACK_MODEL_NAME", e)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            if (!isTransientAiFailure(e)) {
+                throw e
+            }
+            Log.w(TAG, "Primary Gemini model hit transient failure; falling back to $FALLBACK_MODEL_NAME", e)
+        }
+        return withTimeout(FALLBACK_TIMEOUT_MS) { block(fallback) }
     }
 
     override suspend fun analyzeTrends(digest: CycleAnalyticsDigest): AiTrendAnalysisResult {
         try {
-            val response = withTimeout(60_000L) {
-                model.generateContent(digest.promptText)
+            val rawJson = runWithFallback(
+                primary = primaryInsightsModel,
+                fallback = fallbackInsightsModel,
+            ) { model ->
+                streamStructuredJson(model, digest.promptText)
             }
-            val rawJson = response.text
-            if (rawJson.isNullOrBlank()) {
+            if (rawJson.isBlank()) {
                 throw IllegalStateException("Gemini returned an empty response.")
             }
             return AiInsightsJsonParser.parse(rawJson)
         } catch (e: TimeoutCancellationException) {
-            Log.e(TAG, "Gemini trend analysis timed out after 60 seconds", e)
-            throw IllegalStateException("Analysis timed out after 60 seconds. Please try again.", e)
+            Log.e(TAG, "Gemini trend analysis timed out after fallback attempt", e)
+            throw IllegalStateException("Analysis timed out. Please try again.", e)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -196,17 +278,19 @@ class FirebaseAiCycleInsightsClient : CycleInsightsAiClient {
         digest: PhaseJournalSentimentDigest,
     ): PhaseJournalSentimentResult {
         try {
-            val response = withTimeout(60_000L) {
-                sentimentModel.generateContent(digest.promptText)
+            val rawJson = runWithFallback(
+                primary = primarySentimentModel,
+                fallback = fallbackSentimentModel,
+            ) { model ->
+                streamStructuredJson(model, digest.promptText)
             }
-            val rawJson = response.text
-            if (rawJson.isNullOrBlank()) {
+            if (rawJson.isBlank()) {
                 throw IllegalStateException("Gemini returned an empty sentiment response.")
             }
             return PhaseJournalSentimentJsonParser.parse(rawJson)
         } catch (e: TimeoutCancellationException) {
-            Log.e(TAG, "Gemini phase journal sentiment analysis timed out after 60 seconds", e)
-            throw IllegalStateException("Sentiment analysis timed out after 60 seconds. Please try again.", e)
+            Log.e(TAG, "Gemini phase journal sentiment analysis timed out after fallback attempt", e)
+            throw IllegalStateException("Sentiment analysis timed out. Please try again.", e)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -217,5 +301,39 @@ class FirebaseAiCycleInsightsClient : CycleInsightsAiClient {
 
     companion object {
         private const val TAG = "FirebaseAiInsights"
+        internal const val PRIMARY_MODEL_NAME = "gemini-4-hydrogen"
+        internal const val FALLBACK_MODEL_NAME = "gemini-3.5-flash-lite"
+        internal const val PRIMARY_TIMEOUT_MS = 25_000L
+        internal const val FALLBACK_TIMEOUT_MS = 35_000L
+        internal const val STRUCTURED_MAX_OUTPUT_TOKENS = 4096
+
+        private val TRANSIENT_HTTP_STATUS_REGEX = Regex("\\b(?:429|503|504)\\b")
+        private val NON_TRANSIENT_HTTP_STATUS_REGEX = Regex("\\b(?:400|401|403)\\b")
+        private val TRANSIENT_SERVER_ERROR_PHRASES = listOf(
+            "unavailable",
+            "overloaded",
+            "high demand",
+            "resource exhausted",
+            "resource_exhausted",
+            "quota",
+            "rate limit",
+            "too many requests",
+            "deadline exceeded",
+        )
+
+        internal fun isTransientAiFailure(e: Throwable): Boolean {
+            if (e is RequestTimeoutException || e is QuotaExceededException) {
+                return true
+            }
+            if (e is ServerException) {
+                val message = e.message.orEmpty().lowercase()
+                if ("app check" in message || NON_TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(message)) {
+                    return false
+                }
+                return TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(message) ||
+                    TRANSIENT_SERVER_ERROR_PHRASES.any { phrase -> phrase in message }
+            }
+            return false
+        }
     }
 }

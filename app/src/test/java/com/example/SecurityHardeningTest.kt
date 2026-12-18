@@ -9,6 +9,7 @@ import com.example.domain.ExportFormat
 import com.example.domain.model.CycleRegularity
 import com.example.infrastructure.security.AesKeyWrapper
 import com.example.infrastructure.security.AppLockManager
+import com.example.infrastructure.security.AppLockTimeout
 import com.example.infrastructure.security.BiometricAuthHelper
 import com.example.infrastructure.security.BiometricHardwareStatus
 import com.example.infrastructure.security.DatabaseKeyManager
@@ -177,5 +178,59 @@ class SecurityHardeningTest {
 
         val standaloneInfo = BiometricAuthHelper.buildPromptInfo(context, hasPinFallback = false)
         assertEquals(context.getString(R.string.app_lock_biometric_prompt_title), standaloneInfo.title.toString())
+    }
+
+    @Test
+    fun `master app lock toggle and background lock timeout enforce configured behavior`() {
+        val prefs = context.getSharedPreferences("test_app_lock_timeout", Context.MODE_PRIVATE)
+        prefs.edit().clear().commit()
+        var elapsedMs = 10_000L
+        val manager = AppLockManager(prefs = prefs, elapsedClockMillis = { elapsedMs })
+
+        assertTrue(manager.setPin("2468"))
+        assertTrue(manager.isAppLockEnabled())
+        assertEquals(AppLockTimeout.IMMEDIATE, manager.getLockTimeout())
+
+        // Immediate locks right after any background trip
+        assertTrue(
+            manager.shouldLockOnForeground(
+                wasBackgrounded = true,
+                backgroundedAtElapsedMs = 10_000L,
+                nowElapsedMs = 10_500L,
+            ),
+        )
+
+        // 30-second delay skips lock before 30s and locks at/after 30s
+        manager.setLockTimeout(AppLockTimeout.AFTER_30_SECONDS)
+        assertEquals(AppLockTimeout.AFTER_30_SECONDS, manager.getLockTimeout())
+        assertFalse(
+            manager.shouldLockOnForeground(
+                wasBackgrounded = true,
+                backgroundedAtElapsedMs = 10_000L,
+                nowElapsedMs = 39_999L,
+            ),
+        )
+        assertTrue(
+            manager.shouldLockOnForeground(
+                wasBackgrounded = true,
+                backgroundedAtElapsedMs = 10_000L,
+                nowElapsedMs = 40_000L,
+            ),
+        )
+
+        // Master toggle pauses lock without erasing PIN, and resumes cleanly
+        manager.setAppLockEnabled(false)
+        assertFalse(manager.isAppLockEnabled())
+        assertTrue(manager.isPinConfigured())
+        assertFalse(
+            manager.shouldLockOnForeground(
+                wasBackgrounded = true,
+                backgroundedAtElapsedMs = 10_000L,
+                nowElapsedMs = 999_999L,
+            ),
+        )
+
+        manager.setAppLockEnabled(true)
+        assertTrue(manager.isAppLockEnabled())
     }
 }

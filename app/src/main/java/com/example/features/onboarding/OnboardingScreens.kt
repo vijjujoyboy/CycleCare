@@ -47,6 +47,7 @@ import com.example.application.OnboardingDraft
 import com.example.domain.CycleCalculator
 import com.example.domain.model.AppLanguage
 import com.example.domain.model.CycleRegularity
+import com.example.domain.model.SmokingStatus
 import com.example.ui.components.CalmSectionCard
 import com.example.ui.components.CycleCareSubScreenTopBar
 import com.example.ui.components.IsoDatePickerField
@@ -192,6 +193,37 @@ fun OnboardingScreen(
                                     onClick = { onUpdateDraft { it.copy(regularity = regularity) } },
                                     label = { Text(regularity.label) },
                                     modifier = Modifier.testTag("regularity_chip_${regularity.name.lowercase()}"),
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        Text(
+                            text = stringResource(R.string.onboarding_smoking_label),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(R.string.onboarding_smoking_note),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            listOf(
+                                SmokingStatus.NON_SMOKER,
+                                SmokingStatus.SMOKER,
+                                SmokingStatus.UNSPECIFIED,
+                            ).forEach { status ->
+                                FilterChip(
+                                    selected = draft.smokingStatus == status,
+                                    onClick = { onUpdateDraft { it.copy(smokingStatus = status) } },
+                                    label = { Text(status.label) },
+                                    modifier = Modifier.testTag("smoking_chip_${status.name.lowercase()}"),
                                 )
                             }
                         }

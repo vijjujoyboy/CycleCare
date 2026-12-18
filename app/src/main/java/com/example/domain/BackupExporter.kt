@@ -14,6 +14,7 @@ import com.example.domain.model.PhaseJournalTag
 import com.example.domain.model.ProfileAvatarIcon
 import com.example.domain.model.RemedyFeedbackOption
 import com.example.domain.model.ReminderType
+import com.example.domain.model.SmokingStatus
 import com.example.domain.model.SymptomCategory
 import com.example.infrastructure.database.DailyHabitLogEntity
 import com.example.infrastructure.database.DailySymptomCheckInEntity
@@ -135,6 +136,7 @@ object BackupExporter {
         healthRecords: List<HealthRecordEntity> = emptyList(),
         pregnancyCheckIns: List<PregnancyCheckInEntity> = emptyList(),
         perimenopauseLogs: List<PerimenopauseLogEntity> = emptyList(),
+        smokingStatus: SmokingStatus = SmokingStatus.UNSPECIFIED,
     ): String {
         return when (format) {
             ExportFormat.ENCRYPTED -> {
@@ -166,6 +168,7 @@ object BackupExporter {
                     healthRecords = healthRecords,
                     pregnancyCheckIns = pregnancyCheckIns,
                     perimenopauseLogs = perimenopauseLogs,
+                    smokingStatus = smokingStatus,
                 )
                 if (passphrase.isNotEmpty()) {
                     BackupCrypto.encrypt(jsonPayload, passphrase)
@@ -209,6 +212,7 @@ object BackupExporter {
                 healthRecords = healthRecords,
                 pregnancyCheckIns = pregnancyCheckIns,
                 perimenopauseLogs = perimenopauseLogs,
+                smokingStatus = smokingStatus,
             )
             ExportFormat.CSV -> toCsv(
                 periods = periods,
@@ -256,6 +260,7 @@ object BackupExporter {
         healthRecords: List<HealthRecordEntity> = emptyList(),
         pregnancyCheckIns: List<PregnancyCheckInEntity> = emptyList(),
         perimenopauseLogs: List<PerimenopauseLogEntity> = emptyList(),
+        smokingStatus: SmokingStatus = SmokingStatus.UNSPECIFIED,
     ): String {
         val root = JSONObject()
         root.put("schemaVersion", 1)
@@ -293,6 +298,7 @@ object BackupExporter {
             put("trackingMode", trackingMode.name)
             put("pregnancyLmpDate", pregnancyLmpDate ?: JSONObject.NULL)
             put("pregnancyDueDate", pregnancyDueDate ?: JSONObject.NULL)
+            put("smokingStatus", smokingStatus.name)
         }
         root.put("profilePreferences", profileObj)
 
@@ -406,6 +412,7 @@ object BackupExporter {
                     put("junkFoodCount", habit.junkFoodCount)
                     put("highSugarCount", habit.highSugarCount)
                     put("caffeineCount", habit.caffeineCount)
+                    put("smokingCount", habit.smokingCount)
                     put("updatedAt", habit.updatedAt)
                 },
             )
@@ -659,6 +666,7 @@ object BackupExporter {
         }
 
         dailyHabitLogs.forEach { h ->
+            val smokingNote = if (h.smokingCount > 0) ";smoking=${h.smokingCount}" else ""
             rows += CsvRow(
                 sortDate = h.date,
                 recordType = "daily_habit",
@@ -666,7 +674,7 @@ object BackupExporter {
                 endDate = "",
                 categoryOrStatus = "water=${h.waterMl}ml/${h.waterGoalMl}ml;steps=${h.walkingSteps};run=${h.runningMinutes}m;stretch=${h.stretchingMinutes}m",
                 intensityOrFlow = "tea=${h.herbalTeaCount};meal=${h.balancedMealsCount}",
-                locationOrFeedback = "junk=${h.junkFoodCount};sugar=${h.highSugarCount};caffeine=${h.caffeineCount}",
+                locationOrFeedback = "junk=${h.junkFoodCount};sugar=${h.highSugarCount};caffeine=${h.caffeineCount}$smokingNote",
                 painAfter = "",
                 notes = "",
             )

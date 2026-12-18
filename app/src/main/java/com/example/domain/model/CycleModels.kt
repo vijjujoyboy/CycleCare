@@ -7,6 +7,17 @@ enum class CycleRegularity(val label: String) {
     NOT_SURE("I don't know"),
 }
 
+enum class SmokingStatus(val label: String) {
+    UNSPECIFIED("Not set"),
+    NON_SMOKER("Non-smoker"),
+    SMOKER("Smoker");
+
+    companion object {
+        fun fromStored(raw: String?): SmokingStatus =
+            raw?.let { token -> runCatching { valueOf(token) }.getOrNull() } ?: UNSPECIFIED
+    }
+}
+
 enum class FlowIntensity(val label: String) {
     SPOTTING("Spotting"),
     LIGHT("Light"),
@@ -130,6 +141,7 @@ enum class DailyHabitCounterType(
     JUNK_FOOD("Junk / fried food", "Note to spot links with bloating or cramps", false),
     HIGH_SUGAR("Sugary snacks", "Note to track sugar cravings or energy dips", false),
     CAFFEINE("Caffeine / coffee", "Note to check sleep or cramp sensitivity", false),
+    SMOKING("Smoking (cigarettes)", "Note to spot links with cramps, sleep, or cycle shifts", false),
 }
 
 enum class CyclePhase(

@@ -16,6 +16,7 @@ import com.example.domain.model.PhaseJournalTag
 import com.example.domain.model.ProfileAvatarIcon
 import com.example.domain.model.RemedyFeedbackOption
 import com.example.domain.model.ReminderType
+import com.example.domain.model.SmokingStatus
 import com.example.domain.model.SymptomCategory
 import com.example.infrastructure.database.DailyHabitLogEntity
 import com.example.infrastructure.database.DailySymptomCheckInEntity
@@ -65,6 +66,7 @@ data class ValidatedBackupBundle(
     val trackingMode: CycleTrackingMode? = null,
     val pregnancyLmpDate: String? = null,
     val pregnancyDueDate: String? = null,
+    val smokingStatus: SmokingStatus? = null,
     val periods: List<PeriodEntryEntity>,
     val dayLogs: List<PeriodDayLogEntity>,
     val symptoms: List<SymptomLogEntity>,
@@ -234,6 +236,9 @@ object BackupImporter {
             ?.takeIf { CycleCalculator.isValidIsoDate(it) }
         val pregnancyDueDate = profileObj?.optStringNullable("pregnancyDueDate")
             ?.takeIf { CycleCalculator.isValidIsoDate(it) }
+        val smokingStatus = profileObj?.optString("smokingStatus", "")
+            ?.takeIf { it.isNotBlank() }
+            ?.let { raw -> runCatching { SmokingStatus.valueOf(raw) }.getOrNull() }
 
         // Parse & strictly validate all record collections before returning Success
         val periods = parsePeriods(root.optJSONArray("periods"))
@@ -336,6 +341,7 @@ object BackupImporter {
             trackingMode = trackingMode,
             pregnancyLmpDate = pregnancyLmpDate,
             pregnancyDueDate = pregnancyDueDate,
+            smokingStatus = smokingStatus,
             periods = periods,
             dayLogs = dayLogs,
             symptoms = symptoms,
@@ -510,6 +516,7 @@ object BackupImporter {
                 junkFoodCount = obj.optInt("junkFoodCount", 0).coerceIn(0, 20),
                 highSugarCount = obj.optInt("highSugarCount", 0).coerceIn(0, 20),
                 caffeineCount = obj.optInt("caffeineCount", 0).coerceIn(0, 15),
+                smokingCount = obj.optInt("smokingCount", 0).coerceIn(0, 60),
                 updatedAt = obj.optLong("updatedAt", now),
             )
         }

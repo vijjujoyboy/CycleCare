@@ -19,12 +19,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.FolderShared
 import androidx.compose.material.icons.outlined.Healing
-import androidx.compose.material.icons.outlined.LibraryBooks
 import androidx.compose.material.icons.outlined.PregnantWoman
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.SelfImprovement
@@ -168,7 +168,7 @@ fun WellnessHubScreen(
             WellnessDestinationCard(
                 title = stringResource(R.string.wellness_card_education_title),
                 description = stringResource(R.string.wellness_card_education_desc),
-                icon = Icons.Outlined.LibraryBooks,
+                icon = Icons.AutoMirrored.Outlined.LibraryBooks,
                 onClick = onOpenEducationLibrary,
                 modifier = Modifier.testTag("wellness_education_card"),
             )

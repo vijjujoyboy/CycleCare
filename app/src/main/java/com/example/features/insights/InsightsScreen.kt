@@ -26,6 +26,7 @@ import com.example.R
 import com.example.application.CycleCareUiState
 import com.example.domain.model.RemedyFeedbackOption
 import com.example.domain.model.SamplePreviewData
+import com.example.domain.model.SmokingStatus
 import com.example.domain.model.SymptomCategory
 import com.example.ui.components.CalmSectionCard
 import com.example.ui.components.LocalStorageBanner
@@ -60,7 +61,8 @@ fun InsightsScreen(
         uiState.dailyHabitLogs.any {
             it.waterMl > 0 || it.walkingSteps > 0 || it.runningMinutes > 0 ||
                 it.stretchingMinutes > 0 || it.junkFoodCount > 0 || it.highSugarCount > 0 ||
-                it.caffeineCount > 0 || it.herbalTeaCount > 0 || it.balancedMealsCount > 0
+                it.caffeineCount > 0 || (uiState.smokingStatus != SmokingStatus.NON_SMOKER && it.smokingCount > 0) ||
+                it.herbalTeaCount > 0 || it.balancedMealsCount > 0
         }
 
     Column(

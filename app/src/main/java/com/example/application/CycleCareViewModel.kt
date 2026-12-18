@@ -49,6 +49,7 @@ import com.example.domain.model.PregnancyMilestoneInfo
 import com.example.domain.model.ProfileAvatarIcon
 import com.example.domain.model.RemedyFeedbackOption
 import com.example.domain.model.ReminderType
+import com.example.domain.model.SmokingStatus
 import com.example.domain.model.SymptomCategory
 import com.example.infrastructure.ai.CycleInsightsAiClient
 import com.example.infrastructure.ai.FirebaseAiCycleInsightsClient
@@ -79,7 +80,6 @@ import com.example.infrastructure.repositories.CycleCareRepository
 import com.example.infrastructure.repositories.PersistenceResult
 import com.example.infrastructure.security.AppLockManager
 import com.example.infrastructure.security.BackupCrypto
-import com.example.infrastructure.security.DatabaseKeyManager
 import com.example.infrastructure.security.PartnerSnapshotSharer
 import com.example.ui.theme.ThemeAppearance
 import com.example.ui.theme.ThemePalette
@@ -107,6 +107,7 @@ data class OnboardingDraft(
     val regularity: CycleRegularity = CycleRegularity.NOT_SURE,
     val preferredLanguage: AppLanguage = AppLanguage.ENGLISH,
     val remindersOptIn: Boolean = false,
+    val smokingStatus: SmokingStatus = SmokingStatus.UNSPECIFIED,
 )
 
 data class PeriodDraft(
@@ -157,6 +158,7 @@ data class ReminderPreviewState(
     val scheduledReminders: List<ScheduledReminderSpec> = emptyList(),
     val medicationReminders: List<MedicationReminderEntity> = emptyList(),
     val scheduledMedicationReminders: List<MedicationReminderSpec> = emptyList(),
+    val rawSettings: List<ReminderSettingEntity> = emptyList(),
 )
 
 data class ExportDraft(
@@ -229,6 +231,9 @@ data class CycleCareUiState(
     val profilePhotoUri: String? = null,
     val preferredLanguage: AppLanguage = AppLanguage.ENGLISH,
     val cycleRegularity: CycleRegularity = CycleRegularity.NOT_SURE,
+    val typicalCycleLengthDays: Int? = null,
+    val typicalPeriodDurationDays: Int? = null,
+    val smokingStatus: SmokingStatus = SmokingStatus.UNSPECIFIED,
     val selectedCalendarDay: Int = 21,
     val calendarYear: Int = 2026,
     val calendarMonth: Int = 11,
@@ -523,6 +528,9 @@ class CycleCareViewModel(
             profilePhotoUri = profilePhotoUri,
             preferredLanguage = lang,
             cycleRegularity = regularity,
+            typicalCycleLengthDays = profile?.typicalCycleLengthDays,
+            typicalPeriodDurationDays = profile?.typicalPeriodDurationDays,
+            smokingStatus = SmokingStatus.fromStored(profile?.smokingStatus),
             selectedCalendarDay = draft.selectedCalendarDay,
             calendarYear = draft.calendarYear,
             calendarMonth = draft.calendarMonth,
@@ -621,6 +629,7 @@ class CycleCareViewModel(
             scheduledReminders = scheduled,
             medicationReminders = medicationReminders,
             scheduledMedicationReminders = scheduledMedications,
+            rawSettings = list,
         )
     }
 
@@ -639,8 +648,8 @@ class CycleCareViewModel(
                 displayName = displayName,
                 onboardingCompleted = skipToDashboard || current.hasCompletedOnboarding,
                 preferredLanguage = current.preferredLanguage,
-                typicalCycleLengthDays = current.onboardingDraft.cycleLengthDays.toIntOrNull(),
-                typicalPeriodDurationDays = current.onboardingDraft.periodDurationDays.toIntOrNull(),
+                typicalCycleLengthDays = current.typicalCycleLengthDays ?: current.onboardingDraft.cycleLengthDays.toIntOrNull(),
+                typicalPeriodDurationDays = current.typicalPeriodDurationDays ?: current.onboardingDraft.periodDurationDays.toIntOrNull(),
                 regularity = current.onboardingDraft.regularity,
                 themeAppearance = current.themeAppearance,
             )
@@ -650,6 +659,21 @@ class CycleCareViewModel(
     fun updateDisplayName(rawName: String) {
         viewModelScope.launch {
             repository.updateDisplayName(rawName)
+        }
+    }
+
+    fun prepareOnboardingFromProfile() {
+        val state = uiState.value
+        drafts.update { current ->
+            current.copy(
+                onboardingDraft = current.onboardingDraft.copy(
+                    cycleLengthDays = (state.typicalCycleLengthDays ?: current.onboardingDraft.cycleLengthDays.toIntOrNull() ?: 28).toString(),
+                    periodDurationDays = (state.typicalPeriodDurationDays ?: current.onboardingDraft.periodDurationDays.toIntOrNull() ?: 5).toString(),
+                    regularity = state.cycleRegularity,
+                    preferredLanguage = state.preferredLanguage,
+                    smokingStatus = state.smokingStatus,
+                ),
+            )
         }
     }
 
@@ -669,6 +693,7 @@ class CycleCareViewModel(
                 typicalPeriodDurationDays = if (skipped) null else draft.periodDurationDays.toIntOrNull(),
                 regularity = if (skipped) CycleRegularity.NOT_SURE else draft.regularity,
                 themeAppearance = currentTheme,
+                smokingStatus = if (skipped) null else draft.smokingStatus,
             )
             val onboardingStart = draft.lastPeriodStartDate.trim()
             if (!skipped && CycleCalculator.isValidIsoDate(onboardingStart)) {
@@ -792,6 +817,38 @@ class CycleCareViewModel(
         }
     }
 
+    fun setSmokingStatus(status: SmokingStatus) {
+        drafts.update { it.copy(onboardingDraft = it.onboardingDraft.copy(smokingStatus = status)) }
+        viewModelScope.launch {
+            repository.updateSmokingStatus(status)
+        }
+    }
+
+    fun updateCustomCycleDefaults(
+        cycleLengthDays: Int?,
+        periodDurationDays: Int?,
+    ) {
+        drafts.update { current ->
+            current.copy(
+                onboardingDraft = current.onboardingDraft.copy(
+                    cycleLengthDays = cycleLengthDays?.toString() ?: "28",
+                    periodDurationDays = periodDurationDays?.toString() ?: "5",
+                ),
+            )
+        }
+        viewModelScope.launch {
+            val result = repository.updateCustomCycleDefaults(
+                typicalCycleLengthDays = cycleLengthDays,
+                typicalPeriodDurationDays = periodDurationDays,
+            )
+            if (result is PersistenceResult.Success) {
+                syncAlarmsFromDatabase()
+            } else if (result is PersistenceResult.Failure) {
+                drafts.update { it.copy(globalError = result.message) }
+            }
+        }
+    }
+
     fun setCycleRegularity(regularity: CycleRegularity) {
         drafts.update { it.copy(onboardingDraft = it.onboardingDraft.copy(regularity = regularity)) }
         viewModelScope.launch {
@@ -800,8 +857,8 @@ class CycleCareViewModel(
                 welcomeCompleted = state.hasCompletedWelcome,
                 onboardingCompleted = state.hasCompletedOnboarding,
                 preferredLanguage = state.preferredLanguage,
-                typicalCycleLengthDays = state.onboardingDraft.cycleLengthDays.toIntOrNull(),
-                typicalPeriodDurationDays = state.onboardingDraft.periodDurationDays.toIntOrNull(),
+                typicalCycleLengthDays = state.typicalCycleLengthDays,
+                typicalPeriodDurationDays = state.typicalPeriodDurationDays,
                 regularity = regularity,
                 themeAppearance = state.themeAppearance,
             )
@@ -1610,11 +1667,7 @@ class CycleCareViewModel(
 
     fun handleNotificationIntentRoute(route: String?) {
         if (route.isNullOrBlank()) return
-        if (route == ReminderSchedulerEngine.ROUTE_SYMPTOM_SHEET) {
-            openSymptomSheetForDate(CycleCalculator.todayIsoLocal())
-        } else {
-            drafts.update { it.copy(pendingNotificationRoute = route) }
-        }
+        drafts.update { it.copy(pendingNotificationRoute = route) }
     }
 
     fun consumePendingNotificationRoute() {
@@ -1732,6 +1785,12 @@ class CycleCareViewModel(
         delta: Int,
         dateIso: String = CycleCalculator.todayIsoLocal(),
     ) {
+        if (counterType == DailyHabitCounterType.SMOKING &&
+            delta > 0 &&
+            uiState.value.smokingStatus == SmokingStatus.NON_SMOKER
+        ) {
+            return
+        }
         viewModelScope.launch {
             repository.adjustHabitCounter(dateIso = dateIso, counterType = counterType, delta = delta)
         }
@@ -1938,8 +1997,6 @@ class CycleCareViewModel(
                     PartnerSnapshotSharer.clearCachedSnapshots(appContext)
                     AppLockManager.from(appContext).clearAll()
                     StepSensorReader(appContext).clearBaseline()
-                    DatabaseKeyManager.from(appContext).clearKeys()
-                    runCatching { DatabaseKeyManager.from(appContext).getOrCreateHexPassphrase() }
                 }
             }
             repository.deleteAllLocalData()
@@ -2043,6 +2100,7 @@ class CycleCareViewModel(
             todayIso = todayIso,
             phaseJournalEntries = currentState.phaseJournalEntries,
             dailyCheckIns = currentState.dailyCheckIns,
+            smokingStatus = currentState.smokingStatus,
         )
 
         if (!digest.hasSufficientData) {
@@ -2251,14 +2309,14 @@ class CycleCareViewModel(
             painLogs = state.painLogs,
             remedySessions = state.remedySessions,
             preferredLanguageCode = state.preferredLanguage.code,
-            typicalCycleLengthDays = state.onboardingDraft.cycleLengthDays.toIntOrNull(),
-            typicalPeriodDurationDays = state.onboardingDraft.periodDurationDays.toIntOrNull(),
+            typicalCycleLengthDays = state.typicalCycleLengthDays ?: state.onboardingDraft.cycleLengthDays.toIntOrNull(),
+            typicalPeriodDurationDays = state.typicalPeriodDurationDays ?: state.onboardingDraft.periodDurationDays.toIntOrNull(),
             regularity = state.cycleRegularity,
             exportedDateIso = CycleCalculator.todayIsoLocal(),
             dailyHabitLogs = state.dailyHabitLogs,
             medicationReminders = state.medicationReminders,
             dailyCheckIns = state.dailyCheckIns,
-            reminderSettings = emptyList(),
+            reminderSettings = state.reminders.rawSettings,
             themeAppearance = state.themeAppearance,
             themePalette = state.themePalette,
             profileIcon = state.profileIcon,
@@ -2273,6 +2331,7 @@ class CycleCareViewModel(
             healthRecords = state.healthRecords,
             pregnancyCheckIns = state.pregnancyCheckIns,
             perimenopauseLogs = state.perimenopauseLogs,
+            smokingStatus = state.smokingStatus,
         )
     }
 
@@ -2335,8 +2394,8 @@ class CycleCareViewModel(
                         painLogs = state.painLogs,
                         remedySessions = state.remedySessions,
                         preferredLanguageCode = state.preferredLanguage.code,
-                        typicalCycleLengthDays = state.onboardingDraft.cycleLengthDays.toIntOrNull(),
-                        typicalPeriodDurationDays = state.onboardingDraft.periodDurationDays.toIntOrNull(),
+                        typicalCycleLengthDays = state.typicalCycleLengthDays ?: state.onboardingDraft.cycleLengthDays.toIntOrNull(),
+                        typicalPeriodDurationDays = state.typicalPeriodDurationDays ?: state.onboardingDraft.periodDurationDays.toIntOrNull(),
                         regularity = state.cycleRegularity,
                         exportedDateIso = CycleCalculator.todayIsoLocal(),
                         dailyHabitLogs = state.dailyHabitLogs,
@@ -2357,6 +2416,7 @@ class CycleCareViewModel(
                         healthRecords = state.healthRecords,
                         pregnancyCheckIns = state.pregnancyCheckIns,
                         perimenopauseLogs = state.perimenopauseLogs,
+                        smokingStatus = state.smokingStatus,
                     )
                     val stream = contentResolver.openOutputStream(uri, "wt")
                         ?: contentResolver.openOutputStream(uri)

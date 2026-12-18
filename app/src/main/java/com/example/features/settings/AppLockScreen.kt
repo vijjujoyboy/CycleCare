@@ -2,6 +2,7 @@ package com.example.features.settings
 
 import android.content.Context
 import android.content.ContextWrapper
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,16 +21,20 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.EnhancedEncryption
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -46,19 +51,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.R
 import com.example.infrastructure.security.AppLockManager
+import com.example.infrastructure.security.AppLockTimeout
 import com.example.infrastructure.security.BiometricAuthHelper
 import com.example.infrastructure.security.BiometricHardwareStatus
 import com.example.infrastructure.security.BiometricPromptOutcome
@@ -88,7 +97,28 @@ fun AppLockGateOverlay(
     val activity = remember(context) { context.findFragmentActivity() }
     val snapshot = remember { appLockManager.snapshot() }
     var pinInput by remember { mutableStateOf("") }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+    var lockoutSeconds by remember { mutableStateOf(snapshot.lockoutRemainingSeconds) }
+    var errorMessage by remember {
+        mutableStateOf(
+            if (snapshot.lockoutRemainingSeconds > 0) {
+                context.getString(R.string.app_lock_locked_out, snapshot.lockoutRemainingSeconds)
+            } else {
+                null
+            },
+        )
+    }
+
+    LaunchedEffect(lockoutSeconds) {
+        if (lockoutSeconds > 0) {
+            errorMessage = context.getString(R.string.app_lock_locked_out, lockoutSeconds)
+            delay(1_000L)
+            val next = lockoutSeconds - 1
+            lockoutSeconds = next
+            if (next <= 0) {
+                errorMessage = null
+            }
+        }
+    }
 
     val biometricStatus = remember(context, snapshot.biometricEnabled, snapshot.isPinConfigured) {
         if (!snapshot.biometricEnabled) {
@@ -155,9 +185,20 @@ fun AppLockGateOverlay(
         }
     }
 
+    BackHandler(enabled = true) {
+        activity?.moveTaskToBack(true)
+    }
+
     Surface(
         modifier = modifier
             .fillMaxSize()
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        awaitPointerEvent().changes.forEach { it.consume() }
+                    }
+                }
+            }
             .testTag("app_lock_gate_overlay"),
         color = MaterialTheme.colorScheme.background,
     ) {
@@ -214,15 +255,51 @@ fun AppLockGateOverlay(
                     if (snapshot.isPinConfigured) {
                         Spacer(modifier = Modifier.height(18.dp))
 
+                        val submitPin = {
+                            if (pinInput.length >= 4 && lockoutSeconds <= 0) {
+                                when (val result = appLockManager.verifyPin(pinInput)) {
+                                    PinVerifyResult.Verified,
+                                    PinVerifyResult.NotConfigured,
+                                    -> {
+                                        pinInput = ""
+                                        lockoutSeconds = 0
+                                        onUnlocked()
+                                    }
+                                    is PinVerifyResult.Invalid -> {
+                                        pinInput = ""
+                                        errorMessage = context.getString(
+                                            R.string.app_lock_wrong_pin,
+                                            result.attemptsRemaining,
+                                        )
+                                    }
+                                    is PinVerifyResult.LockedOut -> {
+                                        pinInput = ""
+                                        lockoutSeconds = result.remainingSeconds
+                                        errorMessage = context.getString(
+                                            R.string.app_lock_locked_out,
+                                            result.remainingSeconds,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
                         OutlinedTextField(
                             value = pinInput,
                             onValueChange = { raw ->
                                 pinInput = raw.filter { it in '0'..'9' }.take(8)
-                                errorMessage = null
+                                if (lockoutSeconds <= 0) {
+                                    errorMessage = null
+                                }
                             },
                             label = { Text(stringResource(R.string.app_lock_pin_label)) },
                             visualTransformation = PasswordVisualTransformation(),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.NumberPassword,
+                                imeAction = ImeAction.Done,
+                            ),
+                            keyboardActions = KeyboardActions(onDone = { submitPin() }),
+                            enabled = lockoutSeconds <= 0,
                             singleLine = true,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -242,31 +319,8 @@ fun AppLockGateOverlay(
                         Spacer(modifier = Modifier.height(16.dp))
 
                         Button(
-                            onClick = {
-                                when (val result = appLockManager.verifyPin(pinInput)) {
-                                    PinVerifyResult.Verified,
-                                    PinVerifyResult.NotConfigured,
-                                    -> {
-                                        pinInput = ""
-                                        onUnlocked()
-                                    }
-                                    is PinVerifyResult.Invalid -> {
-                                        pinInput = ""
-                                        errorMessage = context.getString(
-                                            R.string.app_lock_wrong_pin,
-                                            result.attemptsRemaining,
-                                        )
-                                    }
-                                    is PinVerifyResult.LockedOut -> {
-                                        pinInput = ""
-                                        errorMessage = context.getString(
-                                            R.string.app_lock_locked_out,
-                                            result.remainingSeconds,
-                                        )
-                                    }
-                                }
-                            },
-                            enabled = pinInput.length >= 4,
+                            onClick = submitPin,
+                            enabled = pinInput.length >= 4 && lockoutSeconds <= 0,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(52.dp)
@@ -362,6 +416,7 @@ fun AppLockSettingsCard(
     appLockManager: AppLockManager,
     onHideInRecentsChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    onLockAppNow: (() -> Unit)? = null,
     biometricStatusProvider: (Context) -> BiometricHardwareStatus = { ctx ->
         BiometricAuthHelper.checkStatus(ctx, allowDeviceCredentialFallback = false)
     },
@@ -391,7 +446,8 @@ fun AppLockSettingsCard(
     }
 
     val biometricHardwareReady = biometricStatus == BiometricHardwareStatus.READY
-    val isAnyLockActive = snapshot.isPinConfigured || snapshot.biometricEnabled
+    val isAnyLockActive = snapshot.isAppLockEnabled
+    val hasAnyMethod = snapshot.isPinConfigured || snapshot.biometricEnabled
 
     CalmSectionCard(modifier = modifier.testTag("security_app_lock_card")) {
         FlowRow(
@@ -412,6 +468,14 @@ fun AppLockSettingsCard(
                     icon = Icons.Outlined.VerifiedUser,
                     modifier = Modifier.testTag("settings_app_lock_active_badge"),
                 )
+            } else if (hasAnyMethod) {
+                StatusPillBadge(
+                    text = stringResource(R.string.app_lock_paused_badge),
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    icon = Icons.Outlined.Lock,
+                    modifier = Modifier.testTag("settings_app_lock_paused_badge"),
+                )
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -428,6 +492,63 @@ fun AppLockSettingsCard(
         )
 
         Spacer(modifier = Modifier.height(14.dp))
+
+        // Master App Lock On/Off Toggle
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f).padding(end = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Outlined.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column {
+                    Text(
+                        text = stringResource(R.string.app_lock_master_toggle_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        text = if (isAnyLockActive) {
+                            stringResource(R.string.app_lock_master_toggle_sub_on)
+                        } else {
+                            stringResource(R.string.app_lock_master_toggle_sub_off)
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Switch(
+                checked = isAnyLockActive,
+                onCheckedChange = { enabled ->
+                    if (enabled) {
+                        if (hasAnyMethod) {
+                            appLockManager.setAppLockEnabled(true)
+                            feedback = null
+                        } else if (biometricHardwareReady) {
+                            appLockManager.setBiometricEnabled(true)
+                            feedback = null
+                        } else {
+                            showPinEditor = true
+                            feedback = context.getString(R.string.app_lock_setup_required_hint)
+                        }
+                    } else {
+                        appLockManager.setAppLockEnabled(false)
+                        showPinEditor = false
+                        feedback = null
+                    }
+                    snapshot = appLockManager.snapshot()
+                },
+                modifier = Modifier.testTag("settings_app_lock_master_switch"),
+            )
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
+        Spacer(modifier = Modifier.height(12.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -604,6 +725,66 @@ fun AppLockSettingsCard(
             }
         }
 
+        Spacer(modifier = Modifier.height(12.dp))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Background Lock Delay Selector
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Outlined.Schedule, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.app_lock_timeout_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    val timeoutLabel = when (snapshot.lockTimeout) {
+                        AppLockTimeout.IMMEDIATE -> stringResource(R.string.app_lock_timeout_immediate)
+                        AppLockTimeout.AFTER_30_SECONDS -> stringResource(R.string.app_lock_timeout_30s)
+                        AppLockTimeout.AFTER_1_MINUTE -> stringResource(R.string.app_lock_timeout_1m)
+                        AppLockTimeout.AFTER_5_MINUTES -> stringResource(R.string.app_lock_timeout_5m)
+                    }
+                    Text(
+                        text = if (snapshot.lockTimeout == AppLockTimeout.IMMEDIATE) {
+                            stringResource(R.string.app_lock_timeout_sub_immediate)
+                        } else {
+                            stringResource(R.string.app_lock_timeout_sub_delay, timeoutLabel)
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                AppLockTimeout.entries.forEach { timeoutOption ->
+                    val labelRes = when (timeoutOption) {
+                        AppLockTimeout.IMMEDIATE -> R.string.app_lock_timeout_immediate
+                        AppLockTimeout.AFTER_30_SECONDS -> R.string.app_lock_timeout_30s
+                        AppLockTimeout.AFTER_1_MINUTE -> R.string.app_lock_timeout_1m
+                        AppLockTimeout.AFTER_5_MINUTES -> R.string.app_lock_timeout_5m
+                    }
+                    val tag = "app_lock_timeout_${timeoutOption.storageKey}"
+                    FilterChip(
+                        selected = snapshot.lockTimeout == timeoutOption,
+                        onClick = {
+                            appLockManager.setLockTimeout(timeoutOption)
+                            snapshot = appLockManager.snapshot()
+                        },
+                        label = { Text(stringResource(labelRes)) },
+                        modifier = Modifier.testTag(tag),
+                    )
+                }
+            }
+        }
+
         Spacer(modifier = Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -637,6 +818,21 @@ fun AppLockSettingsCard(
                 },
                 modifier = Modifier.testTag("settings_hide_recents_switch"),
             )
+        }
+
+        if (isAnyLockActive && onLockAppNow != null) {
+            Spacer(modifier = Modifier.height(12.dp))
+            OutlinedButton(
+                onClick = onLockAppNow,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("settings_lock_now_button"),
+            ) {
+                Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(stringResource(R.string.app_lock_lock_now_cta))
+            }
         }
     }
 }

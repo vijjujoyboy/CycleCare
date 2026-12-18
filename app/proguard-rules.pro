@@ -25,6 +25,8 @@
 -keep @androidx.room.Entity class * { *; }
 -keep @androidx.room.Dao interface * { *; }
 
-# Firebase AI Logic & App Check serialization
+# Firebase AI Logic & App Check serialization / Play Integrity
 -keepattributes Signature,InnerClasses,EnclosingMethod
 -keepclassmembers class com.example.domain.** { *; }
+-keep class com.google.firebase.appcheck.playintegrity.** { *; }
+-dontwarn com.google.android.play.core.**

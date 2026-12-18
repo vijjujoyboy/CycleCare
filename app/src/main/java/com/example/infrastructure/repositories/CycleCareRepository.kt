@@ -19,6 +19,7 @@ import com.example.domain.model.PhaseJournalTag
 import com.example.domain.model.ProfileAvatarIcon
 import com.example.domain.model.RemedyFeedbackOption
 import com.example.domain.model.ReminderType
+import com.example.domain.model.SmokingStatus
 import com.example.domain.model.SymptomCategory
 import com.example.infrastructure.database.AppProfileEntity
 import com.example.infrastructure.database.CycleCareDatabase
@@ -108,6 +109,7 @@ class CycleCareRepository(
         typicalPeriodDurationDays: Int?,
         regularity: CycleRegularity,
         themeAppearance: ThemeAppearance,
+        smokingStatus: SmokingStatus? = null,
     ): PersistenceResult<Unit> {
         return try {
             val existing = profileDao.getProfileOnce()
@@ -120,6 +122,7 @@ class CycleCareRepository(
                 typicalPeriodDurationDays = typicalPeriodDurationDays,
                 regularity = regularity.name,
                 themeAppearance = themeAppearance.name,
+                smokingStatus = smokingStatus?.name ?: existing?.smokingStatus ?: SmokingStatus.UNSPECIFIED.name,
             )
             profileDao.upsertProfile(updated)
             PersistenceResult.Success(Unit)
@@ -185,6 +188,10 @@ class CycleCareRepository(
 
     companion object {
         const val MAX_DISPLAY_NAME_LENGTH = 40
+        const val MIN_CYCLE_LENGTH_DAYS = 21
+        const val MAX_CYCLE_LENGTH_DAYS = 90
+        const val MIN_PERIOD_DURATION_DAYS = 2
+        const val MAX_PERIOD_DURATION_DAYS = 10
 
         fun normalizeDisplayName(raw: String): String {
             return raw
@@ -282,6 +289,58 @@ class CycleCareRepository(
             PersistenceResult.Failure(
                 CycleCareErrorCode.DATABASE_UNAVAILABLE,
                 "Unable to update AI insights preference.",
+            )
+        }
+    }
+
+    suspend fun updateSmokingStatus(status: SmokingStatus): PersistenceResult<Unit> {
+        return try {
+            val existing = profileDao.getProfileOnce()
+                ?: AppProfileEntity(timezone = TimeZone.getDefault().id)
+            profileDao.upsertProfile(existing.copy(smokingStatus = status.name))
+            PersistenceResult.Success(Unit)
+        } catch (_: Exception) {
+            PersistenceResult.Failure(
+                CycleCareErrorCode.DATABASE_UNAVAILABLE,
+                "Unable to update smoking preference.",
+            )
+        }
+    }
+
+    suspend fun updateCustomCycleDefaults(
+        typicalCycleLengthDays: Int?,
+        typicalPeriodDurationDays: Int?,
+    ): PersistenceResult<Unit> {
+        if (typicalCycleLengthDays != null &&
+            typicalCycleLengthDays !in MIN_CYCLE_LENGTH_DAYS..MAX_CYCLE_LENGTH_DAYS
+        ) {
+            return PersistenceResult.Failure(
+                CycleCareErrorCode.VALIDATION_ERROR,
+                "Cycle length must be between $MIN_CYCLE_LENGTH_DAYS and $MAX_CYCLE_LENGTH_DAYS days.",
+            )
+        }
+        if (typicalPeriodDurationDays != null &&
+            typicalPeriodDurationDays !in MIN_PERIOD_DURATION_DAYS..MAX_PERIOD_DURATION_DAYS
+        ) {
+            return PersistenceResult.Failure(
+                CycleCareErrorCode.VALIDATION_ERROR,
+                "Period duration must be between $MIN_PERIOD_DURATION_DAYS and $MAX_PERIOD_DURATION_DAYS days.",
+            )
+        }
+        return try {
+            val existing = profileDao.getProfileOnce()
+                ?: AppProfileEntity(timezone = TimeZone.getDefault().id)
+            profileDao.upsertProfile(
+                existing.copy(
+                    typicalCycleLengthDays = typicalCycleLengthDays,
+                    typicalPeriodDurationDays = typicalPeriodDurationDays,
+                ),
+            )
+            PersistenceResult.Success(Unit)
+        } catch (_: Exception) {
+            PersistenceResult.Failure(
+                CycleCareErrorCode.DATABASE_UNAVAILABLE,
+                "Unable to update cycle and period defaults.",
             )
         }
     }
@@ -992,6 +1051,12 @@ class CycleCareRepository(
         counterType: DailyHabitCounterType,
         delta: Int,
     ): PersistenceResult<Unit> {
+        if (counterType == DailyHabitCounterType.SMOKING && delta > 0) {
+            val status = SmokingStatus.fromStored(profileDao.getProfileOnce()?.smokingStatus)
+            if (status == SmokingStatus.NON_SMOKER) {
+                return PersistenceResult.Success(Unit)
+            }
+        }
         return updateDailyHabit(dateIso) { current ->
             when (counterType) {
                 DailyHabitCounterType.HERBAL_TEA ->
@@ -1004,6 +1069,8 @@ class CycleCareRepository(
                     current.copy(highSugarCount = (current.highSugarCount + delta).coerceIn(0, 20))
                 DailyHabitCounterType.CAFFEINE ->
                     current.copy(caffeineCount = (current.caffeineCount + delta).coerceIn(0, 15))
+                DailyHabitCounterType.SMOKING ->
+                    current.copy(smokingCount = (current.smokingCount + delta).coerceIn(0, 60))
             }
         }
     }
@@ -1270,6 +1337,7 @@ class CycleCareRepository(
                         trackingMode = bundle.trackingMode?.name ?: existingProfile.trackingMode,
                         pregnancyLmpDate = bundle.pregnancyLmpDate ?: existingProfile.pregnancyLmpDate,
                         pregnancyDueDate = bundle.pregnancyDueDate ?: existingProfile.pregnancyDueDate,
+                        smokingStatus = bundle.smokingStatus?.name ?: existingProfile.smokingStatus,
                         welcomeCompleted = true,
                         onboardingCompleted = true,
                     ),
@@ -1300,6 +1368,13 @@ class CycleCareRepository(
                 phaseJournalDao.deleteAllEntries()
                 lifeStageStore.deleteAllLifeStageTables()
                 profileDao.deleteAllProfiles()
+            }
+            val writableDb = database.openHelper.writableDatabase
+            runCatching {
+                writableDb.query("PRAGMA wal_checkpoint(TRUNCATE)").use { it.moveToFirst() }
+            }
+            runCatching {
+                writableDb.execSQL("VACUUM")
             }
             PersistenceResult.Success(Unit)
         } catch (_: Exception) {

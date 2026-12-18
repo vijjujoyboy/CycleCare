@@ -111,6 +111,7 @@ import com.example.domain.model.AppLanguage
 import com.example.domain.model.CycleRegularity
 import com.example.domain.model.ProfileAvatarIcon
 import com.example.domain.model.ReminderType
+import com.example.domain.model.SmokingStatus
 import com.example.infrastructure.notifications.CycleCareNotificationHelper
 import com.example.infrastructure.repositories.CycleCareRepository
 import com.example.infrastructure.security.AppLockManager
@@ -136,6 +137,8 @@ fun MyHealthScreen(
     onClearProfilePhoto: () -> Unit = {},
     onSelectLanguage: (AppLanguage) -> Unit,
     onSelectRegularity: (CycleRegularity) -> Unit = {},
+    onUpdateCustomCycleDefaults: (Int?, Int?) -> Unit = { _, _ -> },
+    onSelectSmokingStatus: (SmokingStatus) -> Unit = {},
     onUpdateDisplayName: (String) -> Unit = {},
     onToggleAiInsightsEnabled: (Boolean) -> Unit = {},
     onOpenOnboarding: () -> Unit,
@@ -148,6 +151,7 @@ fun MyHealthScreen(
     onOpenTermsAndLegal: () -> Unit = {},
     onOpenConnectedHealth: () -> Unit = {},
     onHideInRecentsChanged: (Boolean) -> Unit = {},
+    onLockAppNow: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -479,6 +483,186 @@ fun MyHealthScreen(
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
+                var cycleLengthDraft by rememberSaveable(uiState.typicalCycleLengthDays) {
+                    mutableStateOf(uiState.typicalCycleLengthDays?.toString().orEmpty())
+                }
+                var periodDurationDraft by rememberSaveable(uiState.typicalPeriodDurationDays) {
+                    mutableStateOf(uiState.typicalPeriodDurationDays?.toString().orEmpty())
+                }
+                var cycleDefaultsError by remember { mutableStateOf<String?>(null) }
+                var cycleDefaultsStatus by remember { mutableStateOf<String?>(null) }
+                val invalidCycleMsg = stringResource(R.string.settings_cycle_length_error)
+                val invalidPeriodMsg = stringResource(R.string.settings_period_duration_error)
+                val defaultsSavedMsg = stringResource(R.string.settings_cycle_defaults_saved)
+                val defaultsResetMsg = stringResource(R.string.settings_cycle_defaults_reset_msg)
+
+                Text(
+                    text = stringResource(R.string.settings_cycle_defaults_label),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = stringResource(R.string.settings_cycle_defaults_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    OutlinedTextField(
+                        value = cycleLengthDraft,
+                        onValueChange = { raw ->
+                            cycleLengthDraft = raw.filter { ch -> ch.isDigit() }.take(2)
+                            cycleDefaultsError = null
+                            cycleDefaultsStatus = null
+                        },
+                        label = { Text(stringResource(R.string.settings_cycle_length_label)) },
+                        placeholder = { Text(stringResource(R.string.settings_cycle_length_placeholder)) },
+                        supportingText = { Text(stringResource(R.string.settings_cycle_length_hint)) },
+                        isError = cycleDefaultsError == invalidCycleMsg,
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Number,
+                            imeAction = ImeAction.Next,
+                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("settings_cycle_length_input"),
+                    )
+                    OutlinedTextField(
+                        value = periodDurationDraft,
+                        onValueChange = { raw ->
+                            periodDurationDraft = raw.filter { ch -> ch.isDigit() }.take(2)
+                            cycleDefaultsError = null
+                            cycleDefaultsStatus = null
+                        },
+                        label = { Text(stringResource(R.string.settings_period_duration_label)) },
+                        placeholder = { Text(stringResource(R.string.settings_period_duration_placeholder)) },
+                        supportingText = { Text(stringResource(R.string.settings_period_duration_hint)) },
+                        isError = cycleDefaultsError == invalidPeriodMsg,
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Number,
+                            imeAction = ImeAction.Done,
+                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("settings_period_duration_input"),
+                    )
+                }
+                if (!cycleDefaultsError.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = cycleDefaultsError!!,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.testTag("settings_cycle_defaults_error"),
+                    )
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                val parsedCycleInput = cycleLengthDraft.toIntOrNull()
+                val parsedPeriodInput = periodDurationDraft.toIntOrNull()
+                val hasUnsavedDefaultChanges = (cycleLengthDraft.isNotBlank() || periodDurationDraft.isNotBlank()) &&
+                    (parsedCycleInput != uiState.typicalCycleLengthDays || parsedPeriodInput != uiState.typicalPeriodDurationDays)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilledTonalButton(
+                        onClick = {
+                            val cycleVal = if (cycleLengthDraft.isBlank()) {
+                                null
+                            } else {
+                                parsedCycleInput?.takeIf {
+                                    it in CycleCareRepository.MIN_CYCLE_LENGTH_DAYS..CycleCareRepository.MAX_CYCLE_LENGTH_DAYS
+                                } ?: run {
+                                    cycleDefaultsError = invalidCycleMsg
+                                    cycleDefaultsStatus = null
+                                    return@FilledTonalButton
+                                }
+                            }
+                            val periodVal = if (periodDurationDraft.isBlank()) {
+                                null
+                            } else {
+                                parsedPeriodInput?.takeIf {
+                                    it in CycleCareRepository.MIN_PERIOD_DURATION_DAYS..CycleCareRepository.MAX_PERIOD_DURATION_DAYS
+                                } ?: run {
+                                    cycleDefaultsError = invalidPeriodMsg
+                                    cycleDefaultsStatus = null
+                                    return@FilledTonalButton
+                                }
+                            }
+                            onUpdateCustomCycleDefaults(cycleVal, periodVal)
+                            cycleDefaultsError = null
+                            cycleDefaultsStatus = defaultsSavedMsg
+                        },
+                        enabled = hasUnsavedDefaultChanges,
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("settings_save_cycle_defaults_button"),
+                    ) {
+                        Text(stringResource(R.string.settings_cycle_defaults_save))
+                    }
+                    if (uiState.typicalCycleLengthDays != null || uiState.typicalPeriodDurationDays != null) {
+                        OutlinedButton(
+                            onClick = {
+                                cycleLengthDraft = ""
+                                periodDurationDraft = ""
+                                cycleDefaultsError = null
+                                onUpdateCustomCycleDefaults(null, null)
+                                cycleDefaultsStatus = defaultsResetMsg
+                            },
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("settings_reset_cycle_defaults_button"),
+                        ) {
+                            Text(stringResource(R.string.settings_cycle_defaults_reset))
+                        }
+                    }
+                }
+                if (!cycleDefaultsStatus.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = cycleDefaultsStatus!!,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.testTag("settings_cycle_defaults_status"),
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+                Text(
+                    text = stringResource(R.string.settings_smoking_label),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = stringResource(R.string.settings_smoking_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    listOf(
+                        SmokingStatus.NON_SMOKER,
+                        SmokingStatus.SMOKER,
+                        SmokingStatus.UNSPECIFIED,
+                    ).forEach { status ->
+                        FilterChip(
+                            selected = uiState.smokingStatus == status,
+                            onClick = { onSelectSmokingStatus(status) },
+                            label = { Text(status.label) },
+                            modifier = Modifier.testTag("settings_smoking_${status.name.lowercase()}"),
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Spacer(modifier = Modifier.height(10.dp))
 
@@ -573,6 +757,7 @@ fun MyHealthScreen(
             AppLockSettingsCard(
                 appLockManager = appLockManager,
                 onHideInRecentsChanged = onHideInRecentsChanged,
+                onLockAppNow = onLockAppNow,
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -1460,6 +1645,10 @@ fun ExportBackupScreen(
         uiState.medicationReminders,
         uiState.dailyCheckIns,
         uiState.phaseJournalEntries,
+        uiState.fertilityObservations,
+        uiState.healthRecords,
+        uiState.pregnancyCheckIns,
+        uiState.perimenopauseLogs,
     ) {
         BackupExporter.summarize(
             periods = uiState.periods,
@@ -1471,6 +1660,10 @@ fun ExportBackupScreen(
             medicationReminders = uiState.medicationReminders,
             dailyCheckIns = uiState.dailyCheckIns,
             phaseJournalEntries = uiState.phaseJournalEntries,
+            fertilityObservations = uiState.fertilityObservations,
+            healthRecords = uiState.healthRecords,
+            pregnancyCheckIns = uiState.pregnancyCheckIns,
+            perimenopauseLogs = uiState.perimenopauseLogs,
         )
     }
     val previewText = remember(
@@ -1483,9 +1676,26 @@ fun ExportBackupScreen(
         uiState.dailyHabitLogs,
         uiState.medicationReminders,
         uiState.dailyCheckIns,
+        uiState.reminders.rawSettings,
         uiState.phaseJournalEntries,
+        uiState.fertilityObservations,
+        uiState.healthRecords,
+        uiState.pregnancyCheckIns,
+        uiState.perimenopauseLogs,
         uiState.preferredLanguage,
         uiState.onboardingDraft,
+        uiState.cycleRegularity,
+        uiState.typicalCycleLengthDays,
+        uiState.typicalPeriodDurationDays,
+        uiState.themeAppearance,
+        uiState.themePalette,
+        uiState.profileIcon,
+        uiState.patternAlertsEnabled,
+        uiState.aiInsightsEnabled,
+        uiState.trackingMode,
+        uiState.pregnancyLmpDate,
+        uiState.pregnancyDueDate,
+        uiState.smokingStatus,
     ) {
         val fullPayload = BackupExporter.buildPayload(
             format = selectedFormat,
@@ -1495,15 +1705,29 @@ fun ExportBackupScreen(
             painLogs = uiState.painLogs,
             remedySessions = uiState.remedySessions,
             preferredLanguageCode = uiState.preferredLanguage.code,
-            typicalCycleLengthDays = uiState.onboardingDraft.cycleLengthDays.toIntOrNull(),
-            typicalPeriodDurationDays = uiState.onboardingDraft.periodDurationDays.toIntOrNull(),
+            typicalCycleLengthDays = uiState.typicalCycleLengthDays ?: uiState.onboardingDraft.cycleLengthDays.toIntOrNull(),
+            typicalPeriodDurationDays = uiState.typicalPeriodDurationDays ?: uiState.onboardingDraft.periodDurationDays.toIntOrNull(),
             regularity = uiState.cycleRegularity,
             exportedDateIso = todayIso,
             dailyHabitLogs = uiState.dailyHabitLogs,
             medicationReminders = uiState.medicationReminders,
             dailyCheckIns = uiState.dailyCheckIns,
+            reminderSettings = uiState.reminders.rawSettings,
+            themeAppearance = uiState.themeAppearance,
+            themePalette = uiState.themePalette,
+            profileIcon = uiState.profileIcon,
+            patternAlertsEnabled = uiState.patternAlertsEnabled,
+            aiInsightsEnabled = uiState.aiInsightsEnabled,
             passphrase = "",
             phaseJournalEntries = uiState.phaseJournalEntries,
+            trackingMode = uiState.trackingMode,
+            pregnancyLmpDate = uiState.pregnancyLmpDate,
+            pregnancyDueDate = uiState.pregnancyDueDate,
+            fertilityObservations = uiState.fertilityObservations,
+            healthRecords = uiState.healthRecords,
+            pregnancyCheckIns = uiState.pregnancyCheckIns,
+            perimenopauseLogs = uiState.perimenopauseLogs,
+            smokingStatus = uiState.smokingStatus,
         )
         BackupExporter.buildPreview(fullPayload, maxLines = 10)
     }
@@ -1589,6 +1813,24 @@ fun ExportBackupScreen(
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Medium,
                         )
+                        val lifeStageAndJournalCount = summary.phaseJournalEntryCount +
+                            summary.fertilityObservationCount +
+                            summary.healthRecordCount +
+                            summary.pregnancyCheckInCount +
+                            summary.perimenopauseLogCount
+                        if (lifeStageAndJournalCount > 0) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = stringResource(
+                                    R.string.export_summary_lifestage_counts,
+                                    lifeStageAndJournalCount,
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.testTag("export_lifestage_summary_counts"),
+                            )
+                        }
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = stringResource(R.string.export_description),

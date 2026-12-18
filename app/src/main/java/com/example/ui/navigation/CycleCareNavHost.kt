@@ -130,6 +130,7 @@ fun CycleCareNavHost(
     uiState: CycleCareUiState,
     viewModel: CycleCareViewModel,
     onHideInRecentsChanged: (Boolean) -> Unit = {},
+    onLockAppNow: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     if (uiState.isLoading) {
@@ -164,24 +165,61 @@ fun CycleCareNavHost(
         }
     }
 
-    LaunchedEffect(uiState.pendingNotificationRoute) {
-        val target = uiState.pendingNotificationRoute
+    val currentRoute = currentDestination?.route
+    LaunchedEffect(
+        uiState.isLoading,
+        uiState.hasAcceptedTerms,
+        uiState.hasCompletedWelcome,
+        currentRoute,
+    ) {
+        if (!uiState.isLoading && (!uiState.hasAcceptedTerms || !uiState.hasCompletedWelcome)) {
+            val allowedBeforeTerms = setOf(
+                CycleCareRoutes.ROUTE_WELCOME,
+                CycleCareRoutes.ROUTE_PRIVACY_POLICY,
+                CycleCareRoutes.ROUTE_TERMS_LEGAL,
+            )
+            if (currentRoute != null && currentRoute !in allowedBeforeTerms) {
+                navController.navigate(CycleCareRoutes.ROUTE_WELCOME) {
+                    popUpTo(0) { inclusive = true }
+                    launchSingleTop = true
+                }
+            }
+        }
+    }
+
+    LaunchedEffect(
+        uiState.isLoading,
+        uiState.hasAcceptedTerms,
+        uiState.hasCompletedWelcome,
+        uiState.hasCompletedOnboarding,
+        uiState.pendingNotificationRoute,
+    ) {
+        val target = uiState.pendingNotificationRoute ?: return@LaunchedEffect
+        if (uiState.isLoading ||
+            !uiState.hasAcceptedTerms ||
+            !uiState.hasCompletedWelcome ||
+            !uiState.hasCompletedOnboarding
+        ) {
+            return@LaunchedEffect
+        }
         when (target) {
             com.example.domain.ReminderSchedulerEngine.ROUTE_CALENDAR -> {
                 navigateToTopLevel(CycleCareRoutes.ROUTE_CALENDAR)
-                viewModel.consumePendingNotificationRoute()
             }
             com.example.domain.ReminderSchedulerEngine.ROUTE_INSIGHTS -> {
                 navigateToTopLevel(CycleCareRoutes.ROUTE_INSIGHTS)
-                viewModel.consumePendingNotificationRoute()
             }
             com.example.domain.ReminderSchedulerEngine.ROUTE_MEDICATION_REMINDERS -> {
                 navController.navigate(CycleCareRoutes.ROUTE_REMINDER_SETTINGS) {
                     launchSingleTop = true
                 }
-                viewModel.consumePendingNotificationRoute()
+            }
+            com.example.domain.ReminderSchedulerEngine.ROUTE_SYMPTOM_SHEET -> {
+                navigateToTopLevel(CycleCareRoutes.ROUTE_HOME)
+                viewModel.openSymptomSheetForDate(CycleCalculator.todayIsoLocal())
             }
         }
+        viewModel.consumePendingNotificationRoute()
     }
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
@@ -327,6 +365,7 @@ fun CycleCareNavHost(
                                 onAdjustRunningMinutes = { viewModel.adjustTodayRunningMinutes(it) },
                                 onAdjustStretchingMinutes = { viewModel.adjustTodayStretchingMinutes(it) },
                                 onAdjustHabitCounter = { type, delta -> viewModel.adjustTodayHabitCounter(type, delta) },
+                                onSelectSmokingStatus = viewModel::setSmokingStatus,
                                 onQuickToggleTodaySymptom = { category ->
                                     viewModel.quickToggleCalendarSymptom(CycleCalculator.todayIsoLocal(), category)
                                 },
@@ -428,9 +467,14 @@ fun CycleCareNavHost(
                                 },
                                 onSelectLanguage = viewModel::setPreferredLanguage,
                                 onSelectRegularity = viewModel::setCycleRegularity,
+                                onUpdateCustomCycleDefaults = viewModel::updateCustomCycleDefaults,
+                                onSelectSmokingStatus = viewModel::setSmokingStatus,
                                 onUpdateDisplayName = viewModel::updateDisplayName,
                                 onToggleAiInsightsEnabled = viewModel::setAiInsightsEnabled,
-                                onOpenOnboarding = { navController.navigate(CycleCareRoutes.ROUTE_ONBOARDING) },
+                                onOpenOnboarding = {
+                                    viewModel.prepareOnboardingFromProfile()
+                                    navController.navigate(CycleCareRoutes.ROUTE_ONBOARDING)
+                                },
                                 onOpenReminders = { navController.navigate(CycleCareRoutes.ROUTE_REMINDER_SETTINGS) },
                                 onOpenExport = {
                                     viewModel.clearExportStatus()
@@ -449,6 +493,7 @@ fun CycleCareNavHost(
                                 onOpenTermsAndLegal = { navController.navigate(CycleCareRoutes.ROUTE_TERMS_LEGAL) },
                                 onOpenConnectedHealth = { navController.navigate(CycleCareRoutes.ROUTE_CONNECTED_HEALTH) },
                                 onHideInRecentsChanged = onHideInRecentsChanged,
+                                onLockAppNow = onLockAppNow,
                             )
                         }
 
@@ -710,7 +755,7 @@ fun CycleCareNavHost(
             }
         }
 
-        if (uiState.isSymptomSheetOpen) {
+        if (uiState.isSymptomSheetOpen && uiState.hasAcceptedTerms && uiState.hasCompletedWelcome) {
             val activeDate = uiState.symptomDraft.date
             DailySymptomBottomSheet(
                 selectedDateIso = activeDate,

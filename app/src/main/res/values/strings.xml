@@ -473,6 +473,7 @@
     <string name="export_format_label">Choose file format</string>
     <string name="export_summary_title">Records ready to export</string>
     <string name="export_summary_counts">%1$d periods · %2$d check-ins &amp; flows · %3$d symptoms · %4$d pain, habits &amp; meds</string>
+    <string name="export_summary_lifestage_counts">+ %1$d journal entries &amp; life-stage health records</string>
     <string name="export_preview_title">File preview</string>
     <string name="export_empty_notice">No health records logged yet. Record a period or symptom first to create a backup file.</string>
     <string name="export_passphrase_label">Encryption passphrase (min. 6 characters)</string>
@@ -518,12 +519,12 @@
     <string name="security_section_title">App Lock &amp; database protection</string>
     <string name="security_db_encryption_note">Your local SQLite database key is wrapped with Android Keystore AES-256-GCM. Add an optional PIN and biometric unlock for extra privacy.</string>
     <string name="app_lock_gate_title">CycleCare is locked</string>
-    <string name="app_lock_gate_subtitle">Enter your local PIN or use biometrics to unlock your private records.</string>
+    <string name="app_lock_gate_subtitle">Enter your local PIN or use fingerprint / face unlock to access your private records.</string>
     <string name="app_lock_pin_label">PIN (4–8 digits)</string>
     <string name="app_lock_unlock_cta">Unlock CycleCare</string>
     <string name="app_lock_wrong_pin">Incorrect PIN. %1$d attempts remaining.</string>
     <string name="app_lock_locked_out">Too many attempts. Try again in %1$d seconds.</string>
-    <string name="app_lock_biometric_cta">Unlock with biometrics</string>
+    <string name="app_lock_biometric_cta">Unlock with fingerprint or face</string>
     <string name="app_lock_biometric_prompt_title">Unlock CycleCare</string>
     <string name="app_lock_biometric_prompt_subtitle">Verify your identity to access your private health records</string>
     <string name="app_lock_use_pin">Use PIN</string>
@@ -537,7 +538,7 @@
     <string name="app_lock_pin_mismatch">PINs do not match.</string>
     <string name="app_lock_pin_saved">App Lock PIN enabled.</string>
     <string name="app_lock_save_pin">Save PIN</string>
-    <string name="app_lock_biometric_toggle_title">Biometric unlock</string>
+    <string name="app_lock_biometric_toggle_title">Fingerprint or face unlock</string>
     <string name="app_lock_biometric_toggle_sub">Use fingerprint or face unlock alongside your PIN</string>
     <string name="app_lock_biometric_unavailable">Biometric hardware is unavailable or not enrolled on this device</string>
     <string name="app_lock_hide_recents_title">Hide preview in Recents</string>
@@ -551,6 +552,19 @@
     <string name="app_lock_biometric_hardware_ready_sub">Require fingerprint or face unlock when opening or resuming CycleCare</string>
     <string name="app_lock_biometric_recovery_note">Biometric unlock is unavailable on this device and no app PIN is configured.</string>
     <string name="app_lock_biometric_recovery_cta">Disable biometric lock &amp; continue</string>
+    <string name="app_lock_lock_now_cta">Lock app now</string>
+    <string name="app_lock_master_toggle_title">Enable App Lock</string>
+    <string name="app_lock_master_toggle_sub_on">CycleCare locks when you leave the app</string>
+    <string name="app_lock_master_toggle_sub_off">App opens directly without a lock screen</string>
+    <string name="app_lock_paused_badge">App lock paused</string>
+    <string name="app_lock_setup_required_hint">Set a 4–8 digit PIN or enable fingerprint/face unlock to turn App Lock on.</string>
+    <string name="app_lock_timeout_title">Background lock timing</string>
+    <string name="app_lock_timeout_sub_immediate">Locks immediately as soon as CycleCare goes to the background</string>
+    <string name="app_lock_timeout_sub_delay">Locks after staying in the background for %1$s</string>
+    <string name="app_lock_timeout_immediate">Immediately</string>
+    <string name="app_lock_timeout_30s">30 sec</string>
+    <string name="app_lock_timeout_1m">1 min</string>
+    <string name="app_lock_timeout_5m">5 min</string>
 
     <!-- Health Connect & Connected Health -->
     <string name="health_connect_rationale_title">Health Connect privacy</string>
@@ -855,4 +869,76 @@
     <string name="settings_profile_name_saved">Display name saved on device.</string>
     <string name="settings_profile_name_cleared">Display name cleared.</string>
     <string name="cd_clear_display_name">Clear display name</string>
+
+    <!-- Smoking Status & Conditional Daily Smoking Habit -->
+    <string name="onboarding_smoking_label">Smoking habit (optional)</string>
+    <string name="onboarding_smoking_note">If you\'re a non-smoker, CycleCare won\'t add a daily smoking input.</string>
+    <string name="settings_smoking_label">Smoking tracking preference</string>
+    <string name="settings_smoking_note">Select Non-smoker to hide the daily smoking tracker from your habits check-in.</string>
+    <string name="habits_smoking_prompt_title">Do you smoke?</string>
+    <string name="habits_smoking_prompt_body">Choose Smoker to add a daily smoking counter, or Non-smoker to keep your habits list clutter-free.</string>
+    <string name="habits_smoking_yes_cta">Yes, track daily</string>
+    <string name="habits_smoking_no_cta">No, non-smoker</string>
+    <string name="hydration_habits_smoking_label">Smoking</string>
+    <string name="hydration_habits_smoking_hint">Toggle or count cigarettes smoked today</string>
+    <string name="hydration_habits_smoking_count">%1$d smoked</string>
+    <string name="habits_smoking_add_one">+1 cigarette</string>
+    <string name="habits_smoking_pill_label">Smoking: %1$d</string>
+
+    <!-- Hydration & Habits Accessibility & Summary Localization -->
+    <string name="hydration_glass_cd">Set hydration to %1$d glasses (%2$d ml)</string>
+    <string name="hydration_habits_steps_add_1k">+1k</string>
+    <string name="hydration_habits_running_toggle_cd">Toggle daily running habit</string>
+    <string name="hydration_habits_run_add_15">+15 min</string>
+    <string name="hydration_habits_run_minus_15">-15 min</string>
+    <string name="hydration_habits_junk_toggle_cd">Toggle daily junk food intake</string>
+    <string name="hydration_habits_junk_add">+1 serving</string>
+    <string name="habits_counter_minus_one">-1</string>
+    <string name="habits_counter_plus_one">+1</string>
+    <string name="hydration_habits_smoking_toggle_cd">Toggle daily smoking log</string>
+    <string name="habits_action_save">Save</string>
+    <string name="habits_action_cancel">Cancel</string>
+    <string name="habits_steps_add_1000">+1,000</string>
+    <string name="habits_steps_add_2500">+2,500</string>
+    <string name="habits_steps_undo_cd">Undo 1,000 steps</string>
+    <string name="habits_run_add_15">+15 min</string>
+    <string name="habits_run_add_30">+30 min</string>
+    <string name="habits_run_undo_cd">Subtract 15 running minutes</string>
+    <string name="habits_stretch_add_10m">+10m</string>
+    <string name="habits_tea_pill_label">Warm herbal tea: %1$d</string>
+    <string name="habits_balanced_meal_pill_label">Iron-rich meal: %1$d</string>
+    <string name="habits_junk_pill_label">Junk / fried food: %1$d</string>
+    <string name="habits_sugar_pill_label">Sugary snacks: %1$d</string>
+    <string name="habits_caffeine_pill_label">Caffeine / coffee: %1$d</string>
+    <string name="habits_pill_decrease_cd">Decrease %1$s</string>
+    <string name="habits_summary_part_water">%1$d ml water</string>
+    <string name="habits_summary_part_steps">%1$d steps</string>
+    <string name="habits_summary_part_run">%1$dm run</string>
+    <string name="habits_summary_part_stretch">%1$dm stretch</string>
+    <string name="habits_summary_part_tea">%1$d tea</string>
+    <string name="habits_summary_part_meal">%1$d iron-rich meal</string>
+    <string name="habits_summary_trigger_junk">%1$d junk food</string>
+    <string name="habits_summary_trigger_sugar">%1$d sugary snack</string>
+    <string name="habits_summary_trigger_caffeine">%1$d caffeine</string>
+    <string name="habits_summary_trigger_smoking">%1$d smoking</string>
+    <string name="habits_summary_empty">Saved locally on-device. Tap any item above as you move through your day.</string>
+    <string name="habits_summary_supportive_only">Today\'s supportive habits: %1$s. Saved locally in Room.</string>
+    <string name="habits_summary_triggers_only">Logged for pattern awareness: %1$s. Pair with extra water if you feel bloated.</string>
+    <string name="habits_summary_combined">Today: %1$s | Awareness: %2$s.</string>
+
+    <!-- Custom Cycle Length & Period Duration Defaults -->
+    <string name="settings_cycle_defaults_label">Custom initial cycle &amp; period averages</string>
+    <string name="settings_cycle_defaults_note">Used for initial predictions and fertile estimates when fewer than 2 full cycles or completed periods are logged.</string>
+    <string name="settings_cycle_length_label">Avg. cycle (days)</string>
+    <string name="settings_cycle_length_placeholder">28</string>
+    <string name="settings_cycle_length_hint">21–90 days</string>
+    <string name="settings_period_duration_label">Period length (days)</string>
+    <string name="settings_period_duration_placeholder">5</string>
+    <string name="settings_period_duration_hint">2–10 days</string>
+    <string name="settings_cycle_defaults_save">Save defaults</string>
+    <string name="settings_cycle_defaults_reset">Reset to auto</string>
+    <string name="settings_cycle_defaults_saved">Custom cycle &amp; period defaults saved for predictions.</string>
+    <string name="settings_cycle_defaults_reset_msg">Cleared custom defaults—predictions will use automatic regularity baselines.</string>
+    <string name="settings_cycle_length_error">Enter an average cycle length between 21 and 90 days.</string>
+    <string name="settings_period_duration_error">Enter a period duration between 2 and 10 days.</string>
 </resources>
